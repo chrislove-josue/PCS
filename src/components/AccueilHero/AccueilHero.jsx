@@ -5,16 +5,16 @@ import NextMatchCard from '../NextMatchCard/NextMatchCard'
 
 const AccueilHero = () => {
   return (
-    <div className="relative w-full h-screen overflow-hidden">
+    <div className="container relative w-full h-screen mx-auto overflow-hidden">
       {/* Background Carousel */}
       <Carousel />
 
       {/* Content Container */}
       <div className="absolute inset-0 z-10">
-        <div className="container mx-auto px-4 md:px-6 lg:px-8 h-full">
-          <div className="flex flex-col lg:flex-row items-center justify-between h-full py-12 sm:px-8">
+        <div className="container h-full px-4 mx-auto md:mx-6 lg:mx-8">
+          <div className="flex flex-col items-center justify-between h-full py-12 lg:flex-row ">
             {/* Left Side - Carousel Text */}
-            <div className="w-full lg:w-1/2 mb-8 lg:mb-0 flex flex-col items-center lg:items-start sm:w-4/5">
+            <div className="flex flex-col items-center w-full mb-8 lg:w-1/2 lg:mb-0 lg:items-start sm:w-4/5">
               <Carousel_text 
                 subtitle="BIENVENU SUR"
                 title="PREMIER CLASS SOCCER"

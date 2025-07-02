@@ -30,19 +30,20 @@ const AccueilConcept = () => {
 
   return (
     <div className="bg-[#3D3D3D] px-8 h-auto w-full">
-      <div className="max-w-7xl mx-auto">
+      <div className="max-w-6xl mx-auto">
         {/* En-tête avec le composant Title */}
         <div className="mb-12">
           <Title
+          className='md:first-line:text-[30px] font-semibold title'
             children="Concept de premier class soccer"
           />
-          <p className="text-white text-[27px] font-medium mt-4 max-w-[85%]">
+          <p className="mt-4 text-2xl md:text-[38px] font-medium text-white title max-w-7xl">
             WHERE STRATEGY MEETS DIGITAL. YOUR SUCCESS STORY BEGINS WITH DIGIMAX.
           </p>
         </div>
 
         {/* Cartes */}
-        <div className="flex justify-start grid grid-cols-1 md:grid-cols-3 gap-12 mb-8">
+        <div className="flex grid justify-start grid-cols-1 gap-12 mb-8 md:grid-cols-3 ">
           {cards.map((card) => (
             <div
               key={card.id}
