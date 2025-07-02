@@ -1,0 +1,20 @@
+<svg width="708" height="958" viewBox="0 0 708 958" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_f_2074_12718)">
+<circle cx="46" cy="383" r="83" fill="#FF4500"/>
+</g>
+<g filter="url(#filter1_f_2074_12718)">
+<circle cx="308" cy="558" r="100" fill="#1D85EB"/>
+</g>
+<defs>
+<filter id="filter0_f_2074_12718" x="-337" y="0" width="766" height="766" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="150" result="effect1_foregroundBlur_2074_12718"/>
+</filter>
+<filter id="filter1_f_2074_12718" x="-92" y="158" width="800" height="800" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="150" result="effect1_foregroundBlur_2074_12718"/>
+</filter>
+</defs>
+</svg>

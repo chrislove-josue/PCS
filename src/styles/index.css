@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.nonescrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../../public/assets/Poppins/Poppins-Regular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../../public/assets/Poppins/Poppins-Bold.ttf") format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Poppins";
+  src: url("../../public/assets/Poppins/Poppins-Italic.ttf") format("truetype");
+  font-weight: normal;
+  font-style: italic;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+}
+
+@font-face {
+  font-family: "Smooch Sans";
+  src: url("../../public/assets/Smooch_Sans/static/SmoochSans-Regular.ttf")
+    format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Smooch Sans";
+  src: url("../../public/assets/Smooch_Sans/static/SmoochSans-Bold.ttf")
+    format("truetype");
+  font-weight: bold;
+  font-style: normal;
+}
+
+.title {
+  font-family: "Smooch Sans", sans-serif;
+}
+span{
+    
+}
