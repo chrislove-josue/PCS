@@ -80,7 +80,7 @@ const Nav = () => {
               )}
             </button>
             {openMenu === 'compte' && (
-              <ul className="absolute right-0 z-50 flex flex-col items-start justify-center gap-10 p-5 text-xl text-white uppercase border-[#FF4500] border-2 w-60 dropdown-menu lg:text-xl" style={{ backgroundColor: '#451301' }}>
+              <ul className="absolute right-0 z-50 flex flex-col items-start justify-center gap-10 p-5 text-xl text-white uppercase border-[#FF4500]                                                                                                                                                 border-2 w-60 dropdown-menu lg:text-xl" style={{ backgroundColor: '#451301' }}>
                 <li><NavLink to="/players" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>JOUEURS</NavLink></li>
                 <li><NavLink to="/referees" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ARBITRES</NavLink></li>
                 <li><NavLink to="/coach" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>COACHS</NavLink></li>
