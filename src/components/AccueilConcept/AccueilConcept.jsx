@@ -5,6 +5,7 @@ import flask from '../../assets/flask.png';
 import target from '../../assets/target.png';
 import Title from '../../ui-components/Title/Title';
 import Button from '../../ui-components/Button/Button';
+// import Carousel from '../../ui-components/Carousel/Carousel';
 
 const AccueilConcept = () => {
   const cards = [
@@ -30,6 +31,7 @@ const AccueilConcept = () => {
 
   return (
     <div className="bg-[#3D3D3D] px-8 h-auto w-full">
+      {/* <Carousel /> */}
       <div className="max-w-6xl mx-auto">
         {/* En-tête avec le composant Title */}
         <div className="mb-12">
