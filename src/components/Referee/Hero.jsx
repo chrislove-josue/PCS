@@ -8,7 +8,7 @@ import RefereeList from "./refereeList";
 import Layout from "../../layouts/LayoutComponent";
 import RefereeDetail from "./refereeDetail";
 import Pagination from "../players/Pagination";
-import { referees } from "../Data/DataJosue";
+import { referees } from "../Data/DataFront";
 import ShowDetailModal from "./showDetailModal"; // Importer le modal
 
 const Index = () => {

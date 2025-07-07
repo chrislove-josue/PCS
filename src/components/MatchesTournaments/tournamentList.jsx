@@ -1,6 +1,6 @@
 import React from "react";
 import TournamentCard from "./tournamentCard";
-import { tournaments } from "../Data/DataJosue";
+import { tournaments } from "../Data/DataFront";
 
 const TournamentList = ({ setSelectedTournament, selectedTournament, openModal }) => {
   return (

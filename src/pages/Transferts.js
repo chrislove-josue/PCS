@@ -2,7 +2,7 @@ import React, { Fragment } from 'react';
 import Layout from '../layouts/LayoutComponent';
 import PlayerCards from '../components/PlayerCards/PlayerCards';
 import SearchPanel from '../components/SearchPanel/SearchPanel';
-import TransfertsSearch from '../components/TransfertsSearch/TransfertsSearch';
+// import TransfertsSearch from '../components/TransfertsSearch/TransfertsSearch';
 
 
 

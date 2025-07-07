@@ -5,7 +5,7 @@ import NextMatchCard from '../NextMatchCard/NextMatchCard'
 
 const AccueilHero = () => {
   return (
-    <div className="container relative w-full h-screen mx-auto overflow-hidden">
+    <div className="container relative w-full  mx-auto overflow-hidden">
       {/* Background Carousel */}
       <Carousel />
 

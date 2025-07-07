@@ -6,6 +6,7 @@ import InvestorsPartnersSection from '../components/joinTeam/InvestorsPartnersSe
 import DeveloperSection from '../components/joinTeam/DeveloperSection/DeveloperSection';
 import FutureMembersSection from '../components/joinTeam/FutureMembersSection/FutureMembersSection'; 
 import StepsSection from '../components/joinTeam/StepsSection/StepsSection';
+import BenefitsSection from '../components/joinTeam/BenefitsSection/BenefitsSection';
 
 
 
@@ -14,6 +15,7 @@ const JoinTeamPage = () => {
     <Fragment>
       <Layout>
         <JoinTeam />
+        <BenefitsSection />
         <InvestorsPartnersSection /> 
         <DeveloperSection />
         <FutureMembersSection />

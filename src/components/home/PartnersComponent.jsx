@@ -61,16 +61,16 @@ const PartnersComponent = () => {
         />
       </div>
 
-      <div className="mt-10 ">
-        <div className="flex items-center w-full z-10 ">
-          <div className="w-2 h-16 bg-custom-orange mr-6 ml-6"></div>
-          <h2 className="text-3xl font-semibold text-gray-900">
-            Trouver un poste
+      <div className="my-20 ">
+        <div className="flex items-center w-full z-10 mb-8 ">
+          <div className="w-2 h-12 bg-custom-orange mr-6 ml-6"></div>
+          <h2 className="text-2xl md:text-4xl font-serif title text-gray-900">
+            Rejoignez l'équipe
           </h2>
         </div>
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 sm:gap-24 p-6">
-          <div className="relative h-69 border-2 border-custom-orange">
+          <div className="relative h-69 border-4 border-custom-orange">
             <img
               src="/assets/images/public/black_captain.jpg"
               alt="Black Captain"

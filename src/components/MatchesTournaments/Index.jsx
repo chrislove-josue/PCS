@@ -5,7 +5,7 @@ import Button from "../../ui-components/Button/Button";
 import Pagination from "../players/Pagination";
 import TournamentList from "./tournamentList";
 import TournamentDetail from "./tournamentDetail";
-import { tournaments } from "../Data/DataJosue";
+import { tournaments } from "../Data/DataFront";
 import ShowDetailModal from "./showDetailModal";
 
 function Index() {

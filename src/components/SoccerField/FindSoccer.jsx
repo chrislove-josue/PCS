@@ -5,7 +5,7 @@ import SoccerList from "./soccerList";
 import SoccerDetail from "./soccerDetail";
 import Button from "../../ui-components/Button/Button";
 import Pagination from "../players/Pagination";
-import { stadiums } from "../Data/DataJosue";
+import { stadiums } from "../Data/DataFront";
 import ShowDetailModal from "./showDetailModal";
 function FindSoccer() {
   const [currentPage, setCurrentPage] = useState(1);

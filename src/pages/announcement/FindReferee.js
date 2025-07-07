@@ -1,8 +1,8 @@
 // src/FindReferee.js
 import React, { Fragment } from 'react';
-import Layout from '../../layouts/LayoutComponent';
+// import Layout from '../../layouts/LayoutComponent';
 import Index from '../../components/Referee/Hero';
-import Carousel from '../../ui-components/Carousel/Carousel';
+// import Carousel from '../../ui-components/Carousel/Carousel';
 
 const FindReferee = () => {
   return (

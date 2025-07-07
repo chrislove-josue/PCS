@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import SearchBar from "../../ui-components/SearchBar.jsx";
-import NewsComponent from "../home/NewsComponent.jsx";
+// import NewsComponent from "../home/NewsComponent.jsx";
 import ArticleCard from "../../ui-components/Cards/ArticleCard.jsx";
 import { articlesData } from "../DataFront.js";
 

@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { FaChevronLeft, FaChevronRight } from 'react-icons/fa'; // Importation des icônes
 
 // DateCarousel - Composant pour afficher les dates du carrousel
-const DateCarousel = ({ selectedDate, setSelectedDate, handlePrev, handleNext }) => {
+const DateCarousel = ({ selectedDate, handlePrev, handleNext }) => {
   const [dates, setDates] = useState([]);
 
   // Calculer les dates de la semaine en fonction de la selectedDate

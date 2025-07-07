@@ -1,6 +1,6 @@
 import React from "react";
 import SoccerCard from "./soccerCard";
-import { stadiums } from "../Data/DataJosue";
+import { stadiums } from "../Data/DataFront";
 
 const SoccerList = ({ setSelectedSoccer, selectedSoccer, openModal }) => {
   return (

@@ -1,6 +1,6 @@
 import React from "react";
 import RefereeCard from "./refereeCard";
-import { referees } from "../Data/DataJosue"; 
+import { referees } from "../Data/DataFront"; 
 
 const RefereeList = ({ setSelectedReferee, selectedReferee, openModal }) => {
   return (

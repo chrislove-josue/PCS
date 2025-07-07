@@ -3,8 +3,6 @@ import React from 'react';
 import Carousel from '../../ui-components/Carousel/Carousel';
 import Carousel_text from '../../ui-components/Carousel_text/Carousel_text';
 import Button2 from '../../ui-components/Button/Button2';
-import BenefitsSection from './BenefitsSection/BenefitsSection';
-
 const JoinTeam = () => {
   return (
     <div className="relative min-h-screen w-full jointeam">
@@ -52,8 +50,6 @@ const JoinTeam = () => {
                 w-fit mx-auto md:mx-0
               "
             />
-
-            <BenefitsSection />
           </div>
         </div>
       </div>

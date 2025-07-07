@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { NavLink, useNavigate } from 'react-router-dom';
+import { NavLink } from 'react-router-dom';
 import { FaComments } from 'react-icons/fa';
 import { IoSearchOutline } from "react-icons/io5";
 import { TiArrowSortedDown, TiArrowSortedUp } from "react-icons/ti";
@@ -8,8 +8,8 @@ import logo from '../../assets/logo.svg';
 const Nav = () => {
   const [openMenu, setOpenMenu] = useState(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const navigate = useNavigate();
+  const [ setIsMenuOpen] = useState(false);
+  // const navigate = useNavigate();
 
   const toggleMenu = (menu) => {
     setOpenMenu(openMenu === menu ? null : menu);
@@ -80,7 +80,7 @@ const Nav = () => {
               )}
             </button>
             {openMenu === 'compte' && (
-              <ul className="absolute right-0 z-50 flex flex-col items-start justify-center gap-10 p-5 text-xl text-white uppercase border-[#FF4500]                                                                                                                                                 border-2 w-60 dropdown-menu lg:text-xl" style={{ backgroundColor: '#451301' }}>
+              <ul className="absolute right-0 z-50 flex flex-col items-start justify-center gap-10 p-5 text-xl text-white uppercase border-[#FF4500] border-2 w-60 dropdown-menu lg:text-xl" style={{ backgroundColor: '#451301' }}>
                 <li><NavLink to="/players" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>JOUEURS</NavLink></li>
                 <li><NavLink to="/referees" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ARBITRES</NavLink></li>
                 <li><NavLink to="/coach" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>COACHS</NavLink></li>
@@ -227,8 +227,9 @@ const Nav = () => {
             )}
           </button>
           {openMenu === 'annonces' && (
-            <ul className="dropdown-menu absolute p-5 text-white z-50 gap-10 flex flex-col bg-[#451301] w-96 left-0 text-xl">
+            <ul className="dropdown-menu absolute p-5 text-white z-50 gap-10 flex flex-col bg-[#451301] w-96 left-0 text-xl uppercase">
               <li><NavLink to="/findReferee" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>PROPOSER OU TROUVER UN ARBITRE</NavLink></li>
+              <li><NavLink to="/findMatch" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>PROPOSER OU TROUVER  match ou tournois</NavLink></li>
               <li><NavLink to="/findSoccerField" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>PROPOSER OU TROUVER UN TERRAIN</NavLink></li>
               <li><NavLink to="/organizeMatchesTournaments" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>PROPOSER OU ORGANISER MATCH OU TOURNOIS</NavLink></li>
             </ul>

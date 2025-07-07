@@ -758,7 +758,7 @@ export const playersData = [
     name: "Kylian MBAPPE",
     role: "Joueur Français",
     value: "90M€",
-    description: "Kylian Mbappé est un footballeur français évoluant au poste d\’attaquant. Il est considéré comme l\’un des meilleurs joueurs du monde.",
+    description: "Kylian Mbappé est un footballeur français évoluant au poste d’attaquant. Il est considéré comme l’un des meilleurs joueurs du monde.",
     image: maillotMbappe,
   },
   {
@@ -774,7 +774,7 @@ export const playersData = [
     name: "Lamine",
     role: "Joueur Français",
     value: "90M€",
-    description: "Lamine Yamal est un jeune prodige espagnol évoluant au poste d\’attaquant, avec un grand avenir devant lui.",
+    description: "Lamine Yamal est un jeune prodige espagnol évoluant au poste d’attaquant, avec un grand avenir devant lui.",
     image: lamine,
   },
   {
@@ -790,7 +790,7 @@ export const playersData = [
     name: "Kylian MBAPPE",
     role: "Joueur Français",
     value: "90M€",
-    description: "Kylian Mbappé est un footballeur français évoluant au poste d\’attaquant.",
+    description: "Kylian Mbappé est un footballeur français évoluant au poste d’attaquant.",
     image: mbappe,
   },
   {

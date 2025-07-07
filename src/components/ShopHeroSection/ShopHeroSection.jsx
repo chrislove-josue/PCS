@@ -1,6 +1,6 @@
 import React from 'react';
 import Carousel_text from '../../ui-components/Carousel_text/Carousel_text';
-import Button from '../../ui-components/Button/Button';
+// import Button from '../../ui-components/Button/Button';
 import heroShop from '../../assets/heroShop.svg';
 import SideBar from '../../ui-components/SideBar';
 import { categoriesData } from '../../components/DataFront';

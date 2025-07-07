@@ -1,7 +1,7 @@
 // src/ResultsList.js
 import React from 'react';
 import Layout from '../layouts/LayoutComponent';
-import ResultContentComponent from '../components/calendar/ResultContentComponent';
+// import ResultContentComponent from '../components/calendar/ResultContentComponent';
 import SideBar from '../ui-components/SideBar';
 import { teamsCategories } from '../components/DataFront';
 import ScheduleHeaderComponent from '../ui-components/ScheduleHeaderComponent';
