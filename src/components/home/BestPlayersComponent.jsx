@@ -95,7 +95,7 @@ const BestPlayersComponent = () => {
       </div>
 
       {/* Liste scrollable */}
-      <div className="overflow-x-scroll">
+      <div className="overflow-x-scroll scrollbar-hide">
         <div className="flex gap-6 w-max">
           {players.map((player, index) => (
             <div

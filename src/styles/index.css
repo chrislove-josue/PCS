@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+
+/* Cacher totalement la scrollbar sur tous les navigateurs */
+.scrollbar-hide {
+  scrollbar-width: none;            /* Firefox */
+  -ms-overflow-style: none;         /* Internet Explorer/Edge */
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;                    /* Chrome, Safari, Opera */
+  width: 0;
+  height: 0;
+}
+
+
 .nonescrollbar::-webkit-scrollbar {
   display: none;
 }

@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Carousel from "../../ui-components/Carousel/Carousel";
 import PcsConcept from "./PcsConcept";
 import TournamentFormat from "./TournamentFormat";
+import CompetitionDescription from "./CompetitionDescription";
 
 const ConceptComponent = () => {
   const [showIntro, setShowIntro] = useState(false);
@@ -41,6 +42,7 @@ const ConceptComponent = () => {
         <section>
           <PcsConcept />
           <TournamentFormat />
+          <CompetitionDescription />
         </section>
 
       </>
