@@ -1,17 +1,19 @@
 import React, { useState, useEffect } from 'react';
-import Title from '../../ui-components/Title/Title';
 import Button2 from '../../ui-components/Button/Button2';
 import target from '../../assets/target.png';
+import { Link } from 'react-router-dom';
+import RulesSection from './RulesSection';
 
 function PcsConcept() {
 
   const cards = [
-    { id: 1, title: "Équipe", icon: "⚽", description: "Inscrire une équipe" },
-    { id: 2, title: "Joueurs", icon: "👟", description: "Inscrire un joueur" },
-    { id: 3, title: "Terrain", icon: "🏟️", description: "Référencer un terrain" },
-    { id: 4, title: "Arbitre", icon: "🧑‍⚖️", description: "Devenir arbitre" },
-    { id: 5, title: "Match/Tournoi", icon: "📅", description: "Créer un tournoi" },
-    { id: 6, title: "Événement", icon: "📣", description: "Annoncer un événement" },
+    { id: 1, title: "Équipe", icon: "⚽", description: "Inscrire une équipe", link: "/equipe" },
+    { id: 2, title: "Joueurs", icon: "👟", description: "Inscrire un joueur", link: "/joueurs" },
+    { id: 3, title: "Terrain", icon: "🏟️", description: "Référencer un terrain", link: "/terrain" },
+    { id: 4, title: "Arbitre", icon: "🧑‍⚖️", description: "Devenir arbitre", link: "/arbitre" },
+    { id: 5, title: "Match/Tournoi", icon: "📅", description: "Créer un tournoi", link: "/tournoi" },
+    { id: 6, title: "Partenaire", icon: "🧑‍⚖️", description: "Devenir un partenaire", link: "/partenaire" },
+    { id: 7, title: "Événement", icon: "📣", description: "Annoncer un événement", link: "/evenement" },
   ];
 
   const objectifs = [
@@ -49,21 +51,22 @@ function PcsConcept() {
         prevIndex === objectifs.length - 1 ? 0 : prevIndex + 1
       );
     }, 10000); // 10000 ms = 10 secondes
-  
+
     return () => clearInterval(interval); // Nettoyage à la fin
   }, [objectifs.length]);
-  
+
   return (
-    <section className="bg-[#3D3D3D] text-white px-4 md:px-6 lg:px-8 py-12">
+<section>
+<section className="bg-[#3D3D3D] text-white px-4 md:px-6 lg:px-8 py-12">
       <div className="max-w-6xl mx-auto space-y-16">
         {/* Mission */}
         <div className="border border-orange-500 p-6 rounded-lg">
-        <img
-  src={target}
-  alt="target Icon"
-  className="w-10 h-10 mb-4"
-  style={{ filter: 'brightness(0) invert(1)' }}
-/>
+          <img
+            src={target}
+            alt="target Icon"
+            className="w-10 h-10 mb-4"
+            style={{ filter: 'brightness(0) invert(1)' }}
+          />
           <h3 className="text-orange-400 text-lg font-semibold uppercase mb-2">Mission</h3>
           <p className="text-base md:text-lg leading-relaxed">
             Notre mission est de révéler les talents cachés et de fournir aux joueurs amateurs les moyens de se développer
@@ -106,8 +109,8 @@ function PcsConcept() {
                     key={index}
                     onClick={() => setCurrentIndex(index)}
                     className={`w-4 h-4 rounded-full transition ${currentIndex === index
-                        ? 'bg-orange-600'
-                        : 'bg-gray-600 hover:bg-gray-500'
+                      ? 'bg-orange-600'
+                      : 'bg-gray-600 hover:bg-gray-500'
                       }`}
                     aria-label={`Objectif ${index + 1}`}
                   />
@@ -123,47 +126,59 @@ function PcsConcept() {
 
 
             </div>
-              {/* bouton d’inscription */}
-              <Button2
-                text="S'inscrire"
-                className="bg-orange-500 mt-12 hover:bg-orange-600 px-6 py-2 rounded-lg text-white shadow-md transition duration-300"
-              />
+            {/* bouton d’inscription */}
+            <Button2
+              text="S'inscrire"
+              className="bg-orange-500 mt-12 hover:bg-orange-600 px-6 py-2 rounded-lg text-white shadow-md transition duration-300"
+            />
 
           </div>
         </div>
 
+        <section className="py-16 px-4 sm:px-6 lg:px-8  text-white">
+          
+          <div className="border-l-4 my-6 border-orange-600 pl-4 mb-6">
+            <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold title">
+            S'inscrire
+            </h2>
+          </div>
 
-
-        {/* Titre : S'inscrire */}
-        <div>
-          <h2 className="text-2xl md:text-3xl font-bold mb-6">S'inscrire</h2>
-        </div>
-
-        {/* Cartes d’inscription */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6">
-          {cards.map((card) => (
-            <div
-              key={card.id}
-              className="bg-[#2e2e2e] p-6 rounded-lg text-center shadow-md justify-start hover:shadow-orange-400 transition duration-300"
-              style={{ boxShadow: '0 2px 6px #FF4500' }}
-            >
-              <div className="text-3xl mb-3">{card.icon}</div>
-              <h4 className="font-bold text-lg mb-2">{card.title}</h4>
-              <p className="text-sm mb-4">{card.description}</p>
-              <Button2
-                text="S'inscrire"
-                className="bg-orange-500 hover:bg-orange-600 px-4 py-2  text-sm text-white"
-              />
-            </div>
-          ))}
-        </div>
-
-        {/* Résultats récents */}
-        <div className="pt-10">
-          <Title children="Résultats Récents" />
-        </div>
+          {/* Cartes d’inscription */}
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+            {cards.map((card) => (
+              <div
+                key={card.id}
+                className="bg-[#2e2e2e] p-6 rounded-lg shadow-md flex flex-col justify-between hover:shadow-orange-400 transition duration-300"
+                style={{ borderLeft: '4px solid #FF4500' }} // Bordure uniquement à gauche
+              >
+                <div>
+                  <div className="flex items-center mb-3">
+                    <div className="text-3xl mr-3">{card.icon}</div>
+                    <h4 className="font-bold text-lg">{card.title}</h4>
+                  </div>
+                  <p className="text-sm mb-4 text-gray-300 text-left">{card.description}</p>
+                </div>
+                <div className="text-left">
+                  <Link to={card.link}>
+                    <Button2
+                      text="S'inscrire"
+                      className="bg-orange-500 hover:bg-orange-600 px-4 py-2 text-sm text-white rounded-md transition duration-200"
+                    />
+                  </Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+     
       </div>
     </section>
+    <section>
+        <div className="max-w-6xl mx-auto pt-10">
+        <RulesSection />
+        </div>
+    </section>
+</section>
   );
 }
 
