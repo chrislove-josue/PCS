@@ -32,16 +32,16 @@ const TournamentFormat = () => {
   return (
     <>
       {/* SECTION 1 - FORMAT DU TOURNOI */}
-      <section className="bg-gradient-to-r from-gray-900 to-orange-900 py-12 pb-36 px-6">
+      <section className="px-6 py-12 bg-gradient-to-r from-gray-900 to-orange-900 pb-36">
   {/* Titre */}
-  <div className="max-w-6xl mx-auto text-center mb-10">
-    <h2 className="text-white font-bold text-2xl md:text-4xl uppercase mb-6">
+  <div className="max-w-6xl mx-auto mb-10 text-center">
+    <h2 className="mb-6 text-2xl font-bold text-white uppercase md:text-4xl">
       Format du Tournoi
     </h2>
   </div>
 
   {/* Grille responsive */}
-  <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+  <div className="grid max-w-5xl grid-cols-1 gap-6 mx-auto sm:grid-cols-2 md:grid-cols-3">
     {["Phase Départementale", "Phase Régionale", "Phase Nationale"].map((phase, index) => (
       <div
         key={index}
@@ -51,12 +51,12 @@ const TournamentFormat = () => {
         <img
           src={target}
           alt="target Icon"
-          className="w-6 h-6 absolute top-4 left-4"
+          className="absolute w-6 h-6 top-4 left-4"
           style={{ filter: 'brightness(0) invert(1)' }}
         />
 
         {/* Texte */}
-        <p className="text-white text-start text-xl md:text-2xl lg:text-3xl font-serif">{phase}</p>
+        <p className="font-serif text-3xl text-white text-start">{phase}</p>
       </div>
     ))}
   </div>
@@ -64,67 +64,66 @@ const TournamentFormat = () => {
 
 
       {/* SECTION 2 - AVANTAGES JOUEURS / ÉQUIPES */}
-      <section className="bg-gradient-to-r from-gray-900 to-orange-900 pt-24 pb-12 px-6">
-  <div className="max-w-6xl mx-auto flex flex-col lg:flex-row items-start gap-10">
+      <section className="px-6 pt-24 pb-12 bg-gradient-to-r from-gray-900 to-orange-900">
+  <div className="flex flex-col items-start max-w-6xl gap-10 mx-auto lg:flex-row">
     {/* Colonne gauche */}
     <div className="flex-1">
       {/* Titre + texte + bouton */}
-      <div className="border-l-4 border-orange-600 pl-4 mb-6">
-        <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold title uppercase text-gray-100">
+      <div className="pl-4 mb-6 border-l-4 border-orange-600">
+        <h2 className="text-2xl font-bold text-gray-100 uppercase md:text-3xl lg:text-4xl title">
           Avantages Pour Les Joueurs Et Les Équipes
         </h2>
       </div>
 
-      <p className="text-orange-400 font-serif mb-1">
+      <p className="mb-1 font-serif text-orange-400">
         Golden Goal en Prolongation
       </p>
-      <p className="text-white  mb-4 text-sm md:text-lg">
+      <p className="mb-4 text-sm text-white md:text-lg">
         En cas d’égalité après les tri-temps, une période de prolongation avec un but en or détermine le vainqueur.
       </p>
 
       <Link
   to="/joinpcsteam"
-  className="inline-block bg-orange-500 hover:bg-orange-600 transition text-white font-bold px-5 py-2 rounded mb-6 text-sm"
+  className="inline-block px-5 py-2 mb-6 text-sm font-bold text-white transition bg-orange-500 rounded hover:bg-orange-600"
 >
   J’inscris mon équipe
 </Link>
 
       {/* Conteneur image + grille */}
-      <div className="flex flex-col lg:flex-row gap-6">
+      <div className="flex flex-col gap-6 lg:flex-row">
       
 
-      <div className="w-full lg:w-1/3 flex justify-center items-start lg:order-1 order-none">
+      <div className="flex items-start justify-center order-none w-full lg:w-1/3 lg:order-1">
           <img
             src={coach}
             alt="coach"
-            className="rounded-lg shadow-lg object-cover w-full"
+            className="object-cover w-full rounded-lg shadow-lg"
           />
         </div>
         {/* Grille des règles */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 flex-1">
+        <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-2">
           {rules.map((rule, index) => (
             <div
               key={index}
-              className="border-2 border-orange-600 rounded-lg p-5 h-full flex flex-col"
+              className="flex flex-col h-full p-5 border-2 border-orange-600 rounded-lg"
             >
-              <div className="items-center gap-4 mb-3 flex">
+              <div className="flex items-center gap-4 mb-3">
                 <img
                   src={target}
                   alt=""
                   className="w-6 h-6"
                   style={{ filter: 'brightness(0) invert(1)' }}
                 />
-                <h3 className="text-orange-400 mt-3 title font-semibold text-lg md:text-xl lg:text-3xl">
+                <h3 className="mt-3 text-lg font-semibold text-orange-400 title md:text-xl lg:text-3xl">
                   {rule.title}
                 </h3>
               </div>
-              <p className="text-gray-300 text-md whitespace-pre-line font-serif leading-relaxed">
+              <p className="font-serif leading-relaxed text-gray-300 whitespace-pre-line text-md">
                 {rule.description}
               </p>
             </div>
           ))}
         </div>
-
 
       </div>
     </div>

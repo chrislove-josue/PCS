@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const MultiStepForm = ({ onSwitchToLogin }) => {
+  const navigate = useNavigate();
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     profile: 'joueur',
@@ -32,19 +34,36 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+  
+    // Ici tu pourrais ajouter une validation du mot de passe, etc.
+  
     console.log('Formulaire soumis:', formData);
-    // navigate('/dashboard');
+  
+    // Redirection selon le profil
+    const profileRoutes = {
+      joueur: '/Admin/players',
+      arbitre: '/Admin/referees',
+      coach: '/Admin/coaches',
+      franchise: '/Admin/franchises',
+      licence: '/Admin/licences',
+      proprietaire: '/Admin/terrains'
+    };
+  
+    const redirectTo = profileRoutes[formData.profile] || '/dashboard';
+  
+    navigate(redirectTo);
   };
+  
 
   return (
-    <div className="max-w-lg mx-auto p-6  rounded-lg shadow-2xl">
-      <h1 className="text-2xl font-bold mb-6 text-start text-white">Inscription</h1>
+    <div className="max-w-lg p-6 mx-auto rounded-lg shadow-2xl">
+      <h1 className="mb-6 text-2xl font-bold text-white text-start">Inscription</h1>
 
       {step === 1 ? (
         <div className="space-y-6">
           {/* Première étape - Sélecteur de profil */}
           <div>
-            <h2 className="text-lg font-semibold mb-2 text-white">Profil</h2>
+            <h2 className="mb-2 text-lg font-semibold text-white">Profil</h2>
             <select
               name="profile"
               value={formData.profile}
@@ -62,7 +81,7 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
 
           {/* Champs restants */}
           <div>
-            <h2 className="text-lg font-semibold mb-2 text-white">Nom et Prénom</h2>
+            <h2 className="mb-2 text-lg font-semibold text-white">Nom et Prénom</h2>
             <input
               type="text"
               name="fullName"
@@ -75,7 +94,7 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
           </div>
 
           <div>
-            <h2 className="text-lg font-semibold mb-2 text-white">Pays</h2>
+            <h2 className="mb-2 text-lg font-semibold text-white">Pays</h2>
             <input
               type="text"
               name="country"
@@ -88,7 +107,7 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
           </div>
 
           <div>
-            <h2 className="text-lg font-semibold mb-2 text-white">Téléphone</h2>
+            <h2 className="mb-2 text-lg font-semibold text-white">Téléphone</h2>
             <input
               type="tel"
               name="phone"
@@ -103,7 +122,7 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
           <button
             type="button"
             onClick={() => setStep(2)}
-            className="w-full bg-orange-600 text-white py-3 px-4 rounded-md hover:bg-orange-700 transition duration-200 font-medium"
+            className="w-full px-4 py-3 font-medium text-white transition duration-200 bg-orange-600 rounded-md hover:bg-orange-700"
           >
             Suivant
           </button>
@@ -112,7 +131,7 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
             Vous avez déjà un compte?{' '}
             <button 
               onClick={onSwitchToLogin}
-              className="text-orange-600 font-medium hover:underline focus:outline-none"
+              className="font-medium text-orange-600 hover:underline focus:outline-none"
             >
               Se connecter
             </button>
@@ -122,7 +141,7 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Deuxième étape */}
           <div>
-            <h2 className="text-lg font-semibold mb-2 text-white">Email</h2>
+            <h2 className="mb-2 text-lg font-semibold text-white">Email</h2>
             <input
               type="email"
               name="email"
@@ -135,7 +154,7 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
           </div>
 
           <div>
-            <h2 className="text-lg font-semibold mb-2 text-white">Mot de passe</h2>
+            <h2 className="mb-2 text-lg font-semibold text-white">Mot de passe</h2>
             <input
               type="password"
               name="password"
@@ -148,7 +167,7 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
           </div>
 
           <div>
-            <h2 className="text-lg font-semibold mb-2 text-white">Confirmer votre mot de passe</h2>
+            <h2 className="mb-2 text-lg font-semibold text-white">Confirmer votre mot de passe</h2>
             <input
               type="password"
               name="confirmPassword"
@@ -166,10 +185,10 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
               name="acceptTerms"
               checked={formData.acceptTerms}
               onChange={handleChange}
-              className="h-4 w-4 text-orange-600 focus:ring-orange-500 border-orange-500 rounded"
+              className="w-4 h-4 text-orange-600 border-orange-500 rounded focus:ring-orange-500"
               required
             />
-            <label className="ml-2 block text-sm text-gray-100">
+            <label className="block ml-2 text-sm text-gray-100">
               Acceptation des termes et conditions
             </label>
           </div>
@@ -178,13 +197,13 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="px-6 py-2 border border-orange-500 rounded-md text-gray-200 hover:bg-orange-500 transition duration-200"
+              className="px-6 py-2 text-gray-200 transition duration-200 border border-orange-500 rounded-md hover:bg-orange-500"
             >
               Précédent
             </button>
             <button
               type="submit"
-              className="px-6 py-2 bg-orange-600 text-white rounded-md hover:bg-orange-700 transition duration-200"
+              className="px-6 py-2 text-white transition duration-200 bg-orange-600 rounded-md hover:bg-orange-700"
             >
               Inscription
             </button>
@@ -194,7 +213,7 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
             Vous avez déjà un compte?{' '}
             <button 
               onClick={onSwitchToLogin}
-              className="text-orange-600 font-medium hover:underline focus:outline-none"
+              className="font-medium text-orange-600 hover:underline focus:outline-none"
             >
               Se connecter
             </button>
