@@ -97,7 +97,7 @@ const CompetitionRulesSection = () => {
                             onClick={() => toggleSection(id)}
                         >
                             {openSectionId !== id && (
-                                <h3 className="flex items-center mb-1 text-gray-400 underline lg:text-2xl md:text-xl font-sans-medium title">
+                                <h3 className="flex items-center mb-1 text-xl text-gray-100 md:text-2xl font-sans-medium title">
                                     <img
                                         src={target}
                                         alt=""
@@ -122,15 +122,15 @@ const CompetitionRulesSection = () => {
                                     {items.map(({ subtitle, description }, index) => (
                                         <div key={index} className="mb-4">
                                             {subtitle && (
-                                                <h4 className="flex items-center my-2 text-gray-400 underline lg:text-2xl md:text-xl font-sans-medium title"> <img src={target} alt="" className='w-4 h-4 mr-2' style={{ filter: 'brightness(0) invert(1)' }} /> {subtitle}</h4>
+                                                <h4 className="flex items-center my-2 text-xl text-gray-100 md:text-2xl font-sans-medium title"> <img src={target} alt="" className='w-4 h-4 mr-2' style={{ filter: 'brightness(0) invert(1)' }} /> {subtitle}</h4>
                                             )}
                                             {description && (
                                                 Array.isArray(description) ? (
                                                     description.map((line, i) => (
-                                                        <p key={i} className="text-gray-200">- {line}</p>
+                                                        <p key={i} className="text-gray-300">- {line}</p>
                                                     ))
                                                 ) : (
-                                                    <p className="text-gray-200">- {description}</p>
+                                                    <p className="text-gray-300">- {description}</p>
                                                 )
                                             )}
                                         </div>
