@@ -137,40 +137,54 @@ const MatchSchedule = ({ onMatchClick }) => {
 
       {/* Affichage Matchs */}
       {currentMatches?.map((day, index) => (
-        <div key={index} className="space-y-4">
-          <h3 className="text-lg font-bold">{day.day}</h3>
-          <div className="space-y-3">
-              {day.games.map((game, i) => (
-                <div
-                  key={i}
-                  onClick={() => onMatchClick(game, selectedPhase, selectedDate)} // <- Ajout phase + date
-                  className="flex flex-wrap items-center justify-between px-4 py-3 transition rounded-lg cursor-pointer bg-white/10 backdrop-blur-md hover:bg-white/20"
-                >
-                {/* Équipe A */}
-                <div className="flex items-center gap-2 min-w-[100px]">
-                  <img src={game.teamA.flag} className="w-6 h-4 rounded-sm" />
-                  <span>{game.teamA.name}</span>
-                </div>
-
-                {/* Heure */}
-                <span className="px-3 py-1 text-sm font-semibold bg-orange-600 rounded">
-                  {game.time}
-                </span>
-
-                {/* Équipe B */}
-                <div className="flex items-center gap-2 min-w-[100px]">
-                  <img src={game.teamB.flag} className="w-6 h-4 rounded-sm" />
-                  <span>{game.teamB.name}</span>
-                </div>
-
-                {/* Groupe */}
-                <span className="text-sm text-white/60 hidden md:block min-w-[80px] text-right">
-                  {game.group}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+       <div key={index} className="space-y-4">
+       <h3 className="text-lg font-bold">{day.day}</h3>
+     
+       <div className="w-full overflow-x-auto rounded-lg">
+         <table className="min-w-full text-sm text-white rounded-lg bg-white/5 backdrop-blur-md">
+           <thead className="bg-white/10 text-white/70">
+             <tr>
+               <th className="px-4 py-2 text-left">Équipe A</th>
+               <th className="px-4 py-2 text-center">Heure</th>
+               <th className="px-4 py-2 text-right">Équipe B</th>
+               <th className="hidden px-4 py-2 text-right md:table-cell">Groupe</th>
+             </tr>
+           </thead>
+           <tbody>
+             {day.games.map((game, i) => (
+               <tr
+                 key={i}
+                 onClick={() => onMatchClick(game, selectedPhase, selectedDate)}
+                 className="transition cursor-pointer hover:bg-white/10"
+               >
+                 {/* Équipe A */}
+                 <td className="flex items-center gap-2 px-4 py-3">
+                   <img src={game.teamA.flag} className="w-6 h-4 rounded-sm" />
+                   <span>{game.teamA.name}</span>
+                 </td>
+     
+                 {/* Heure */}
+                 <td className="px-4 py-3 font-semibold text-center text-orange-500">
+                   {game.time}
+                 </td>
+     
+                 {/* Équipe B */}
+                 <td className="flex items-center justify-end gap-2 px-4 py-3">
+                   <span>{game.teamB.name}</span>
+                   <img src={game.teamB.flag} className="w-6 h-4 rounded-sm" />
+                 </td>
+     
+                 {/* Groupe */}
+                 <td className="hidden px-4 py-3 text-right text-white/60 md:table-cell">
+                   {game.group}
+                 </td>
+               </tr>
+             ))}
+           </tbody>
+         </table>
+       </div>
+     </div>
+     
       )) || (
         <div className="text-center text-white/70">
           Aucun match programmé pour cette date.

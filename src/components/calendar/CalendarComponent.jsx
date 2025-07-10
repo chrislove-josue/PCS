@@ -10,11 +10,11 @@ function CalendarComponent() {
   return (
     <section>
       <div className="relative w-full h-screen md:h-[450px]">
-        <div className="absolute inset-0 z-0">
-          <Carousel className="object-cover w-full h-full" />
+      <div className="absolute inset-0 z-0 bg-black pointer-events-none bg-opacity-60">
+      <Carousel className="object-cover w-full h-full" />
         </div>
-        <div className="absolute inset-0 z-10 bg-black bg-opacity-60" />
-        <section className="relative z-20 max-w-6xl mx-auto">
+        <div className="absolute inset-0 z-0 bg-black bg-opacity-60" />
+        <section className="relative max-w-6xl mx-auto z-00">
           {/* Passer selectedMatch à TournamentBanner */}
           <TournamentBanner match={selectedMatch} />
         </section>

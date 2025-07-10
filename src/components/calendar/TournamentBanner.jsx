@@ -1,13 +1,12 @@
 import React from "react";
 import SearchBar from "../../ui-components/SearchBar";
-
 const defaultData = {
   phase: "Tournois Premier Classe Soccer",
   period: "Du 10 au 15 Avril",
   location: "Stade Municipal de Cotonou",
   teamsCount: 18,
   status: "Terminé",
-  logoSrc: "/path/to/logo.png",
+  // logoSrc: "/path/to/logo.png",
   teamA: {
     name: "Argentine",
     flag: "https://flagcdn.com/w40/ar.png",
@@ -27,8 +26,8 @@ const TournamentBanner = ({ match }) => {
   const data = match || defaultData;
 
   return (
-    <section>
-      <div className="flex flex-col h-full px-8 py-16 text-white">
+    <section className="">
+      <div className="flex flex-col p-8 text-white">
         {/* Première section - Title */}
         <div className="grid grid-cols-1 gap-6 mb-6 sm:grid-cols-2">
           {/* Left side - Title */}
@@ -46,7 +45,7 @@ const TournamentBanner = ({ match }) => {
       </div>
 
       {/* Détails match ou par défaut */}
-      <div className="flex flex-col items-center justify-between w-full h-full px-6 py-4 mx-auto text-white bg-transparent md:px-16 bg-opacity-60 lg:flex-row">
+      <div className="flex flex-col items-center justify-between w-full h-full px-6 py-4 mx-auto text-white bg-transparent lg:px-16 bg-opacity-90 md:flex-row">
         {/* Partie gauche */}
         <div className="space-y-2 text-center lg:text-left lg:space-y-4">
           <p className="text-sm font-semibold tracking-wide text-orange-500 uppercase">
@@ -67,9 +66,9 @@ const TournamentBanner = ({ match }) => {
           {/* Logo en haut */}
           <div className="mb-3">
             <img
-              src={data.logoSrc || "/default-logo.png"}
+              src="/assets/images/public/logo_matchs.png"
               alt="Soccer Logo"
-              className="w-20 mx-auto"
+              className="mx-auto h-36 w-36"
             />
           </div>
 
