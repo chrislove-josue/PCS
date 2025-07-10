@@ -20,16 +20,16 @@ const ScheduleHeaderComponent = ({ title = "Calendrier" }) => {
   };
 
   return (
-    <div className="bg-black text-white p-6 flex flex-col h-full">
+    <div className="flex flex-col h-full p-6 text-white bg-black ">
       {/* Première section - Title */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 mb-6">
+      <div className="grid grid-cols-1 gap-6 mb-6 sm:grid-cols-2">
         {/* Left side - Title */}
-        <div className="flex justify-start items-center">
-          <h1 className="text-2xl sm:text-3xl font-bold uppercase">{title}</h1>
+        <div className="flex items-center justify-start">
+          <h1 className="text-2xl font-bold uppercase md:text-3xl lg:text-4xl">{title}</h1>
         </div>
 
         {/* Right side - Search bar */}
-        <div className="flex justify-end items-center">
+        <div className="flex items-center justify-end">
           <SearchBar />
         </div>
       </div>

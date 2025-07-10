@@ -7,7 +7,7 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
 
   return (
     <div
-      className="text-white min-h-screen px-8 flex items-center lg:h-auto container mx-auto"
+      className="container flex items-center min-h-screen mx-auto text-white lg:h-auto"
       style={{ backgroundImage: "url(/assets/images/public/conceptimg.png)" ,
         background: "linear-gradient(90deg, #FF4500 -50%, #292420 40%,  #1E3A8A 100%)"
      
@@ -17,7 +17,7 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
       // }} 
     >
       {/* Version Mobile (masquée sur grand écran) */}
-      <div className="w-full lg:hidden mt-4">
+      <div className="w-full mt-4 lg:hidden">
         {/* Ajout de div avec opacité */}
         <div className="opacity-40" 
          style={{
@@ -28,7 +28,7 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
             <img
               src={worldImage}
               alt="World Icon"
-              className="w-6 h-6 rounded-full mr-4"
+              className="w-6 h-6 mr-4 rounded-full"
             />
             <h1 className="text-lg font-semibold">
               {filteredMatches.length > 0
@@ -38,7 +38,7 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
           </div>
 
           {/* Sous-en-tête */}
-          <div className="flex justify-between items-center mb-4 pb-2 border-b-white-600 border-b border-b-gray-400">
+          <div className="flex items-center justify-between pb-2 mb-4 border-b border-b-white-600 border-b-gray-400">
             <span className="text-sm text-gray-400">
               {filteredMatches.length > 0
                 ? filteredMatches[0].matchday // Affiche la journée (ex: "12ème journée")
@@ -49,7 +49,7 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
           </div>
 
           {/* Liste des matchs */}
-          <div className="space-y-0 w-full mt-12 ">
+          <div className="w-full mt-12 space-y-0 ">
             {filteredMatches.map((match, index) => {
               const bgColor =
                 index % 2 === 0
@@ -64,19 +64,19 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
                 >
                   {/* Heure */}
                   <div className="mb-4 lg:mb-0">
-                    <span className="text-sm text-white w-14 bg-white/10 text-center rounded-lg p-2">
+                    <span className="p-2 text-sm text-center text-white rounded-lg w-14 bg-white/10">
                       {match.time}
                     </span>
                   </div>
 
                   {/* Équipes et Score */}
-                  <div className="name flex lg:flex-row items-center justify-between gap-4 lg:gap-32">
+                  <div className="flex items-center justify-between gap-4 name lg:flex-row lg:gap-32">
                     {/* Équipe à domicile */}
                     <div className="flex items-center gap-2">
                       <img
                         src={`https://flagcdn.com/24x18/${match.homeTeam.flag}.png`}
                         alt={match.homeTeam.name}
-                        className="w-6 h-6 rounded-full overflow-hidden shadow-sm object-cover"
+                        className="object-cover w-6 h-6 overflow-hidden rounded-full shadow-sm"
                       />
                       <span className="text-sm md:text-base">
                         {match.homeTeam.name}
@@ -98,7 +98,7 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
                       <img
                         src={`https://flagcdn.com/24x18/${match.awayTeam.flag}.png`}
                         alt={match.awayTeam.name}
-                        className="w-6 h-6 rounded-full overflow-hidden shadow-sm object-cover"
+                        className="object-cover w-6 h-6 overflow-hidden rounded-full shadow-sm"
                       />
                     </div>
                   </div>
@@ -113,7 +113,7 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
       </div>
 
       {/* Version Desktop (masquée sur mobi */}
-      <div className="w-full hidden lg:block">
+      <div className="hidden w-full lg:block">
         {/* Ajout de div avec opacité */}
         <div className="opacity-70"
       
@@ -123,7 +123,7 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
             <img
               src={worldImage}
               alt="World Icon"
-              className="w-6 h-6 rounded-full mr-4"
+              className="w-6 h-6 mr-4 rounded-full"
             />
             <h1 className="text-lg font-semibold">
               {filteredMatches.length > 0
@@ -155,18 +155,18 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
                 return (
                   <tr key={match.id} className={`${bgColor} rounded`}>
                     {/* Heure */}
-                    <td className="py-4 px-4">
-                      <span className="text-sm text-white w-14 bg-white/10 text-center rounded-lg p-2">
+                    <td className="px-4 py-4">
+                      <span className="p-2 text-sm text-center text-white rounded-lg w-14 bg-white/10">
                         {match.time}
                       </span>
                     </td>
 
                     {/* Équipe à domicile */}
-                    <td className="py-4 px-4 flex items-center gap-2">
+                    <td className="flex items-center gap-2 px-4 py-4">
                       <img
                         src={`https://flagcdn.com/24x18/${match.homeTeam.flag}.png`}
                         alt={match.homeTeam.name}
-                        className="w-6 h-6 rounded-full overflow-hidden shadow-sm object-cover"
+                        className="object-cover w-6 h-6 overflow-hidden rounded-full shadow-sm"
                       />
                       <span className="text-sm md:text-base">
                         {match.homeTeam.name}
@@ -174,7 +174,7 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
                     </td>
 
                     {/* Score */}
-                    <td className="mx-2 py-6 text-center">
+                    <td className="py-6 mx-2 text-center">
                       {/* Modifie ici pour ajuster le score vers la gauche */}
                       <div className="bg-[#FF4500]/15 px-3 py-1 rounded-[40px] text-sm text-[#FF4500]">
                         {match.homeTeam.score} - {match.awayTeam.score}
@@ -182,19 +182,19 @@ const ContentComponent = ({ matchData, worldImage, category }) => {
                     </td>
 
                     {/* Équipe à l'extérieur */}
-                    <td className="py-4 px-4 flex items-center gap-2">
+                    <td className="flex items-center gap-2 px-4 py-4">
                       <span className="text-sm md:text-base">
                         {match.awayTeam.name}
                       </span>
                       <img
                         src={`https://flagcdn.com/24x18/${match.awayTeam.flag}.png`}
                         alt={match.awayTeam.name}
-                        className="w-6 h-6 rounded-full overflow-hidden shadow-sm object-cover"
+                        className="object-cover w-6 h-6 overflow-hidden rounded-full shadow-sm"
                       />
                     </td>
 
                     {/* Stade */}
-                    <td className="py-4 px-4 text-sm text-gray-400">
+                    <td className="px-4 py-4 text-sm text-gray-400">
                       {match.venue}
                     </td>
                   </tr>
