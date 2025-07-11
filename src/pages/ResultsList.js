@@ -1,14 +1,14 @@
 // src/ResultsList.js
 import React from 'react';
 import Layout from '../layouts/LayoutComponent';
-import CalendarComponent from '../components/calendar/CalendarComponent';
+import ResultatsListComponent from '../components/ResultatsList/ResultatsListComponent';
 
 const ResultsList = () => {
   return (
     <div>
       <Layout>
         <div className="">
-        <CalendarComponent />
+        <ResultatsListComponent />
         
         </div>
       </Layout>

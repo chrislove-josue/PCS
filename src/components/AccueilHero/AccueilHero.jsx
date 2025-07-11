@@ -5,15 +5,17 @@ import NextMatchCard from '../NextMatchCard/NextMatchCard'
 
 const AccueilHero = () => {
   return (
-    <div className="container relative w-full  mx-auto overflow-hidden">
-      {/* Background Carousel */}
-      <Carousel />
+    <div className="relative w-full z-0 overflow-hidden">
+      {/* Carousel plein écran en arrière-plan */}
+      <div className="absolute inset-0 z-0">
+        <Carousel />
+      </div>
 
-      {/* Content Container */}
-      <div className="absolute inset-0 z-10">
-        <div className="container h-full px-4 mx-auto md:mx-6 lg:mx-8">
-          <div className="flex flex-col items-center justify-between h-full py-12 lg:flex-row ">
-            {/* Left Side - Carousel Text */}
+      {/* Contenu par-dessus le carousel */}
+      <div className="relative z-20">
+        <div className="container h-screen px-4 mx-auto md:mx-6 lg:mx-8 flex flex-col justify-center">
+          <div className="flex flex-col items-center justify-between h-full py-12 lg:flex-row">
+            {/* Texte à gauche */}
             <div className="flex flex-col items-center w-full mb-8 lg:w-1/2 lg:mb-0 lg:items-start sm:w-4/5">
               <Carousel_text 
                 subtitle="BIENVENU SUR"
@@ -28,7 +30,7 @@ const AccueilHero = () => {
               />
             </div>
 
-            {/* Right Side - Next Match Card */}
+            {/* Carte du prochain match à droite */}
             <div className="w-full lg:w-auto">
               <div className="lg:absolute lg:right-8 lg:top-1/2 lg:-translate-y-1/2">
                 <NextMatchCard />

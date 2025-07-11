@@ -87,7 +87,7 @@ const BestPlayersComponent = () => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   return (
-    <section className="w-full container mx-auto title my-20">
+    <section className="w-full container mx-auto title my-20 px-4">
       {/* Titre */}
       <div className="flex items-center mb-8">
         <div className="w-2 h-12 bg-orange-500 mr-6"></div>
