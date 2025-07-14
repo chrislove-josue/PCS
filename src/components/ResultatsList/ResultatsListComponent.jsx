@@ -28,7 +28,7 @@ function ResultatsListComponent() {
           <Carousel className="object-cover w-full h-full" />
         </div>
         <div className="absolute inset-0 z-0 bg-black bg-opacity-60" />
-        <section className="relative max-w-6xl mx-auto z-10">
+        <section className="relative z-10 max-w-6xl mx-auto">
           {/* Passer selectedMatch, selectedPhase, et selectedDate à TournamentBanner */}
           <TournamentBanner match={selectedMatch}
            phase={selectedPhase} date={selectedDate}

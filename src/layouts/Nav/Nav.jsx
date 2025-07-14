@@ -203,8 +203,8 @@ const Nav = () => {
             )}
           </button>
           {openMenu === 'calendar' && (
-            <ul className="dropdown-menu absolute p-5 text-white z-10 gap-10 flex flex-col bg-[#451301] text-xl">
-              <li><NavLink to="/calendar" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>CALENDRIER</NavLink></li>
+            <ul className="dropdown-menu absolute z-30 p-5 text-white gap-10 flex flex-col bg-[#451301] text-xl">
+            <li><NavLink to="/calendar" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>CALENDRIER</NavLink></li>
               <li><NavLink to="/resultsList" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>RÉSULTATS</NavLink></li>
             </ul>
           )}

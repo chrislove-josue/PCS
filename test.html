@@ -1,0 +1,168 @@
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terrain Football - Barça vs Chelsea 2024-2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+    /* Terrain avec lignes */
+    .terrain {
+        background: #238636; /* vert gazon */
+        position: relative;
+    }
+
+    /* Style joueur */
+    .player {
+        position: absolute;
+        background: black;
+        color: white;
+        border-radius: 50%;
+        width: 56px;
+        height: 56px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-size: 11px;
+        font-weight: 600;
+        border: 2px solid;
+        text-align: center;
+        padding: 2px;
+        user-select: none;
+        cursor: default;
+        line-height: 1.1;
+    }
+
+    .player.red {
+        border-color: #ef4444; /* rouge */
+    }
+    .player.blue {
+        border-color: #3b82f6; /* bleu */
+    }
+    </style>
+    </head>
+    <body class="bg-black text-white font-sans">
+
+    <div class="max-w-4xl mx-auto p-6 flex flex-col space-y-12">
+
+    <!-- Chelsea 2024-2025 (3-4-3) -->
+    <div class="bg-white text-black rounded shadow-lg p-4">
+        <header class="flex justify-between items-center mb-4">
+        <div>
+            <h1 class="font-bold text-lg">Chelsea FC</h1>
+            <p class="text-red-600 font-semibold">Entraîneur - Mauricio Pochettino</p>
+        </div>
+        <div>
+            <p class="font-bold">Formation</p>
+            <p class="text-red-600 font-semibold">3-4-3</p>
+        </div>
+        </header>
+
+        <div class="terrain rounded h-[400px] w-full shadow-inner border border-green-900">
+
+        <!-- Gardien -->
+        <div class="player red" style="bottom: 10px; left: 50%; transform: translateX(-50%);">
+            Kepa<br>#1
+        </div>
+
+        <!-- Défenseurs (3) -->
+        <div class="player red" style="bottom: 110px; left: 20%;">
+            Koulibaly<br>#26
+        </div>
+        <div class="player red" style="bottom: 110px; left: 50%; transform: translateX(-50%);">
+            Fofana<br>#3
+        </div>
+        <div class="player red" style="bottom: 110px; left: 80%;">
+            Badiashile<br>#28
+        </div>
+
+        <!-- Milieux (4) -->
+        <div class="player red" style="bottom: 230px; left: 10%;">
+            Mudryk<br>#19
+        </div>
+        <div class="player red" style="bottom: 230px; left: 35%;">
+            Fernández<br>#8
+        </div>
+        <div class="player red" style="bottom: 230px; left: 65%;">
+            Mount<br>#19
+        </div>
+        <div class="player red" style="bottom: 230px; left: 90%;">
+            James<br>#24
+        </div>
+
+        <!-- Attaquants (3) -->
+        <div class="player red" style="top: 50px; left: 20%;">
+            Sterling<br>#7
+        </div>
+        <div class="player red" style="top: 50px; left: 50%; transform: translateX(-50%);">
+            Jackson<br>#9
+        </div>
+        <div class="player red" style="top: 50px; left: 80%;">
+            Aubameyang<br>#27
+        </div>
+        </div>
+    </div>
+
+    <!-- FC Barcelone 2024-2025 (4-3-3) -->
+    <div class="bg-white text-black rounded shadow-lg p-4">
+        <header class="flex justify-between items-center mb-4">
+        <div>
+            <h1 class="font-bold text-lg">FC Barcelone</h1>
+            <p class="text-blue-600 font-semibold">Entraîneur - Xavi Hernández</p>
+        </div>
+        <div>
+            <p class="font-bold">Formation</p>
+            <p class="text-blue-600 font-semibold">4-3-3</p>
+        </div>
+        </header>
+
+        <div class="terrain rounded h-[400px] w-full shadow-inner border border-green-900">
+
+        <!-- Gardien -->
+        <div class="player blue" style="bottom: 10px; left: 50%; transform: translateX(-50%);">
+            Ter Stegen<br>#1
+        </div>
+
+        <!-- Défenseurs (4) -->
+        <div class="player blue" style="bottom: 110px; left: 15%;">
+            Baldé<br>#3
+        </div>
+        <div class="player blue" style="bottom: 110px; left: 35%;">
+            Araujo<br>#4
+        </div>
+        <div class="player blue" style="bottom: 110px; left: 65%;">
+            Koundé<br>#23
+        </div>
+        <div class="player blue" style="bottom: 110px; left: 85%;">
+            Christensen<br>#15
+        </div>
+
+        <!-- Milieux (3) -->
+        <div class="player blue" style="bottom: 230px; left: 20%;">
+            Busquets<br>#5
+        </div>
+        <div class="player blue" style="bottom: 230px; left: 50%; transform: translateX(-50%);">
+            Pedri<br>#16
+        </div>
+        <div class="player blue" style="bottom: 230px; left: 80%;">
+            Gavi<br>#30
+        </div>
+
+        <!-- Attaquants (3) -->
+        <div class="player blue" style="top: 50px; left: 15%;">
+            Lewandowski<br>#9
+        </div>
+        <div class="player blue" style="top: 50px; left: 50%; transform: translateX(-50%);">
+            Raphinha<br>#22
+        </div>
+        <div class="player blue" style="top: 50px; left: 80%;">
+            Yamile<br>#7
+        </div>
+        </div>
+    </div>
+
+    </div>
+
+    </body>
+    </html>
