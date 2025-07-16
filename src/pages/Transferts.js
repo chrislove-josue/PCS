@@ -10,8 +10,8 @@ const Transferts = () => {
   return (
     <Fragment>
     <Layout>
-      <SearchPanel/>
       <PlayerCards/>
+      <SearchPanel/>
     </Layout>
     </Fragment>
   );
