@@ -21,6 +21,8 @@ import FindSoccerField from './pages/announcement/FindSoccerField'
 import OrganizeMatchesTournaments from './pages/announcement/OrganizeMatchesTournaments'
 import Transferts from './pages/Transferts';
 import Concept from './pages/Concept';
+import FranchiseLicence from './pages/FranchiseLicence';
+import FindMatch from './pages/FindMatch';
 import Calendar from './pages/Calendar';
 import Shop from './pages/Shop';
 import Error500 from './pages/Error500';
@@ -37,11 +39,10 @@ const App = () => {
       <Route path="/findSoccerField" element={<FindSoccerField />} />
       <Route path="/organizeMatchesTournaments" element={<OrganizeMatchesTournaments />} />
       <Route path="/calendar" element={<Calendar />} />
-
-
       <Route path="/resultsList" element={<ResultsList />} />
       <Route path="/teams" element={<Teams />} />
       <Route path="/shop" element={<Shop />} />
+      <Route path="/licence_franchise" element={<FranchiseLicence />} />
       <Route path="/transferts" element={<Transferts />} />
       <Route path="/findReferee" element={<FindReferee />} />
       <Route path="/findSoccerField" element={<FindSoccerField />} />
@@ -50,6 +51,7 @@ const App = () => {
       <Route path="/newsList" element={<NewsList />} />
       <Route path="/players" element={<Players />} />
       <Route path="/referees" element={<Referees />} />
+      <Route path="/findMatch" element={<FindMatch />} />
       <Route path="/coach" element={<Coach />} />
       <Route path="/licenses" element={<Licenses />} />
       <Route path="/franchises" element={<Franchises />} />
