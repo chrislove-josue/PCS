@@ -136,7 +136,7 @@ const Nav = () => {
           {/* Autres menus */}
           <NavLink to="/teams" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ÉQUIPES</NavLink>
           <NavLink to="/shop" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>BOUTIQUE</NavLink>
-          <NavLink to="/become-licence" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>DEVENIR LICENCE/FRANCHISE</NavLink>
+          <NavLink to="/licence_franchise" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>DEVENIR LICENCE/FRANCHISE</NavLink>
           <NavLink to="/transferts" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>TRANSFERTS/ACHATS DE JOUEURS</NavLink>
 
           {/* Menu déroulant ANNONCES */}
@@ -211,7 +211,7 @@ const Nav = () => {
         </div>
         <NavLink to="/teams" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ÉQUIPES</NavLink>
         <NavLink to="/shop" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>BOUTIQUE</NavLink>
-        <NavLink to="/become-licence" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>DEVENIR LICENCE/FRANCHISE</NavLink>
+        <NavLink to="/licence_franchise" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>DEVENIR LICENCE/FRANCHISE</NavLink>
         <NavLink to="/transferts" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>TRANSFERTS/ACHATS DE JOUEURS</NavLink>
         <div className="relative dropdown">
           <button
