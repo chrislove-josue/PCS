@@ -1,34 +1,36 @@
-// src/ResultsList.js
-import React from 'react';
-import Layout from '../layouts/LayoutComponent';
-// import ResultContentComponent from '../components/calendar/ResultContentComponent';
-import SideBar from '../ui-components/SideBar';
-import { teamsCategories } from '../components/DataFront';
-import ScheduleHeaderComponent from '../ui-components/ScheduleHeaderComponent';
-import TeamsContentComponent from '../components/Teams/TeamsContentComponent';
+import React from "react";
+import Layout from "../layouts/LayoutComponent";
+import Tournament from "../components/Tournament/Tournament";
 
+import img1 from "../assets/arriere_plan.jpg";
+import Carousel from "../ui-components/Carousel/Carousel";
 
 const Teams = () => {
-  return (
-    <div>
-    <Layout>
-    <ScheduleHeaderComponent title="Toutes les equipes" />
-   {/* <ResultContentComponent />  */}
-   <div className='sm:flex '>
-        <SideBar title="Categorie des équipes" Categories ={teamsCategories} />
-  {/* modifier props categorie   */}
-  <div className='grid grid-cols-1 w-full '>
-    
-  <TeamsContentComponent categorie="Region" />
-      <TeamsContentComponent categorie="Département" />
+  const images = [img1];
 
-  </div>
+  return (
+    <Layout>
+      <div className="relative w-full min-h-screen overflow-hidden">
+
+        <div className="absolute inset-0 z-0">
+          <Carousel
+            images={images}
+            className="absolute inset-0 h-full w-full z-0"
+          />
+
+          <div className="absolute inset-0 bg-black/70 z-10 pointer-events-none" />
         </div>
+
+        <div className="absolute top-1/2 left-1/2 w-[900px] h-[1000px] -translate-x-1/2 -translate-y-1/2 bg-orange-400/30 rounded-full blur-3xl z-20 pointer-events-none" />
+
+        <div className="relative z-30">
+          <Tournament />
+        </div>
+        
+      </div>
+
     </Layout>
-    </div>
   );
 };
 
 export default Teams;
-
-
