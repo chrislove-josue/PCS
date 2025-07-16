@@ -60,14 +60,14 @@ const SideBar = ({ title, Categories }) => {
         {/* Ligne de filtre avec texte dynamique et icône */}
         <div className="flex items-center gap-x-2 mb-6">
           <img src="/assets/images/public/sort.png" alt="Sort Icon" className="h-5" /> 
-          <span className="text-base">{title}</span>
+          <span className="text-xs">{title}</span>
         </div>
 
         {/* Sections */}
         <div className="space-y-4">
           {Categories.map((category) => (
             <div key={category.id}>
-              <h4 className="text-sm font-medium text-gray-300">{category.title}</h4>  {/* Affichage du titre de chaque catégorie */}
+              <h4 className="text-xs font-medium text-gray-300">{category.title}</h4>  {/* Affichage du titre de chaque catégorie */}
               <hr className="border-gray-600 mt-1" />
             </div>
           ))}

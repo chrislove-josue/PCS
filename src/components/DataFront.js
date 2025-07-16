@@ -715,38 +715,77 @@ export const categoriesData = {
 export const productsData = [
   {
     id: 1,
+    categoryId: 1,
     name: "Chaussures moulées",
     price: 100.00,
     rating: 4,
     image: product1,
+    description: "Chaussures de football professionnelles avec crampons moulés",
+    sizes: ["38", "39", "40", "41", "42"],
+    colors: ["Noir", "Blanc"],
+    features: [
+      "Semelle en TPU haute performance",
+      "Matériau synthétique respirant",
+      "Poids léger : 220g"
+    ]
   },
   {
     id: 2,
+    categoryId: 2,
     name: "Gourde d'eau",
     price: 35.00,
     rating: 4,
     image: product2,
+    description: "Gourde sportive isotherme 750ml",
+    features: [
+      "Capacité : 750ml",
+      "Conservation du froid 24h",
+      "Sans BPA"
+    ]
   },
   {
     id: 3,
+    categoryId: 3,
     name: "Porte clés",
     price: 20.00,
     rating: 4,
     image: product3,
+    description: "Porte-clés officiel du club",
+    colors: ["Blanc", "Bleu"]
   },
   {
     id: 4,
-    name: "Maillot du Real ",
+    categoryId: 4,
+    name: "Maillot du Real Madrid",
     price: 100.00,
     rating: 4,
     image: product4,
+    description: "Maillot domicile saison 2023/2024",
+    sizes: ["S", "M", "L", "XL"],
+    colors: ["Blanc"],
+    features: [
+      "100% polyester recyclé",
+      "Logo brodé",
+      "Technologie Dry-Fit"
+    ],
+    additionalImages: [
+      product4, // Remplacez par d'autres images si disponibles
+      product4  // Idem
+    ]
   },
   {
     id: 5,
-    name: "Coup",
+    categoryId: 5,
+    name: "Ballon d'entraînement",
     price: 100.00,
     rating: 4,
     image: product5,
+    description: "Ballon taille 5 professionnel",
+    features: [
+      "Surface texturée pour une meilleure adhérence",
+      "Panneaux thermocollés",
+      "Poids FIFA standard"
+    ]
   }
 ];
 
