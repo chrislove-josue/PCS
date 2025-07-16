@@ -1,7 +1,7 @@
 // src/FranchiseLicence.js
 import React from 'react';
 import Layout from '../layouts/LayoutComponent';
-import ConceptComponent from '../components/Concept/ConceptComponent';
+import MainComponent from '../components/Franchise_Licence/MainComponent';
 
 // import Layout from '../layouts/LayoutsComponents';
 
@@ -12,7 +12,7 @@ const FranchiseLicence = () => {
       {/* <Layout> */}
       <div className="home-content">
       <Layout>
-        <ConceptComponent />
+        <MainComponent />
       </Layout>
 
     </div>
