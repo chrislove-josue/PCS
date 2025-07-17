@@ -193,7 +193,7 @@ const Nav = () => {
       )}
 
       {/* Menu classique pour les écrans plus larges */}
-      <div className="items-center mx-auto max-w-6xl justify-between hidden font-semibold lg:text-[25px] xl:text-xl lg:flex">
+      <div className="items-center mx-auto max-w-6xl justify-between hidden font-medium lg:text-[25px] xl:text-xl lg:flex">
         <NavLink to="/" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ACCUEIL</NavLink>
         <NavLink to="/concept" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>CONCEPT</NavLink>
         <div className="relative dropdown">
