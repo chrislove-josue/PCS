@@ -8,15 +8,15 @@ const ProductCard = ({ product }) => {
 
   const handleClick = () => {
     navigate(`/product/${product.id}`, {
-      state: { product }
+      state: { product },
     });
   };
 
-  const renderStars = (rating) => {
-    return [...Array(5)].map((_, i) => (
+  const renderStars = () => {
+    return [...Array(4)].map((_, index) => (
       <span 
-        key={i} 
-        className={i < rating ? 'text-yellow-400' : 'text-gray-300'}
+        key={index}
+        className={`text-sm ${index < product.rating ? 'text-white' : 'text-white'}`}
       >
         ★
       </span>
@@ -24,50 +24,40 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <div 
-      className="bg-gray-800 rounded-lg overflow-hidden shadow-lg cursor-pointer transition-transform hover:scale-105 group"
+    <div
       onClick={handleClick}
+      className="w-full overflow-hidden cursor-pointer transition-transform hover:scale-105"
     >
-      <div className="relative pt-[100%] overflow-hidden">
-        <img
-          src={product.image}
-          alt={product.name}
-          className="absolute top-0 left-0 w-full h-full object-cover group-hover:opacity-90 transition-opacity"
+      {/* Image Container */}
+      <div className="relative mb-4 w-full h-[300px] border-4 border-orange-500 rounded-lg overflow-hidden">
+                <img
+                  src={product.image}
+                  alt={product.name}
+                  className="w-full h-full object-cover"
+              
           loading="lazy"
         />
       </div>
-      
-      <div className="p-4">
-        <div className="flex items-center mb-1">
-          {renderStars(product.rating)}
-          <span className="text-gray-400 text-xs ml-1">({product.rating}.0)</span>
+
+      {/* Product Info */}
+      <div className="p-3">
+        {/* Rating */}
+        <div className="flex">
+          {renderStars()}
         </div>
-        
-        <h3 className="text-white font-medium truncate">{product.name}</h3>
-        
-        <div className="mt-2 flex items-center justify-between">
-          <span className="text-orange-500 font-bold">
-            {product.price.toFixed(2)}€
-          </span>
-          {product.colors && (
-            <div className="flex space-x-1">
-              {product.colors.slice(0, 2).map((color, i) => (
-                <div 
-                  key={i}
-                  className="w-3 h-3 rounded-full border border-gray-400"
-                  style={{ 
-                    backgroundColor: color === 'Blanc' ? '#fff' : 
-                                  color === 'Noir' ? '#000' : 
-                                  color === 'Bleu' ? '#2563eb' : '#ccc'
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </div>
+
+        {/* Product Name */}
+        <h3 className="text-white text-sm font-medium mt-1 line-clamp-2">
+          {product.name}
+        </h3>
+
+        {/* Price */}
+        <p className="text-orange-500 text-sm font-bold mt-1">
+          {product.price.toFixed(2)}$
+        </p>
       </div>
     </div>
   );
 };
 
-export default React.memo(ProductCard);
+export default ProductCard;
