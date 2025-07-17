@@ -61,9 +61,24 @@ body {
   font-style: normal;
 }
 
+/* @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400&display=swap'); */
+
+
+@font-face {
+  font-family: "Inter";
+  src: url("../../public/assets/Inter/InterVariable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+}
+
 .title {
   font-family: "Smooch Sans", sans-serif;
 }
 span{
     
+}
+
+.subtitle {
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
 }

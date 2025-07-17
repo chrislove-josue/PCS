@@ -84,7 +84,7 @@ const NextMatchCard = () => {
         ))}
       </div>
       
-      <p className="text-white text-center text-xs sm:text-sm">
+      <p className="text-white text-center subtitle text-xs sm:text-sm">
         Rejoignez-nous pour vivre des moments <br /> inoubliables
       </p>
     </div>

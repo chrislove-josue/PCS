@@ -12,21 +12,27 @@ const AccueilHero = () => {
       </div>
 
       {/* Contenu par-dessus le carousel */}
-      <div className="relative z-20">
+      <div className="relative z-20 max-w-6xl mx-auto">
         <div className="container h-screen px-4 mx-auto md:mx-6 lg:mx-8 flex flex-col justify-center">
-          <div className="flex flex-col items-center justify-between h-full py-12 lg:flex-row">
+          <div className="flex flex-col items-center justify-between h-full py-8 lg:flex-row">
             {/* Texte à gauche */}
             <div className="flex flex-col items-center w-full mb-8 lg:w-1/2 lg:mb-0 lg:items-start sm:w-4/5">
               <Carousel_text 
                 subtitle="BIENVENU SUR"
-                title="PREMIER CLASS SOCCER"
+                title={
+                  <img
+                  src="/assets/images/homePageHero.svg"
+                  alt="Premier Class Soccer"
+                  className="w-full h-auto"
+                />
+                }
                 content="Rejoignez-nous pour vivre des moments inoubliables, révéler votre talent et faire partie d'une communauté passionnée."
                 buttonText="INSCRIVEZ-VOUS"
-                className="flex flex-col items-center lg:items-start"
-                subtitleClass="text-stone-300 text-2xl md:text-4xl mb-4 text-center"
-                titleClass="text-white text-4xl md:text-7xl font-bold mb-1 text-center lg:text-left w-full"
-                contentClass="text-white text-base md:text-lg mb-8 text-center lg:text-left w-full"
-                buttonClass="bg-[#FF4500] text-white px-8 font-semibold py-3 rounded hover:bg-[#FF5722] transition-colors self-center lg:self-start"
+                className="flex flex-col px-2 items-start"
+                subtitleClass="text-stone-300 text-4xl mb-4 "
+                titleClass="my-1 -ml-4"
+                contentClass="text-white  subtitle mb-8  text-left w-full"
+                buttonClass="bg-[#FF4500] text-white px-8 font-semibold py-3 rounded hover:bg-[#FF5722] transition-colors self-center self-start"
               />
             </div>
 

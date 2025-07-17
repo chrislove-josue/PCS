@@ -4,7 +4,7 @@ import { FaChevronRight } from 'react-icons/fa'; // Import des icônes
 const Footer = () => {
   return (
     <footer className="py-10 text-white bg-custom-gray">
-      <div className="grid grid-cols-1 gap-8 px-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-8 px-4 sm:grid-cols-2 lg:grid-cols-3 mx-auto max-w-6xl">
         {/* Première card - Contact Info */}
         <div className="p-6 ">
           <h3 className="mb-4 text-xl font-semibold">Contact Info</h3>

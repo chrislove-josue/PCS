@@ -39,12 +39,12 @@ const Nav = () => {
 
   return (
     <div
-      className="flex flex-col gap-4 px-2 py-6 text-white Nav title"
+      className="flex flex-col gap-4 py-6 text-white Nav  title "
       style={{
         background: `linear-gradient(180deg, #FF4500 -50%, #000000 100%)`
       }}
     >
-      <div className="flex items-center justify-between w-full px-2">
+      <div className="flex items-center justify-between w-full px-4 mx-auto max-w-6xl">
         <img src={logo} alt="Logo" className="w-16 h-auto" />
 
         {/* Icônes visibles sur mobile et ordinateur */}
@@ -95,7 +95,7 @@ const Nav = () => {
 
       {/* Menu mobile ouvert */}
       {isMobileMenuOpen && (
-        <div className="flex flex-col items-start gap-3 mt-4 text-xl font-medium text-white lg:hidden">
+        <div className="flex flex-col mx-auto max-w-6xl items-start gap-3 mt-4 text-xl font-medium text-white lg:hidden">
           <NavLink to="/" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ACCUEIL</NavLink>
           <NavLink to="/concept" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>CONCEPT</NavLink>
 
@@ -154,7 +154,7 @@ const Nav = () => {
               )}
             </button>
             {openMenu === 'annonces' && (
-              <ul className="z-10 flex flex-col gap-2 p-5 text-white dropdown-menu">
+              <ul className="z-10 flex flex-col gap-2 p-5 text-white dropdown-menu uppercase">
                 <NavLink
                   to="/findReferee"
                   className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}
@@ -176,6 +176,13 @@ const Nav = () => {
                 >
                   PROPOSER OU ORGANISER MATCH OU TOURNOIS
                 </NavLink>
+                <NavLink
+                  to="/newspcs"
+                  className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}
+                  onClick={closeMenu}
+                >
+                  les annonces de la comptition pcs
+                </NavLink>
               </ul>
             )}
           </div>
@@ -186,7 +193,7 @@ const Nav = () => {
       )}
 
       {/* Menu classique pour les écrans plus larges */}
-      <div className="items-center justify-between hidden px-2 mt-6 font-medium lg:text-[25px] xl:text-xl lg:flex">
+      <div className="items-center mx-auto max-w-6xl justify-between hidden font-semibold lg:text-[25px] xl:text-xl lg:flex">
         <NavLink to="/" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ACCUEIL</NavLink>
         <NavLink to="/concept" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>CONCEPT</NavLink>
         <div className="relative dropdown">
@@ -232,6 +239,7 @@ const Nav = () => {
               <li><NavLink to="/findMatch" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>PROPOSER OU TROUVER  match ou tournois</NavLink></li>
               <li><NavLink to="/findSoccerField" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>PROPOSER OU TROUVER UN TERRAIN</NavLink></li>
               <li><NavLink to="/organizeMatchesTournaments" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>PROPOSER OU ORGANISER MATCH OU TOURNOIS</NavLink></li>
+              <li><NavLink to="/newspcs" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>les annonces de la compétition pcs</NavLink></li>
             </ul>
           )}
         </div>
