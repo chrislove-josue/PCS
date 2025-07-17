@@ -80,10 +80,10 @@ const PlayerCards = ({ data = playersData }) => {
               <p className="mt-2 text-sm text-gray-300 line-clamp-2">{player.description}</p>
               <div className="mt-4 flex gap-2 flex-col md:flex-row">
                 <button className="bg-white text-black px-4 py-2 rounded text-sm">
-                  Voir plus
+                  Voir détails
                 </button>
-                <button className="bg-[#FF4500] px-4 py-2 rounded text-sm">
-                  Négocier
+                <button className="bg-[#FF4500] px-2 py-2 rounded text-sm">
+                  Faire une offre
                 </button>
               </div>
             </div>

@@ -22,10 +22,10 @@ const SearchPanelForm = () => {
     }),
     option: (base, { isFocused, isSelected }) => ({
       ...base,
-      backgroundColor: isSelected 
-        ? '#782101' 
-        : isFocused 
-          ? '#782101' 
+      backgroundColor: isSelected
+        ? '#782101'
+        : isFocused
+          ? '#782101'
           : '#292425',
       color: 'white',
       '&:active': {
@@ -48,81 +48,82 @@ const SearchPanelForm = () => {
 
   return (
     <div className="bg-[#292425] p-8 rounded-lg">
-      <h2 className="text-[#FF4500] font-bold text-2xl mb-6 title">Profil Recherché</h2>
-      
       <form className="space-y-4">
         <div className="space-y-2">
-          <label className="block text-gray-300">Joueurs ou coach</label>
+          <label className="block text-gray-300">Nom de l'Equipe Intéressée</label>
           <Select
             options={options}
             styles={customStyles}
-            placeholder="Sélectionner..."
+            placeholder="Paris SG"
             className="text-gray-300 rounded"
             isSearchable={false}
           />
         </div>
 
         <div className="space-y-2">
-          <label className="block text-gray-300">Nom</label>
-          <input 
+          <label className="block text-gray-300">Montant offert</label>
+          <input
             type="text"
-            placeholder="Lionel Messi"
+            placeholder="90M€"
             className="w-full bg-[#292425] text-gray-300 p-3 rounded border border-white h-[50px]" // Hauteur uniforme
           />
         </div>
 
-        <div className="space-y-2">
-          <label className="block text-gray-300">Club Actuel</label>
-          <input 
-            type="text"
-            placeholder="Paris SG"
-            className="w-full bg-[#292425] text-gray-300 p-3 rounded border border-white h-[50px]" // Hauteur uniforme
-          />
-        </div>
+
 
         <div className="space-y-2">
-          <label className="block text-gray-300">Valeur Estimée</label>
+          <label className="block text-gray-300">Coordonées du responsable</label>
           <div className="grid grid-cols-2 gap-4">
-            <input 
+            <input
               type="text"
-              placeholder="90M€"
+              placeholder="Nom de l'organisateur"
               className="w-full bg-[#292425] text-gray-300 p-3 rounded border border-white h-[50px]" // Hauteur uniforme
             />
-            <input 
+            <input
               type="text"
-              placeholder="100M€"
+              placeholder="Telephone"
+              className="w-full bg-[#292425] text-gray-300 p-3 rounded border border-white h-[50px]" // Hauteur uniforme
+            />
+            <input
+              type="text"
+              placeholder="Email"
               className="w-full bg-[#292425] text-gray-300 p-3 rounded border border-white h-[50px]" // Hauteur uniforme
             />
           </div>
+
+        </div>
+        <div className="space-y-2">
+          <label className="block text-gray-300">Proposer une Date Limite pour Réponse</label>
+          <input
+            type="text"
+            placeholder="23-09-2025"
+            className="w-full bg-[#292425] text-gray-300 p-3 rounded border border-white h-[50px]" // Hauteur uniforme
+          />
         </div>
 
         <div className="space-y-2">
-          <label className="block text-gray-300">Statistique</label>
+          <label className="block text-gray-300">Conditions Spécifiques</label>
           <div className="grid grid-cols-2 gap-4">
-            <input 
+            <input
               type="text"
-              placeholder="10 Buts"
-              className="w-full bg-[#292425] text-gray-300 p-3 rounded border border-white h-[50px]" // Hauteur uniforme
+              placeholder="Lorem Ipsum Dolor Sit Amet Consectetur Adipiscing Elit Sed Do Elusmod Tempor"
+              className="w-full bg-[#292425] text-gray-300 p-3 rounded border border-white h-[80px]" // Hauteur uniforme
             />
-            <input 
-              type="text"
-              placeholder="20 Buts"
-              className="w-full bg-[#292425] text-gray-300 p-3 rounded border border-white h-[50px]" // Hauteur uniforme
-            />
+            
           </div>
         </div>
 
         <div className="space-y-2">
           <label className="block text-gray-300">Dernier Transfert</label>
-          <input 
+          <input
             type="text"
-            placeholder="2023"
-            className="w-full bg-[#292425] text-gray-300 p-3 rounded border border-white h-[50px]" // Hauteur uniforme
+            placeholder="Lorem Ipsum Dolor Sit Amet Consectetur Adipiscing Elit Sed Do Elusmod Tempor"
+            className="w-full bg-[#292425] text-gray-300 p-3 rounded border border-white h-[80px]" // Hauteur uniforme
           />
         </div>
 
-        <button 
-          type="submit" 
+        <button
+          type="submit"
           className="bg-[#FF4500] text-white font-bold px-8 py-2 transition-colors mt-4 text-sm hover:bg-[#ff5a1f] rounded"
         >
           Rechercher

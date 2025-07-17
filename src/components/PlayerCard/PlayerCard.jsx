@@ -57,10 +57,10 @@ const PlayerCard = ({ player }) => {
         {/* Boutons d'action */}
         <div className="flex gap-2">
           <button className="bg-white/20 hover:bg-white/30 px-4 py-1 rounded transition-colors text-black">
-            Voir plus
+            Voir détails
           </button>
           <button className="bg-orange-600 hover:bg-orange-700 px-4 py-1 rounded transition-colors text-white">
-            Acheter
+            Faire une offre
           </button>
         </div>
       </div>
