@@ -41,7 +41,7 @@ const NextMatchCard = () => {
   }, []);
 
   return (
-    <div className="w-[90vw] sm:w-[400px] bg-transparent p-6 sm:p-12 shadow-xl border-2 rounded border-[#FF4500] relative mx-auto">
+    <div className="w-[90vw] sm:w-[420px] bg-transparent p-6  shadow-xl border-2 rounded border-[#FF4500] relative mx-auto">
       <h2 className="text-white text-center text-xl sm:text-2xl font-normal mb-6 whitespace-nowrap">
         NOTRE PROCHAIN MATCH
       </h2>

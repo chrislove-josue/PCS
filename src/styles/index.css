@@ -20,6 +20,11 @@
   display: none;
 }
 
+html, body {
+  overflow-x: hidden;
+}
+
+
 @font-face {
   font-family: "Poppins";
   src: url("../../public/assets/Poppins/Poppins-Regular.ttf") format("truetype");

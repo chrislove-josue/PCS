@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
-import { FaComments } from 'react-icons/fa';
-import { IoSearchOutline } from "react-icons/io5";
+// import { FaComments } from 'react-icons/fa';
+// import { IoSearchOutline } from "react-icons/io5";
 import { TiArrowSortedDown, TiArrowSortedUp } from "react-icons/ti";
 import logo from '../../assets/logo.svg';
 
@@ -44,18 +44,18 @@ const Nav = () => {
         background: `linear-gradient(180deg, #FF4500 -50%, #000000 100%)`
       }}
     >
-      <div className="flex items-center justify-between w-full px-4 mx-auto max-w-6xl">
+      <div className="flex items-center justify-between w-full px-4 md:px-6 mx-auto max-w-6xl">
         <img src={logo} alt="Logo" className="w-16 h-auto" />
 
         {/* Icônes visibles sur mobile et ordinateur */}
-        <div className="flex items-center gap-3 ml-auto">
+        {/* <div className="flex items-center gap-3 ml-auto">
           <div className="text-xl chat-icon">
             <FaComments />
           </div>
           <div className="text-xl search-icon">
             <IoSearchOutline />
           </div>
-        </div>
+        </div> */}
 
         {/* Menu hamburger uniquement pour mobile */}
         <div className="flex items-center ml-4 lg:hidden" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>

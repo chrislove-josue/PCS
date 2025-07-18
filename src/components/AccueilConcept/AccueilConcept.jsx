@@ -30,9 +30,9 @@ const AccueilConcept = () => {
   ];
 
   return (
-    <div className="bg-[#3D3D3D] px-8 h-auto w-full">
+    <div className="bg-[#3D3D3D] px-4 lg:px-10 h-auto  w-full">
       {/* <Carousel /> */}
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-6xl mx-auto sm:px-6 md:px-16 lg:px-36">
         {/* En-tête avec le composant Title */}
         <div className="mb-12">
           <Title

@@ -5,7 +5,7 @@ import world from '../../assets/world.svg';
 const MatchList = () => {
   return (
     <div className="bg-[#3D3D3D] text-white min-h-screen px-8 flex items-center lg:h-auto">
-      <div className="w-full">
+      <div className="w-full mx-auto max-w-6xl  sm:px-6 md:px-16 lg:px-24">
         <div className="flex items-center mb-6 gap-2">
           <img src={world} alt="World" className="w-6 h-6 rounded-full" />
           <h1 className="text-lg font-semibold">{matchesData[0].competition}</h1>

@@ -10,16 +10,17 @@ const NewsComponent = ({ category }) => {
     : articlesData;
 
   return (
-    <section className=" p-[30px] lg:p-[90px] sm:p-[40px] relative bg-center bg-cover bg-no-repeat container mx-auto"
+    <section className=" py-4 relative bg-center bg-cover bg-no-repeat"
      style={{ backgroundImage: 'url(/assets/images/public/couper.svg)' }}>
       
       <div className=" absolute top-0 left-0 w-full h-full bg-black opacity-50 z-0"></div>
 
       {/* section content main  */}
-      <div className="mx-auto  relative z-10">
+      <div className="w-full mx-auto relative max-w-6xl  px-4 md:px-10 lg:px-28">
+
         {/* title section */}
         <div className="flex items-center w-full">
-          <div className="w-2 h-16 bg-custom-orange mr-6 ml-6 mt-6 sm:mt-0 sm:ml-0"></div>
+          <div className="w-2 h-16 bg-custom-orange mr-6 mt-6 sm:mt-0 sm:ml-0"></div>
           <h2 className="text-3xl mt-4 sm:mt-0 font-semibold text-white">Actualités</h2>
         </div>
 
@@ -36,8 +37,8 @@ const NewsComponent = ({ category }) => {
         </div>
 
         {/* Articles list */}
-        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
-          {filteredArticles.slice(0, 4).map((article) => (
+        <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredArticles.slice(0, 3).map((article) => (
             <ArticleCard
               key={article.id}   
               imageUrl={article.imageUrl}
