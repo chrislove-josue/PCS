@@ -13,10 +13,10 @@ const AccueilHero = () => {
 
       {/* Contenu par-dessus le carousel */}
       <div className="relative z-20 max-w-6xl mx-auto">
-      <div className="container h-auto md:h-[60vh] lg:h-screen px-4 mx-auto lg:mx-8 flex flex-col justify-center">
+      <div className="container h-auto md:h-[60vh] lg:h-screen px-4 mx-auto lg:px-8 flex flex-col justify-center">
       <div className="flex flex-col items-center justify-between h-full py-8 md:flex-row">
             {/* Texte à gauche */}
-            <div className="flex flex-col w-full mb-8 md:w-1/2 md:mb-0 md:items-start sm:w-4/5">
+            <div className="flex flex-col w-full mb-4 md:w-1/2 md:mb-0 md:items-start sm:w-4/5">
               {/* <Carousel_text 
                 subtitle="BIENVENU SUR"
                 title={
