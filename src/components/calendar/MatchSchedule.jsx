@@ -15,11 +15,41 @@ const teams = [
 
 const groupes = ["Groupe A", "Groupe B", "Groupe C", "Groupe D"];
 const horaires = ["18:00", "19:30", "20:45", "22:00"];
-const lieux = ["Stade de l'Amitié", "Stade Charles de Gaulle", "Stade Général Mathieu Kérékou", "Stade René Pleven", "Complexe UAC", "Terrain Akpakpa", "Stade Parakou", "Stade de Porto-Novo"];
+const lieux = [
+  "Stade de l'Amitié",
+  "Stade Charles de Gaulle",
+  "Stade Général Mathieu Kérékou",
+  "Stade René Pleven",
+  "Complexe UAC",
+  "Terrain Akpakpa",
+  "Stade Parakou",
+  "Stade de Porto-Novo",
+];
 
 const generateNext7Days = () => {
-  const jours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
-  const mois = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+  const jours = [
+    "Dimanche",
+    "Lundi",
+    "Mardi",
+    "Mercredi",
+    "Jeudi",
+    "Vendredi",
+    "Samedi",
+  ];
+  const mois = [
+    "Janvier",
+    "Février",
+    "Mars",
+    "Avril",
+    "Mai",
+    "Juin",
+    "Juillet",
+    "Août",
+    "Septembre",
+    "Octobre",
+    "Novembre",
+    "Décembre",
+  ];
   const today = new Date();
   const days = [];
 
@@ -27,7 +57,7 @@ const generateNext7Days = () => {
     const date = new Date(today);
     date.setDate(today.getDate() + i);
     const dayName = jours[date.getDay()];
-    const day = date.getDate().toString().padStart(2, '0');
+    const day = date.getDate().toString().padStart(2, "0");
     const monthName = mois[date.getMonth()];
     days.push(`${dayName} ${day} ${monthName}`);
   }
@@ -38,54 +68,53 @@ const generateNext7Days = () => {
 const getRandom = (array) => array[Math.floor(Math.random() * array.length)];
 
 const generateRandomMatches = () => {
-    const days = generateNext7Days();
-    const data = {};
-  
-    days.forEach(date => {
-      data[date] = {};
-  
-      phases.forEach(phase => {
-        const numTeams = Math.floor(Math.random() * 13) + 8; // Génère entre 8 et 20 équipes
-        const numJournees = Math.floor(Math.random() * 2) + 1;
-        const journees = [];
-  
-        for (let j = 1; j <= numJournees; j++) {
-          const games = [];
-  
-          for (let m = 0; m < 2; m++) {
-            let teamA = getRandom(teams);
-            let teamB = getRandom(teams);
-            while (teamA.name === teamB.name) {
-              teamB = getRandom(teams);
-            }
-  
-            games.push({
-              teamA,
-              time: getRandom(horaires),
-              teamB,
-              group: getRandom(groupes),
-              location: getRandom(lieux),
-              period: date,     // 🆕 Date = période
-              phase: phase,     // 🆕 Phase ajoutée pour Banner
-              teamsCount: numTeams, // ✅ Nombre d'équipes dans la phase
-              status: "Programmé",   // ou "En cours" ou autre
-              logoSrc: "/path/to/logo.png", // fictif ici
-            });
+  const days = generateNext7Days();
+  const data = {};
+
+  days.forEach((date) => {
+    data[date] = {};
+
+    phases.forEach((phase) => {
+      const numTeams = Math.floor(Math.random() * 13) + 8; // Génère entre 8 et 20 équipes
+      const numJournees = Math.floor(Math.random() * 2) + 1;
+      const journees = [];
+
+      for (let j = 1; j <= numJournees; j++) {
+        const games = [];
+
+        for (let m = 0; m < 2; m++) {
+          let teamA = getRandom(teams);
+          let teamB = getRandom(teams);
+          while (teamA.name === teamB.name) {
+            teamB = getRandom(teams);
           }
-  
-          journees.push({
-            day: `${j}ère Journée`,
-            games,
+
+          games.push({
+            teamA,
+            time: getRandom(horaires),
+            teamB,
+            group: getRandom(groupes),
+            location: getRandom(lieux),
+            period: date, // 🆕 Date = période
+            phase: phase, // 🆕 Phase ajoutée pour Banner
+            teamsCount: numTeams, // ✅ Nombre d'équipes dans la phase
+            status: "Programmé", // ou "En cours" ou autre
+            logoSrc: "/path/to/logo.png", // fictif ici
           });
         }
-  
-        data[date][phase] = journees;
-      });
+
+        journees.push({
+          day: `${j}ère Journée`,
+          games,
+        });
+      }
+
+      data[date][phase] = journees;
     });
-  
-    return data;
-  };
-  
+  });
+
+  return data;
+};
 
 const MatchSchedule = ({ onMatchClick }) => {
   const dates = generateNext7Days();
@@ -137,54 +166,63 @@ const MatchSchedule = ({ onMatchClick }) => {
 
       {/* Affichage Matchs */}
       {currentMatches?.map((day, index) => (
-       <div key={index} className="space-y-4">
-       <h3 className="text-lg font-bold">{day.day}</h3>
-     
-       <div className="w-full overflow-x-auto rounded-lg">
-         <table className="min-w-full text-sm text-white rounded-lg bg-white/5 backdrop-blur-md">
-           <thead className="bg-white/10 text-white/70">
-             <tr>
-               <th className="px-4 py-2 text-left">Équipe A</th>
-               <th className="px-4 py-2 text-center">Heure</th>
-               <th className="px-4 py-2 text-right">Équipe B</th>
-               <th className="hidden px-4 py-2 text-right md:table-cell">Groupe</th>
-             </tr>
-           </thead>
-           <tbody>
-             {day.games.map((game, i) => (
-               <tr
-                 key={i}
-                 onClick={() => onMatchClick(game, selectedPhase, selectedDate)}
-                 className="transition cursor-pointer hover:bg-white/10"
-               >
-                 {/* Équipe A */}
-                 <td className="flex items-center gap-2 px-4 py-3">
-                   <img src={game.teamA.flag} className="w-6 h-4 rounded-sm" />
-                   <span>{game.teamA.name}</span>
-                 </td>
-     
-                 {/* Heure */}
-                 <td className="px-4 py-3 font-semibold text-center text-orange-500">
-                   {game.time}
-                 </td>
-     
-                 {/* Équipe B */}
-                 <td className="flex items-center justify-end gap-2 px-4 py-3">
-                   <span>{game.teamB.name}</span>
-                   <img src={game.teamB.flag} className="w-6 h-4 rounded-sm" />
-                 </td>
-     
-                 {/* Groupe */}
-                 <td className="hidden px-4 py-3 text-right text-white/60 md:table-cell">
-                   {game.group}
-                 </td>
-               </tr>
-             ))}
-           </tbody>
-         </table>
-       </div>
-     </div>
-     
+        <div key={index} className="space-y-4">
+          <h3 className="text-lg font-bold">{day.day}</h3>
+
+          <div className="w-full overflow-x-auto rounded-lg">
+            <table className="min-w-full text-sm text-white rounded-lg bg-white/5 backdrop-blur-md">
+              <thead className="bg-white/10 text-white/70">
+                <tr>
+                  <th className="px-4 py-2 text-left">Équipe A</th>
+                  <th className="px-4 py-2 text-center">Heure</th>
+                  <th className="px-4 py-2 text-right">Équipe B</th>
+                  <th className="hidden px-4 py-2 text-right md:table-cell">
+                    Groupe
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {day.games.map((game, i) => (
+                  <tr
+                    key={i}
+                    onClick={() =>
+                      onMatchClick(game, selectedPhase, selectedDate)
+                    }
+                    className="transition cursor-pointer hover:bg-white/10"
+                  >
+                    {/* Équipe A */}
+                    <td className="flex items-center gap-2 px-4 py-3">
+                      <img
+                        src={game.teamA.flag}
+                        className="w-6 h-4 rounded-sm"
+                      />
+                      <span>{game.teamA.name}</span>
+                    </td>
+
+                    {/* Heure */}
+                    <td className="px-4 py-3 font-semibold text-center text-orange-500">
+                      {game.time}
+                    </td>
+
+                    {/* Équipe B */}
+                    <td className="flex items-center justify-end gap-2 px-4 py-3">
+                      <span>{game.teamB.name}</span>
+                      <img
+                        src={game.teamB.flag}
+                        className="w-6 h-4 rounded-sm"
+                      />
+                    </td>
+
+                    {/* Groupe */}
+                    <td className="hidden px-4 py-3 text-right text-white/60 md:table-cell">
+                      {game.group}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
       )) || (
         <div className="text-center text-white/70">
           Aucun match programmé pour cette date.

@@ -21,7 +21,7 @@ const Teams = () => {
           <div className="absolute inset-0 bg-black/70 z-10 pointer-events-none" />
         </div>
 
-        <div className="absolute top-1/2 left-1/2 w-[900px] h-[1000px] -translate-x-1/2 -translate-y-1/2 bg-orange-400/30 rounded-full blur-3xl z-20 pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 w-[900px] h-[1000px] -translate-x-1/2 -translate-y-1/2 bg-orange-600/20 rounded-full blur-3xl z-20 pointer-events-none" />
 
         <div className="relative z-30">
           <Tournament />

@@ -9,7 +9,7 @@ const TournamentTable = ({ teams }) => {
           <tr>
             <th className="px-4 py-3 text-left text-white font-medium">#</th>
             <th className="px-4 py-3 text-left text-white font-medium">Équipe</th>
-            <th className="px-4 py-3 text-center text-white font-medium">PTS</th>
+            <th className="px-2 py-3 text-center text-white font-medium">PTS</th>
             <th className="px-4 py-3 text-center text-white font-medium">J</th>
             <th className="px-4 py-3 text-center text-white font-medium">G</th>
             <th className="px-4 py-3 text-center text-white font-medium">N</th>

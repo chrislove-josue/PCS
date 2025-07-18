@@ -6,6 +6,7 @@ import { Routes, Route } from 'react-router-dom';
 
 import Home from './pages/Home';
 import Teams from './pages/Teams';
+import TeamView from './pages/TeamView';
 import JoinTeam from './pages/JoinTeam';
 import FindReferee from './pages/announcement/FindReferee'
 import Players from './pages/account/Players'
@@ -26,6 +27,7 @@ import Shop from './pages/Shop';
 import Error500 from './pages/Error500';
 import Error400 from './pages/Error404';
 import ResultsList from './pages/ResultsList';
+import PlayerDetails from './pages/PlayerDetails';
 
 
 const App = () => {
@@ -41,6 +43,8 @@ const App = () => {
 
       <Route path="/resultsList" element={<ResultsList />} />
       <Route path="/teams" element={<Teams />} />
+      <Route path="/teamview" element={<TeamView />} />
+      <Route path="/playerdetails" element={<PlayerDetails />} />
       <Route path="/shop" element={<Shop />} />
       <Route path="/transferts" element={<Transferts />} />
       <Route path="/findReferee" element={<FindReferee />} />

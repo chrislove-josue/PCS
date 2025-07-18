@@ -55,7 +55,9 @@ const TournamentBanner = ({ match }) => {
             {data.period || "Période non précisée"}
           </h2>
           <p className="text-base md:text-lg">{data.location}</p>
-          <p className="text-sm text-gray-300">{data.teamsCount || "–"} équipes</p>
+          <p className="text-sm text-gray-300">
+            {data.teamsCount || "–"} équipes
+          </p>
           <button className="px-5 py-2 mt-2 text-sm font-semibold text-white bg-red-600 rounded">
             {data.status || "À venir"}
           </button>
@@ -76,25 +78,40 @@ const TournamentBanner = ({ match }) => {
           <div className="flex items-center justify-center gap-8 text-lg font-semibold text-white">
             {/* Équipe A */}
             <div className="flex flex-col items-center">
-              <img src={data.teamA?.flag} className="w-16 h-12 mb-1" alt={data.teamA?.name} />
+              <img
+                src={data.teamA?.flag}
+                className="w-16 h-12 mb-1"
+                alt={data.teamA?.name}
+              />
               <span className="text-sm uppercase">{data.teamA?.name}</span>
-              <span className="text-xs text-gray-400">{data.teamA?.percentage}</span>
+              <span className="text-xs text-gray-400">
+                {data.teamA?.percentage}
+              </span>
             </div>
 
             {/* Détail central */}
             <div className="flex flex-col items-center justify-center px-4 text-center text-white">
-    <div className="text-3xl font-bold">
-      {data.teamA?.score} <span className="mx-1">-</span> {data.teamB?.score}
-    </div>
-    <div className="text-sm text-white/90">🕒 {data.time || "22:00"}</div>
-    {/* <div className="text-sm text-white/70">📍 {data.location || "–"}</div> */}
-  </div>
+              <div className="text-3xl font-bold">
+                {data.teamA?.score} <span className="mx-1">-</span>{" "}
+                {data.teamB?.score}
+              </div>
+              <div className="text-sm text-white/90">
+                🕒 {data.time || "22:00"}
+              </div>
+              {/* <div className="text-sm text-white/70">📍 {data.location || "–"}</div> */}
+            </div>
 
             {/* Équipe B */}
             <div className="flex flex-col items-center">
-              <img src={data.teamB?.flag} className="w-16 h-12 mb-1" alt={data.teamB?.name} />
+              <img
+                src={data.teamB?.flag}
+                className="w-16 h-12 mb-1"
+                alt={data.teamB?.name}
+              />
               <span className="text-sm uppercase">{data.teamB?.name}</span>
-              <span className="text-xs text-gray-400">{data.teamB?.percentage}</span>
+              <span className="text-xs text-gray-400">
+                {data.teamB?.percentage}
+              </span>
             </div>
           </div>
 
