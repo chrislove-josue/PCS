@@ -14,7 +14,7 @@ const AccueilHero = () => {
       {/* Contenu par-dessus le carousel */}
       <div className="relative z-20 max-w-6xl mx-auto">
       <div className="container h-auto md:h-[60vh] lg:h-screen px-4 mx-auto lg:px-8 flex flex-col justify-center">
-      <div className="flex flex-col items-center justify-between h-full py-8 md:flex-row">
+      <div className="flex flex-col items-center justify-between h-full -py-8 md:flex-row">
             {/* Texte à gauche */}
             <div className="flex flex-col w-full mb-4 md:w-1/2 md:mb-0 md:items-start sm:w-4/5">
               {/* <Carousel_text 
@@ -44,7 +44,7 @@ const AccueilHero = () => {
 
                 subtitleClass="text-stone-300 text-left text-2xl lg:text-4xl md:mb-4"
 
-                titleClass="text-white lg:my-2 -ml-1 text-6xl title lg:text-[120px] font-extrabold uppercase lg:leading-[6.5rem] mb-1 text-left w-full drop-shadow-[0_0_10px_rgba(0,128,255,0.9)]"
+                titleClass="text-white lg:my-2 -ml-1 text-6xl title lg:text-[110px] font-extrabold uppercase lg:leading-[6.5rem] mb-1 text-left w-full drop-shadow-[0_0_10px_rgba(0,128,255,0.9)]"
 
                 contentClass="text-white  subtitle mb-8  text-left w-full"
 
