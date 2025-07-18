@@ -17,54 +17,59 @@ const MatchScore = () => {
         {/* Second overlay avec dégradé pour plus de profondeur */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
       </div>
-      
+
       {/* Contenu */}
       <div className="relative z-10 h-full flex flex-col justify-center items-center text-white">
-        <div className="flex items-center justify-center space-x-4 mb-4">
-          {/* Argentine */}
-          <div className="flex items-center">
-            <span className="text-2xl md:text-4xl mr-3">Argentina</span>
-            <div className="w-8 h-8 md:w-24 md:h-24 rounded-full overflow-hidden">
-              <img
-                src="https://flagcdn.com/ar.svg"
-                alt="Argentine flag"
-                className="w-full h-full object-cover"
-              />
-            </div>
-          </div>
-
-          {/* Score */}
-          <div className="text-2xl md:text-4xl font-bold px-4 md:px-6 py-2 md:py-3 bg-[#FF4500]/15 rounded-[15px]">
-            1 - 2
-          </div>
-
-          {/* Italie */}
-          <div className="flex items-center">
-            <div className="w-8 h-8 md:w-24 md:h-24 rounded-full overflow-hidden">
-              <img
-                src="https://flagcdn.com/it.svg"
-                alt="Italy flag"
-                className="w-full h-full object-cover"
-              />
-            </div>
-            <span className="text-2xl md:text-4xl ml-3">Italy</span>
-          </div>
-        </div>
-
-        {/* Détails du match */}
-        <div className="text-center mt-2 text-[#FF4500] ">
-          <p className="text-center">23 septembre 2024 / chicago bulls arena</p>
-        </div>
-
-        {/* Bouton */}
-        <div className="text-center mt-12">
-        <Button
-            backgroundColor="bg-[#FF4500]"
-            textColor="text-white"
-            text="VOIR LES DETAILS"
-            padding="px-8 py-2"
+      <div className="flex flex-col items-center justify-center space-y-6">
+  {/* Bloc centré uniquement sur drapeaux + score */}
+  <div className="flex flex-col items-center space-y-4">
+    <div className="flex items-center justify-center space-x-4 w-fit mx-auto md:mr-20 lg:mr-28">
+      {/* Argentine */}
+      <div className="flex items-center">
+        <span className="text-2xl md:text-5xl mr-4 title">Argentina</span>
+        <div className="w-8 h-8 md:w-24 md:h-24 rounded-full overflow-hidden">
+          <img
+            src="https://flagcdn.com/ar.svg"
+            alt="Argentine flag"
+            className="w-full h-full object-cover"
           />
         </div>
+      </div>
+
+      {/* Score */}
+      <div className="text-2xl md:text-5xl font-bold px-4 md:px-6 py-2 md:py-3 bg-[#FF4500]/15 rounded-[15px]">
+        1 - 2
+      </div>
+
+      {/* Italie */}
+      <div className="flex items-center">
+        <div className="w-8 h-8 md:w-24 md:h-24 rounded-full overflow-hidden">
+          <img
+            src="https://flagcdn.com/it.svg"
+            alt="Italy flag"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <span className="text-2xl md:text-4xl title ml-4">Italy</span>
+      </div>
+    </div>
+
+    {/* Date */}
+    <p className="text-center text-[#FF4500] lg:pt-6 lg:pb-12 py-6 subtitle">
+      23 septembre 2024 / chicago bulls arena
+    </p>
+
+    {/* Bouton */}
+    <Button
+      backgroundColor="bg-[#FF4500]"
+      textColor="text-white"
+      text="VOIR LES DETAILS"
+      padding="px-8 py-2"
+    />
+  </div>
+</div>
+
+
       </div>
     </div>
   );

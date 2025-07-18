@@ -87,7 +87,8 @@ const BestPlayersComponent = () => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   return (
-    <section className="w-full container mx-auto title my-20 px-4">
+    <section className="w-full mx-auto max-w-6xl lg:px-20 md:px-10 title my-20 px-4 md:py-20 overflow-hidden">
+
       {/* Titre */}
       <div className="flex items-center mb-8">
         <div className="w-2 h-12 bg-orange-500 mr-6"></div>
@@ -95,12 +96,13 @@ const BestPlayersComponent = () => {
       </div>
 
       {/* Liste scrollable */}
-      <div className="overflow-x-scroll scrollbar-hide">
-        <div className="flex gap-6 w-max">
+      <div className="overflow-x-scroll scrollbar-hide px-4 py-6 max-w-[1000px] mx-auto">
+  <div className="flex gap-6 w-max">
+
           {players.map((player, index) => (
             <div
               key={index}
-              className="relative min-w-[250px] md:min-w-[300px] overflow-hidden rounded-lg shadow-lg group cursor-pointer"
+              className="relative w-[250px] overflow-hidden rounded-lg shadow-lg group cursor-pointer"
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
@@ -114,28 +116,37 @@ const BestPlayersComponent = () => {
               <div
                 className={`absolute bottom-0 left-0 right-0 text-white px-4 py-3 transition-all duration-500 
                 bg-gradient-to-r from-[#ff4500] to-[#992900]
-                ${
-                  hoveredIndex === index
+                ${hoveredIndex === index
                     ? "translate-y-0 opacity-100"
                     : "translate-y-full opacity-0"
-                }`}
+                  }`}
               >
-                <h3 className="font-bold">{player.name}</h3>
-                <p>
-                  Poste : {player.position}
+                <h3 className="font-bold text-2xl md:text-3xl  text-black">{player.name}</h3>
+                <p className="space-y-1">
+                  <span className="text-black">Poste :</span>{" "}
+                  <span className="text-white">{player.position}</span>
                   <br />
-                  Numéro : #{player.number}
+                  <span className="text-black">Numéro :</span>{" "}
+                  <span className="text-white">#{player.number}</span>
                   <br />
-                  Lieu de naissance : {player.birthPlace}
+                  <span className="text-black">Lieu de naissance :</span>{" "}
+                  <span className="text-white">{player.birthPlace}</span>
                   <br />
-                  Âge : {player.age} ans &nbsp; Taille : {player.height} &nbsp;
-                  Poids : {player.weight}
+                  <span className="text-black">Âge :</span>{" "}
+                  <span className="text-white">{player.age} ans</span>
+                  &nbsp;&nbsp;
+                  <span className="text-black">Taille :</span>{" "}
+                  <span className="text-white">{player.height}</span>
+                  &nbsp;&nbsp;
+                  <span className="text-black">Poids :</span>{" "}
+                  <span className="text-white">{player.weight}</span>
                 </p>
+
               </div>
 
               {/* Nom affiché en bas si non survolé */}
               <div
-                className={`absolute bottom-0 left-0 right-0 text-xl md:text-2xl text-white px-4 py-2 font-bold text-center transition-opacity duration-500 
+                className={`absolute bottom-0 left-0 right-0 text-2xl md:text-3xl text-black px-4 py-2 font-bold text-center transition-opacity duration-500 
                 bg-gradient-to-r from-[#ff4500] to-[#992900]
                 ${hoveredIndex === index ? "opacity-0" : "opacity-100"}`}
               >
