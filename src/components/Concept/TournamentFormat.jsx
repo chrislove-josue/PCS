@@ -92,44 +92,45 @@ const TournamentFormat = () => {
 >
   J’inscris mon équipe
 </Link>
-
+<div className="min-h-[500px]"> 
       {/* Conteneur image + grille */}
-      <div className="flex flex-col gap-6 lg:flex-row">
-      
+      <div className="flex flex-col gap-6 lg:flex-row items-stretch">
+      {/* Image à droite (grâce à order-1 en lg) */}
+  <div className="flex order-none w-full lg:w-1/3 lg:order-1 ">
+    <img
+      src={coach}
+      alt="coach"
+      className="object-cover w-full rounded-lg shadow-lg"
+    />
+  </div>
 
-      <div className="flex items-start justify-center order-none w-full lg:w-1/3 lg:order-1">
+  {/* Grille des règles */}
+  <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-2 [grid-auto-rows:min-content] h-full">
+    {rules.map((rule, index) => (
+      <div
+        key={index}
+        className="p-5 border-2 border-orange-600 rounded-lg"
+      >
+        <div className="flex items-center gap-4 mb-3">
           <img
-            src={coach}
-            alt="coach"
-            className="object-cover w-full rounded-lg shadow-lg"
+            src={target}
+            alt=""
+            className="w-6 h-6"
+            style={{ filter: 'brightness(0) invert(1)' }}
           />
+          <h3 className="mt-3 text-lg font-semibold text-orange-400 title md:text-xl lg:text-3xl">
+            {rule.title}
+          </h3>
         </div>
-        {/* Grille des règles */}
-        <div className="grid flex-1 grid-cols-1 gap-6 md:grid-cols-2">
-          {rules.map((rule, index) => (
-            <div
-              key={index}
-              className="flex flex-col h-full p-5 border-2 border-orange-600 rounded-lg"
-            >
-              <div className="flex items-center gap-4 mb-3">
-                <img
-                  src={target}
-                  alt=""
-                  className="w-6 h-6"
-                  style={{ filter: 'brightness(0) invert(1)' }}
-                />
-                <h3 className="mt-3 text-lg font-semibold text-orange-400 title md:text-xl lg:text-3xl">
-                  {rule.title}
-                </h3>
-              </div>
-              <p className="font-serif leading-relaxed text-gray-300 whitespace-pre-line text-md">
-                {rule.description}
-              </p>
-            </div>
-          ))}
-        </div>
-
+        <p className="font-serif leading-relaxed text-gray-300 whitespace-pre-line text-md">
+          {rule.description}
+        </p>
       </div>
+    ))}
+  </div>
+</div>
+</div>
+
     </div>
   </div>
 </section>

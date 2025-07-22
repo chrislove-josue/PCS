@@ -3,6 +3,7 @@ import Carousel from "../../ui-components/Carousel/Carousel";
 import PcsConcept from "./PcsConcept";
 import TournamentFormat from "./TournamentFormat";
 import CompetitionDescription from "./CompetitionDescription";
+import ConceptSection from "./ConceptSection";
 
 const ConceptComponent = () => {
   const [showIntro, setShowIntro] = useState(false);
@@ -40,6 +41,7 @@ const ConceptComponent = () => {
 
 
         <section>
+          <ConceptSection />
           <PcsConcept />
           <TournamentFormat />
           <CompetitionDescription />
