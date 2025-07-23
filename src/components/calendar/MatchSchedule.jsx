@@ -124,10 +124,10 @@ const MatchSchedule = ({ onMatchClick }) => {
           <button
             key={date}
             onClick={() => setSelectedDate(date)}
-            className={`px-4 py-2 text-sm font-medium rounded-md whitespace-nowrap min-w-[120px] transition ${
+            className={`px-4 py-2 text-sm font-medium whitespace-nowrap min-w-[120px] transition ${
               selectedDate === date
                 ? "bg-orange-600 text-white"
-                : "bg-gray-700 text-white/70 hover:bg-orange-700/30"
+                : "bg-black/85  text-white hover:bg-orange-700"
             }`}
           >
             {date}
