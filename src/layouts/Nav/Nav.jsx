@@ -1,26 +1,37 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
-import { FaComments } from 'react-icons/fa';
-import { IoSearchOutline } from "react-icons/io5";
 import { TiArrowSortedDown, TiArrowSortedUp } from "react-icons/ti";
 import logo from '../../assets/logo.svg';
+import { FiMenu, FiX } from 'react-icons/fi';
+
+const activeClass = "bg-[#FF4500] px-2 py-4";
+const inactiveClass = "hover:bg-[#782101] px-2 py-4";
+
+const DropdownMenu = ({ isOpen, items, closeMenu, extraClass = '', style }) => {
+  if (!isOpen) return null;
+  return (
+    <ul className={`dropdown-menu absolute z-50 flex flex-col gap-10 p-5 text-white uppercase ${extraClass}`} style={style}>
+      {items.map(({ to, label, onClick }, i) => (
+        <li key={i}>
+          <NavLink
+            to={to}
+            className={({ isActive }) => isActive ? activeClass : inactiveClass}
+            onClick={onClick || closeMenu}
+          >
+            {label}
+          </NavLink>
+        </li>
+      ))}
+    </ul>
+  );
+};
 
 const Nav = () => {
   const [openMenu, setOpenMenu] = useState(null);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [ setIsMenuOpen] = useState(false);
-  // const navigate = useNavigate();
 
   const toggleMenu = (menu) => {
     setOpenMenu(openMenu === menu ? null : menu);
-  };
-
-  const getButtonClass = (menu) => {
-    return `flex items-center px-2 py-4 ${openMenu === menu ? 'bg-[#782101]' : 'hover:bg-[#782101]'}`;
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
   };
 
   const handleClickOutside = (e) => {
@@ -29,42 +40,53 @@ const Nav = () => {
     }
   };
 
-  // Ajoutez un écouteur d'événements pour détecter les clics en dehors du menu
-  React.useEffect(() => {
+  useEffect(() => {
     document.addEventListener('click', handleClickOutside);
-    return () => {
-      document.removeEventListener('click', handleClickOutside);
-    };
+    return () => document.removeEventListener('click', handleClickOutside);
   }, []);
+
+  const compteItems = [
+    { to: "/players", label: "JOUEURS" },
+    { to: "/referees", label: "ARBITRES" },
+    { to: "/coach", label: "COACHS" },
+    { to: "/licenses", label: "LICENCES" },
+    { to: "/franchises", label: "FRANCHISES" },
+    { to: "/location", label: "Club de football" },
+  ];
+
+  const calendarItems = [
+    { to: "/calendar", label: "CALENDRIER" },
+    { to: "/resultsList", label: "RÉSULTATS" },
+  ];
+
+  const annoncesItems = [
+    { to: "/findReferee", label: "PROPOSER OU TROUVER UN ARBITRE" },
+    { to: "/findSoccerField", label: "PROPOSER OU TROUVER UN TERRAIN" },
+    { to: "/organizeMatchesTournaments", label: "PROPOSER OU ORGANISER MATCH OU TOURNOIS" },
+    { to: "/newspcs", label: "les annonces de la compétition pcs" },
+  ];
+
+  const getButtonClass = (menu) =>
+    `flex items-center px-2 py-4 ${openMenu === menu ? 'bg-[#782101]' : 'hover:bg-[#782101]'}`;
 
   return (
     <div
-      className="flex flex-col gap-4 px-2 py-6 text-white Nav title"
-      style={{
-        background: `linear-gradient(180deg, #FF4500 -50%, #000000 100%)`
-      }}
+      className="flex flex-col gap-4 py-6 text-white Nav title"
+      style={{ background: "linear-gradient(180deg, #FF4500 -50%, #000000 100%)" }}
     >
-      <div className="flex items-center justify-between w-full px-2">
+      <div className="flex items-center justify-between w-full px-4 md:px-6 mx-auto max-w-6xl">
         <img src={logo} alt="Logo" className="w-16 h-auto" />
 
-        {/* Icônes visibles sur mobile et ordinateur */}
-        <div className="flex items-center gap-3 ml-auto">
-          <div className="text-xl chat-icon">
-            <FaComments />
-          </div>
-          <div className="text-xl search-icon">
-            <IoSearchOutline />
-          </div>
-        </div>
-
-        {/* Menu hamburger uniquement pour mobile */}
-        <div className="flex items-center ml-4 lg:hidden" onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}>
-          <button className="text-white">
-            {isMobileMenuOpen ? '✖️' : '☰'}
+        <div className="flex items-center ml-4 lg:hidden">
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="text-3xl text-white focus:outline-none"
+          >
+            {isMobileMenuOpen ? <FiX /> : <FiMenu />}
           </button>
         </div>
 
-        {/* Menu déroulant MON COMPTE sur ordinateur */}
+        {/* Desktop menu compte */}
         <div className="items-center hidden gap-3 lg:flex">
           <div className="relative text-2xl font-medium dropdown">
             <button
@@ -79,27 +101,22 @@ const Nav = () => {
                 <TiArrowSortedDown className="text-white" />
               )}
             </button>
-            {openMenu === 'compte' && (
-              <ul className="absolute right-0 z-50 flex flex-col items-start justify-center gap-10 p-5 text-xl text-white uppercase border-[#FF4500] border-2 w-60 dropdown-menu lg:text-xl" style={{ backgroundColor: '#451301' }}>
-                <li><NavLink to="/players" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>JOUEURS</NavLink></li>
-                <li><NavLink to="/referees" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ARBITRES</NavLink></li>
-                <li><NavLink to="/coach" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>COACHS</NavLink></li>
-                <li><NavLink to="/licenses" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>LICENCES</NavLink></li>
-                <li><NavLink to="/franchises" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>FRANCHISES</NavLink></li>
-                <li><NavLink to="/location" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>Club de football</NavLink></li>
-              </ul>
-            )}
+            <DropdownMenu
+              isOpen={openMenu === 'compte'}
+              items={compteItems}
+              extraClass="w-60 lg:text-xl"
+              style={{ backgroundColor: '#451301' }}
+            />
           </div>
         </div>
       </div>
 
-      {/* Menu mobile ouvert */}
+      {/* Mobile menu */}
       {isMobileMenuOpen && (
-        <div className="flex flex-col items-start gap-3 mt-4 text-xl font-medium text-white lg:hidden">
-          <NavLink to="/" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ACCUEIL</NavLink>
-          <NavLink to="/concept" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>CONCEPT</NavLink>
+        <div className="flex flex-col mx-auto max-w-6xl items-start gap-3 mt-4 text-xl font-medium text-white lg:hidden">
+          <NavLink to="/" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ACCUEIL</NavLink>
+          <NavLink to="/concept" className={({ isActive }) => isActive ? activeClass : inactiveClass}>CONCEPT</NavLink>
 
-          {/* Menu déroulant CALENDRIER */}
           <div className="relative dropdown">
             <button
               className={getButtonClass('calendar')}
@@ -113,33 +130,19 @@ const Nav = () => {
                 <TiArrowSortedDown className="text-white" />
               )}
             </button>
-            {openMenu === 'calendar' && (
-              <ul className="z-10 flex flex-col gap-2 p-5 text-white dropdown-menu">
-                <NavLink
-                  to="/calendar"
-                  className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}
-                  onClick={closeMenu}
-                >
-                  CALENDRIER
-                </NavLink>
-                <NavLink
-                  to="/resultsList"
-                  className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}
-                  onClick={closeMenu}
-                >
-                  RÉSULTATS
-                </NavLink>
-              </ul>
-            )}
+            <DropdownMenu
+              isOpen={openMenu === 'calendar'}
+              items={calendarItems}
+              closeMenu={() => setOpenMenu(null)}
+              extraClass="z-10 gap-2 p-5"
+            />
           </div>
 
-          {/* Autres menus */}
-          <NavLink to="/teams" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ÉQUIPES</NavLink>
-          <NavLink to="/shop" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>BOUTIQUE</NavLink>
-          <NavLink to="/become-licence" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>DEVENIR LICENCE/FRANCHISE</NavLink>
-          <NavLink to="/transferts" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>TRANSFERTS/ACHATS DE JOUEURS</NavLink>
+          <NavLink to="/teams" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ÉQUIPES</NavLink>
+          <NavLink to="/shop" className={({ isActive }) => isActive ? activeClass : inactiveClass}>BOUTIQUE</NavLink>
+          <NavLink to="/licence_franchise" className={({ isActive }) => isActive ? activeClass : inactiveClass}>DEVENIR LICENCE/FRANCHISE</NavLink>
+          <NavLink to="/transferts" className={({ isActive }) => isActive ? activeClass : inactiveClass}>TRANSFERTS/ACHATS DE JOUEURS</NavLink>
 
-          {/* Menu déroulant ANNONCES */}
           <div className="relative dropdown">
             <button
               className={getButtonClass('annonces')}
@@ -153,42 +156,24 @@ const Nav = () => {
                 <TiArrowSortedDown className="text-white" />
               )}
             </button>
-            {openMenu === 'annonces' && (
-              <ul className="z-10 flex flex-col gap-2 p-5 text-white dropdown-menu">
-                <NavLink
-                  to="/findReferee"
-                  className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}
-                  onClick={closeMenu}
-                >
-                  PROPOSER OU TROUVER UN ARBITRE
-                </NavLink>
-                <NavLink
-                  to="/findSoccerField"
-                  className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}
-                  onClick={closeMenu}
-                >
-                  PROPOSER OU TROUVER UN TERRAIN
-                </NavLink>
-                <NavLink
-                  to="/organizeMatchesTournaments"
-                  className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}
-                  onClick={closeMenu}
-                >
-                  PROPOSER OU ORGANISER MATCH OU TOURNOIS
-                </NavLink>
-              </ul>
-            )}
+            <DropdownMenu
+              isOpen={openMenu === 'annonces'}
+              items={annoncesItems}
+              closeMenu={() => setOpenMenu(null)}
+              extraClass="z-10 gap-2 p-5 uppercase"
+            />
           </div>
 
-          <NavLink to="/joinTeam" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>REJOINDRE LA TEAM PCS</NavLink>
-          <NavLink to="/newsList" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ACTUALITÉS</NavLink>
+          <NavLink to="/joinTeam" className={({ isActive }) => isActive ? activeClass : inactiveClass}>REJOINDRE LA TEAM PCS</NavLink>
+          <NavLink to="/newsList" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ACTUALITÉS</NavLink>
         </div>
       )}
 
-      {/* Menu classique pour les écrans plus larges */}
-      <div className="items-center justify-between hidden px-2 mt-6 font-medium lg:text-[25px] xl:text-xl lg:flex">
-        <NavLink to="/" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ACCUEIL</NavLink>
-        <NavLink to="/concept" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>CONCEPT</NavLink>
+      {/* Desktop full menu */}
+      <div className="items-center mx-auto max-w-6xl justify-between hidden font-medium lg:text-[25px] xl:text-xl lg:flex">
+        <NavLink to="/" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ACCUEIL</NavLink>
+        <NavLink to="/concept" className={({ isActive }) => isActive ? activeClass : inactiveClass}>CONCEPT</NavLink>
+
         <div className="relative dropdown">
           <button
             className={getButtonClass('calendar')}
@@ -202,17 +187,18 @@ const Nav = () => {
               <TiArrowSortedDown className="text-white" />
             )}
           </button>
-          {openMenu === 'calendar' && (
-            <ul className="dropdown-menu absolute z-30 p-5 text-white gap-10 flex flex-col bg-[#451301] text-xl">
-            <li><NavLink to="/calendar" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>CALENDRIER</NavLink></li>
-              <li><NavLink to="/resultsList" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>RÉSULTATS</NavLink></li>
-            </ul>
-          )}
+          <DropdownMenu
+            isOpen={openMenu === 'calendar'}
+            items={calendarItems}
+            extraClass="bg-[#451301] w-auto flex-col gap-10 p-5 text-xl"
+          />
         </div>
-        <NavLink to="/teams" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ÉQUIPES</NavLink>
-        <NavLink to="/shop" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>BOUTIQUE</NavLink>
-        <NavLink to="/become-licence" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>DEVENIR LICENCE/FRANCHISE</NavLink>
-        <NavLink to="/transferts" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>TRANSFERTS/ACHATS DE JOUEURS</NavLink>
+
+        <NavLink to="/teams" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ÉQUIPES</NavLink>
+        <NavLink to="/shop" className={({ isActive }) => isActive ? activeClass : inactiveClass}>BOUTIQUE</NavLink>
+        <NavLink to="/licence_franchise" className={({ isActive }) => isActive ? activeClass : inactiveClass}>DEVENIR LICENCE/FRANCHISE</NavLink>
+        <NavLink to="/transferts" className={({ isActive }) => isActive ? activeClass : inactiveClass}>TRANSFERTS/ACHATS DE JOUEURS</NavLink>
+
         <div className="relative dropdown">
           <button
             className={getButtonClass('annonces')}
@@ -226,17 +212,21 @@ const Nav = () => {
               <TiArrowSortedDown className="text-white" />
             )}
           </button>
-          {openMenu === 'annonces' && (
-            <ul className="dropdown-menu absolute p-5 text-white z-50 gap-10 flex flex-col bg-[#451301] w-96 left-0 text-xl uppercase">
-              <li><NavLink to="/findReferee" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>PROPOSER OU TROUVER UN ARBITRE</NavLink></li>
-              <li><NavLink to="/findMatch" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>PROPOSER OU TROUVER  match ou tournois</NavLink></li>
-              <li><NavLink to="/findSoccerField" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>PROPOSER OU TROUVER UN TERRAIN</NavLink></li>
-              <li><NavLink to="/organizeMatchesTournaments" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>PROPOSER OU ORGANISER MATCH OU TOURNOIS</NavLink></li>
-            </ul>
-          )}
+          <DropdownMenu
+            isOpen={openMenu === 'annonces'}
+            items={[
+              { to: "/findReferee", label: "PROPOSER OU TROUVER UN ARBITRE" },
+              { to: "/findMatch", label: "PROPOSER OU TROUVER match ou tournois" },
+              { to: "/findSoccerField", label: "PROPOSER OU TROUVER UN TERRAIN" },
+              { to: "/organizeMatchesTournaments", label: "PROPOSER OU ORGANISER MATCH OU TOURNOIS" },
+              { to: "/newspcs", label: "les annonces de la compétition pcs" },
+            ]}
+            extraClass="bg-[#451301] w-96 left-0 flex-col gap-10 p-5 text-xl uppercase"
+          />
         </div>
-        <NavLink to="/joinTeam" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>REJOINDRE LA TEAM PCS</NavLink>
-        <NavLink to="/newsList" className={({ isActive }) => isActive ? 'bg-[#FF4500] px-2 py-4' : 'hover:bg-[#782101] px-2 py-4'}>ACTUALITÉS</NavLink>
+
+        <NavLink to="/joinTeam" className={({ isActive }) => isActive ? activeClass : inactiveClass}>REJOINDRE LA TEAM PCS</NavLink>
+        <NavLink to="/newsList" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ACTUALITÉS</NavLink>
       </div>
     </div>
   );

@@ -1,73 +1,67 @@
 import React from 'react';
-import { FaChevronRight } from 'react-icons/fa'; // Import des icônes
+import { FaChevronRight } from 'react-icons/fa';
 
 const Footer = () => {
   return (
-    <footer className="py-10 text-white bg-custom-gray">
-      <div className="grid grid-cols-1 gap-8 px-4 sm:grid-cols-2 lg:grid-cols-3">
-        {/* Première card - Contact Info */}
-        <div className="p-6 ">
-          <h3 className="mb-4 text-xl font-semibold">Contact Info</h3>
-          <p>Voici un texte de contact ou des informations pour contacter l'entreprise...</p>
+    <footer className="py-10 text-white bg-black opacity-75 subtitle">
+      <div className="grid grid-cols-1 gap-8 px-6 md:grid-cols-3 max-w-6xl mx-auto">
+        
+        {/* Contact Info */}
+        <div>
+          <h3 className="mb-4 text-2xl title font-semibold">Contact Info</h3>
+          <p className="mb-4 text-sm leading-relaxed text-gray-300">
+            lorem ipsum dolor sit amet consectetur adipiscing elit dolor
+          </p>
+          <p className="text-sm leading-relaxed text-gray-300">
+            lorem ipsum dolor sit amet consectetur adipiscing elit dolor lorem ipsum dolor sit amet consectetur adipiscing elit dolor
+          </p>
         </div>
 
-        {/* Deuxième card - Ressources */}
-        <div className='p-6 '>
-          <h3 className="mb-4 text-xl font-semibold">Ressources</h3>
-          <div className="grid grid-cols-2">
-            <div className="gap-6 mb-6">
-              <div>
-                <p><a href="#" className="text-white hover:underline"> CGV/CGU</a></p>
-                <p><a href="#" className="text-white hover:underline"> Nous-contacter</a></p>
-                <p><a href="#" className="text-white hover:underline"> Qui sommes-nous?</a></p>
-                <p><a href="#" className="text-white hover:underline"> Besoin d'aide </a></p>
-              </div>
+        {/* Ressources */}
+        <div>
+          <h3 className="mb-4 text-2xl title font-semibold">Ressources</h3>
+          <div className="grid grid-cols-2 gap-4 text-sm text-gray-300">
+            <div className="space-y-2">
+              <p><a href="#" className="hover:underline">CGU/CGV</a></p>
+              <p><a href="#" className="hover:underline">Nous Contacter</a></p>
+              <p><a href="#" className="hover:underline">Qui sommes-nous</a></p>
+              <p><a href="#" className="hover:underline">Besoin d'aide</a></p>
             </div>
-            <div>
-              <p><a href="#" className="text-white hover:underline"> Acheter un joueur</a></p>
-              <p><a href="#" className="text-white hover:underline"> Devenir franchisé</a></p>
-              <p><a href="#" className="text-white hover:underline">La licence</a></p>
-              <p><a href="#" className="text-white hover:underline"> Les partenaires  </a></p>
+            <div className="space-y-2">
+              <p><a href="#" className="hover:underline">Acheter un joueur</a></p>
+              <p><a href="#" className="hover:underline">Devenir Franchisé</a></p>
+              <p><a href="#" className="hover:underline">La Licence</a></p>
+              <p><a href="#" className="hover:underline">Les Partenaires</a></p>
             </div>
           </div>
         </div>
 
-        {/* Troisième card - Newsletter */}
-        <div  className='p-6'> 
-          <h3 className="mb-4 text-xl font-semibold">Newsletter</h3>
-          <p>Abonnez-vous pour recevoir nos dernières nouvelles.</p>
-          <form className="mt-6 sm:flex sm:max-w-md">
-            <label htmlFor="email-address" className="sr-only">Email address</label>
-          <div className='flex gap-x-4 '>
-            
+        {/* Newsletter */}
+        <div>
+          <h3 className="mb-4 text-2xl title font-semibold">Newsletter</h3>
+          <p className="text-sm text-gray-300 mb-4">
+            Entre votre mail pour vous abonner à notre newsletter pour rester informer
+          </p>
+          <form className="flex items-center gap-2">
             <input
               type="email"
-              name="email"
-              id="email-address"
-              autoComplete="email"
+              placeholder="Entrez votre mail"
+              className="flex-1 px-4 py-2 text-sm text-black bg-gray-200 rounded-sm outline-none"
               required
-              className="w-full px-2 text-base leading-7 text-gray-900 placeholder-gray-400 bg-white border-gray-300 rounded-sm sm:text-sm sm:leading-6"
-              placeholder="E-Mail Address"
             />
-            <div className="rounded-sm ">
-              <div className="flex justify-end sm:block">
-                <button
-                  className="px-3 py-2 rounded-md bg-custom-orange"
-                  type="submit"
-                >
-                  <FaChevronRight className="text-white" />
-                </button>
-              </div>
-            </div>
-            
-          </div>
+            <button
+              type="submit"
+              className="px-3 py-2 text-white bg-[#ff5a00] rounded-sm hover:bg-orange-600 transition"
+            >
+              <FaChevronRight />
+            </button>
           </form>
         </div>
-
       </div>
 
-      <div className="mt-10 text-base text-center">
-        <p>Copyright 2024<span className='ml-2'>Premier Class Soccer</span>. Tous droits réservés.</p>
+      {/* Copyright */}
+      <div className="mt-10 text-center text-sm text-gray-300">
+        Copyright 2024 <span className="ml-1">premiere class soccer</span>
       </div>
     </footer>
   );

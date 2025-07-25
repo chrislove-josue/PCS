@@ -12,26 +12,49 @@ const AccueilHero = () => {
       </div>
 
       {/* Contenu par-dessus le carousel */}
-      <div className="relative z-20">
-        <div className="container h-screen px-4 mx-auto md:mx-6 lg:mx-8 flex flex-col justify-center">
-          <div className="flex flex-col items-center justify-between h-full py-12 lg:flex-row">
+      <div className="relative z-20 max-w-6xl mx-auto">
+      <div className="container h-auto md:h-[60vh] lg:h-screen px-4 mx-auto lg:px-8 flex flex-col justify-center">
+      <div className="flex flex-col items-center justify-between h-full py-8 md:flex-row">
             {/* Texte à gauche */}
-            <div className="flex flex-col items-center w-full mb-8 lg:w-1/2 lg:mb-0 lg:items-start sm:w-4/5">
-              <Carousel_text 
+            <div className="flex flex-col w-full mb-4 md:w-1/2 md:mb-0 md:items-start sm:w-4/5">
+              {/* <Carousel_text 
+                subtitle="BIENVENU SUR"
+                title={
+                  <img
+                  src="/assets/images/homePageHero.svg"
+                  alt="Premier Class Soccer"
+                  className="w-full h-auto"
+                />
+                }
+                content="Rejoignez-nous pour vivre des moments inoubliables, révéler votre talent et faire partie d'une communauté passionnée."
+                buttonText="INSCRIVEZ-VOUS"
+                className="flex flex-col px-2 items-start"
+                subtitleClass="text-stone-300 text-4xl mb-4 "
+                titleClass="my-1 -ml-4"
+                contentClass="text-white  subtitle mb-8  text-left w-full"
+                buttonClass="bg-[#FF4500] text-white px-8 font-semibold py-3 rounded hover:bg-[#FF5722] transition-colors self-start"
+              /> */}
+
+              <Carousel_text
                 subtitle="BIENVENU SUR"
                 title="PREMIER CLASS SOCCER"
                 content="Rejoignez-nous pour vivre des moments inoubliables, révéler votre talent et faire partie d'une communauté passionnée."
                 buttonText="INSCRIVEZ-VOUS"
-                className="flex flex-col items-center lg:items-start"
-                subtitleClass="text-stone-300 text-2xl md:text-4xl mb-4 text-center"
-                titleClass="text-white text-4xl md:text-7xl font-bold mb-1 text-center lg:text-left w-full"
-                contentClass="text-white text-base md:text-lg mb-8 text-center lg:text-left w-full"
-                buttonClass="bg-[#FF4500] text-white px-8 font-semibold py-3 rounded hover:bg-[#FF5722] transition-colors self-center lg:self-start"
+                className="flex flex-col px-2 items-start"
+
+                subtitleClass="text-stone-300 text-left text-2xl lg:text-4xl md:mb-4"
+
+                titleClass="text-white lg:my-2 -ml-1 text-6xl title lg:text-[120px] font-extrabold uppercase lg:leading-[6.5rem] mb-1 text-left w-full drop-shadow-[0_0_10px_rgba(0,128,255,0.9)]"
+
+                contentClass="text-white  subtitle mb-8  text-left w-full"
+
+                buttonClass="bg-[#FF4500] text-white px-8 font-semibold py-3 rounded hover:bg-[#FF5722] transition-colors self-start"
               />
+
             </div>
 
             {/* Carte du prochain match à droite */}
-            <div className="w-full lg:w-auto">
+            <div className="w-full md:w-auto">
               <div className="lg:absolute lg:right-8 lg:top-1/2 lg:-translate-y-1/2">
                 <NextMatchCard />
               </div>
