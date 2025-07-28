@@ -1,11 +1,10 @@
 import React from 'react';
 import Carousel_text from '../../ui-components/Carousel_text/Carousel_text';
-// import Button from '../../ui-components/Button/Button';
 import heroShop from '../../assets/heroShop.svg';
 import SideBar from '../../ui-components/SideBar';
 import { categoriesData } from '../../components/DataFront';
 
-const ShopHeroSection = () => {
+const ShopHeroSection = ({ onCategorySelect, selectedCategory }) => {
   const { title, categories } = categoriesData;
 
   return (
@@ -17,7 +16,12 @@ const ShopHeroSection = () => {
     >
       {/* SideBar */}
       <div className="w-full lg:w-1/4">
-        <SideBar title={title} Categories={categories} />
+        <SideBar 
+          title={title} 
+          Categories={categories} 
+          onCategorySelect={onCategorySelect}
+          selectedCategory={selectedCategory}
+        />
       </div>
 
       {/* ShopHero */}

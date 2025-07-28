@@ -28,6 +28,7 @@ import Shop from './pages/Shop';
 import Error500 from './pages/Error500';
 import Error400 from './pages/Error404';
 import ResultsList from './pages/ResultsList';
+import ProductDetail from './components/ProductDetail/ProductDetail'; // Chemin exact
 
 
 const App = () => {
@@ -58,8 +59,10 @@ const App = () => {
       <Route path="/partners" element={<Partners />} />
       <Route path="/pubs" element={<Pubs />} />
       <Route path="/location" element={<Location />} />
-
+      <Route path="/product/:id" element={<ProductDetail />} />
+      
       {/* Erreur 500 (internale server error) */}
+
       <Route path="/server-error" element={<Error500 />} />
 
       {/* Erreur 404 pour toutes les pages non définies */}
