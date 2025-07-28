@@ -4,7 +4,7 @@ import img1 from "../assets/bgplayer.jpg";
 import Carousel from "../ui-components/Carousel/Carousel";
 import playerPic from "../assets/mbappe.png";
 import CalendarNav from "../components/calendar/CalendarNav";
-import MatchListGrouped from "../components/MatchList/MatchListGrouped";
+import MatchListGroupedCopy from "../components/MatchList/MatchListGroupedCopy";
 
 const PlayerDetails = () => {
   const images = [img1];
@@ -72,9 +72,9 @@ const PlayerDetails = () => {
             <button className="pb-2 text-gray-400">Statistique</button>
           </div>
 
-          <div className="bg-white/10 rounded-sm py-8 px-2 items-center justify-center m-4">
+          <div className="bg-white/10 rounded-sm py-8 px-2 items-center justify-center m-4 space-y-4">
             <CalendarNav />
-            <MatchListGrouped />
+            <MatchListGroupedCopy />
           </div>
 
           <div className="mt-10">

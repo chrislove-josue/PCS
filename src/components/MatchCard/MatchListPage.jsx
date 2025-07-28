@@ -12,7 +12,7 @@ const MatchListPage = () => {
             src="/mask-group.png"
           />
           <div className="[font-family:'Sofia_Sans',Helvetica] font-bold text-white text-xs">
-            World - Fifa Women&#39;s World Cup
+            Phase Régionale
           </div>
         </div>
 
