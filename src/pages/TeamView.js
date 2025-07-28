@@ -4,6 +4,7 @@ import TeamHeader from "../components/TeamHeader/TeamHeader";
 import TeamTabs from "../components/TeamsTabs/TeamTabs";
 import CoachSection from "../components/CoachSection/CoachSection";
 import PlayersList from "../components/PlayersList/PlayersList";
+import MatchListPage from "../components/MatchCard/MatchListPage";
 
 const TeamView = () => {
   const [activeTab, setActiveTab] = useState("membres");
@@ -19,8 +20,8 @@ const TeamView = () => {
         );
       case "matchs":
         return (
-          <div className="text-white text-center py-8">
-            <p>Contenu des matchs à venir...</p>
+          <div>
+            <MatchListPage />
           </div>
         );
       case "statistique":

@@ -3,17 +3,17 @@ import TeamRow from '../TeamRow/TeamRow';
 
 const TournamentTable = ({ teams }) => {
   return (
-    <div className="rounded-lg overflow-hidden backdrop-blur-sm">
-      <table className="w-full border-separate border-spacing-y-8">
+    <div className="rounded-lg overflow-x-auto backdrop-blur-sm">
+      <table className="min-w-full border-separate border-spacing-y-4 sm:border-spacing-y-6 md:border-spacing-y-8">
         <thead className="bg-black/50">
           <tr>
-            <th className="px-4 py-3 text-left text-white font-medium">#</th>
-            <th className="px-4 py-3 text-left text-white font-medium">Équipe</th>
-            <th className="px-2 py-3 text-center text-white font-medium">PTS</th>
-            <th className="px-4 py-3 text-center text-white font-medium">J</th>
-            <th className="px-4 py-3 text-center text-white font-medium">G</th>
-            <th className="px-4 py-3 text-center text-white font-medium">N</th>
-            <th className="px-4 py-3 text-center text-white font-medium">P</th>
+            <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-white text-sm sm:text-base font-medium">#</th>
+            <th className="px-3 sm:px-4 py-2 sm:py-3 text-left text-white text-sm sm:text-base font-medium">Équipe</th>
+            <th className="px-2 py-2 sm:py-3 text-center text-white text-sm sm:text-base font-medium">PTS</th>
+            <th className="px-2 sm:px-4 py-2 sm:py-3 text-center text-white text-sm sm:text-base font-medium">J</th>
+            <th className="px-2 sm:px-4 py-2 sm:py-3 text-center text-white text-sm sm:text-base font-medium">G</th>
+            <th className="px-2 sm:px-4 py-2 sm:py-3 text-center text-white text-sm sm:text-base font-medium">N</th>
+            <th className="px-2 sm:px-4 py-2 sm:py-3 text-center text-white text-sm sm:text-base font-medium">P</th>
           </tr>
         </thead>
         <tbody>

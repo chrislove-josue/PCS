@@ -72,11 +72,10 @@ const PlayerDetails = () => {
             <button className="pb-2 text-gray-400">Statistique</button>
           </div>
 
-          <div className="flex items-center justify-center m-4">
+          <div className="bg-white/10 rounded-sm py-8 px-2 items-center justify-center m-4">
             <CalendarNav />
+            <MatchListGrouped />
           </div>
-
-          <MatchListGrouped />
 
           <div className="mt-10">
             <div className="flex justify-between items-center mb-4">
@@ -87,7 +86,6 @@ const PlayerDetails = () => {
                 Voir tous les membres de l'équipe
               </button>
             </div>
-            
           </div>
         </div>
       </div>
