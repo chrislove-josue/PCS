@@ -4,7 +4,9 @@ import product2 from '../assets/product2.svg';
 import product3 from '../assets/product3.svg';
 import product4 from '../assets/product4.svg';
 import product5 from '../assets/product5.svg';
-// import product6 from '../assets/product6.svg';
+import BordeauxFlag from '../assets/bordeaux.svg';
+import LouFlag from '../assets/lou.svg';
+import MontpelierFlag from '../assets/montpelier.svg';
 
 
 import maillotMbappe from '../assets/maillotMbappe.svg';
@@ -306,191 +308,52 @@ export const datesData =
     { "id": 30, "date": "2025-02-21" }
   ] ;
   
- export const teams = [
-    // Catégorie Region
-    {
-      id: 1,
-      name: "Bordeaux Bègles",
-      logo: "/path/to/bordeaux-logo.png",
-      flag: "/path/to/bordeaux-flag.png",
-      category: "Region",
-      stats: {
-        PTS: 12,
-        J: 14,
-        G: 11,
-        N: 1,
-        P: 2,
-        B: 4,
-      },
-    },
-    {
-      id: 2,
-      name: "Lyon",
-      logo: "/path/to/lyon-logo.png",
-      flag: "/path/to/lyon-flag.png",
-      category: "Region",
-      stats: {
-        PTS: 18,
-        J: 14,
-        G: 13,
-        N: 2,
-        P: 1,
-        B: 3,
-      },
-    },
-    {
-      id: 3,
-      name: "Marseille",
-      logo: "/path/to/marseille-logo.png",
-      flag: "/path/to/marseille-flag.png",
-      category: "Region",
-      stats: {
-        PTS: 16,
-        J: 14,
-        G: 12,
-        N: 2,
-        P: 0,
-        B: 4,
-      },
-    },
-    {
-      id: 4,
-      name: "Nantes",
-      logo: "/path/to/nantes-logo.png",
-      flag: "/path/to/nantes-flag.png",
-      category: "Region",
-      stats: {
-        PTS: 10,
-        J: 14,
-        G: 9,
-        N: 1,
-        P: 4,
-        B: 3,
-      },
-    },
-    {
-      id: 5,
-      name: "Nice",
-      logo: "/path/to/nice-logo.png",
-      flag: "/path/to/nice-flag.png",
-      category: "Region",
-      stats: {
-        PTS: 13,
-        J: 14,
-        G: 11,
-        N: 2,
-        P: 1,
-        B: 4,
-      },
-    },
-    {
-      id: 6,
-      name: "Strasbourg",
-      logo: "/path/to/strasbourg-logo.png",
-      flag: "/path/to/strasbourg-flag.png",
-      category: "Region",
-      stats: {
-        PTS: 14,
-        J: 14,
-        G: 10,
-        N: 3,
-        P: 1,
-        B: 4,
-      },
-    },
-
-    // Catégorie Département
-    {
-      id: 7,
-      name: "Toulouse",
-      logo: "/path/to/toulouse-logo.png",
-      flag: "/path/to/toulouse-flag.png",
-      category: "Département",
-      stats: {
-        PTS: 15,
-        J: 14,
-        G: 13,
-        N: 0,
-        P: 1,
-        B: 2,
-      },
-    },
-    {
-      id: 8,
-      name: "Paris",
-      logo: "/path/to/paris-logo.png",
-      flag: "/path/to/paris-flag.png",
-      category: "Département",
-      stats: {
-        PTS: 18,
-        J: 14,
-        G: 14,
-        N: 0,
-        P: 0,
-        B: 2,
-      },
-    },
-    {
-      id: 9,
-      name: "Lille",
-      logo: "/path/to/lille-logo.png",
-      flag: "/path/to/lille-flag.png",
-      category: "Département",
-      stats: {
-        PTS: 13,
-        J: 14,
-        G: 11,
-        N: 1,
-        P: 2,
-        B: 3,
-      },
-    },
-    {
-      id: 10,
-      name: "Rennes",
-      logo: "/path/to/rennes-logo.png",
-      flag: "/path/to/rennes-flag.png",
-      category: "Département",
-      stats: {
-        PTS: 14,
-        J: 14,
-        G: 12,
-        N: 0,
-        P: 2,
-        B: 4,
-      },
-    },
-    {
-      id: 11,
-      name: "Brest",
-      logo: "/path/to/brest-logo.png",
-      flag: "/path/to/brest-flag.png",
-      category: "Département",
-      stats: {
-        PTS: 11,
-        J: 14,
-        G: 9,
-        N: 1,
-        P: 4,
-        B: 3,
-      },
-    },
-    {
-      id: 12,
-      name: "Nantes",
-      logo: "/path/to/nantes-logo.png",
-      flag: "/path/to/nantes-flag.png",
-      category: "Département",
-      stats: {
-        PTS: 14,
-        J: 14,
-        G: 10,
-        N: 2,
-        P: 2,
-        B: 3,
-      },
-    },
-  ];
+// DataFront.js
+export const teams = [
+  {
+    id: 1,
+    name: 'Bordeaux Bègles',
+    flag: BordeauxFlag,
+    category: 'soccer',
+    stats: { PTS: 12, J: 6, G: 4, N: 0, P: 2, B: 10 }
+  },
+  {
+    id: 2,
+    name: 'Lou Rugby',
+    flag: LouFlag,
+    category: 'soccer',
+    stats: { PTS: 15, J: 6, G: 5, N: 0, P: 1, B: 8 }
+  },
+  {
+    id: 3,
+    name: 'Castres Olympique',
+    flag: BordeauxFlag,
+    category: 'soccer',
+    stats: { PTS: 9, J: 6, G: 3, N: 0, P: 3, B: 7 }
+  },
+  {
+    id: 4,
+    name: 'Montpellier',
+    flag: MontpelierFlag,
+    category: 'soccer',
+    stats: { PTS: 6, J: 6, G: 2, N: 0, P: 4, B: 5 }
+  },
+  // doublons avec stats différentes
+  {
+    id: 5,
+    name: 'Lou Rugby',
+    flag: LouFlag,
+    category: 'soccer',
+    stats: { PTS: 10, J: 6, G: 3, N: 1, P: 2, B: 6 }
+  },
+  {
+    id: 6,
+    name: 'Montpellier',
+    flag: MontpelierFlag,
+    category: 'soccer',
+    stats: { PTS: 4, J: 6, G: 1, N: 1, P: 4, B: 3 }
+  }
+];
 
   export const matchData = [
     // Nationale
