@@ -49,8 +49,8 @@ const SpecialProducts = () => {
       </div>
 
       <div className="flex flex-col lg:w-3/4 md:w-[430px]">
-        <div className="mb-12 pb-8 border-b-2 border-white-500 flex justify-between">
-          <h2 className="text-2xl font-semibold text-white lg:text-3xl">Produits Spéciaux</h2>
+        <div className="mb-12 pb-2 border-b-2 border-white-500 flex justify-between">
+          <h2 className="text-2xl font-semibold title text-white lg:text-4xl">Produits Spéciaux</h2>
           <div className="flex gap-2">
             <button 
               onClick={prevSlide}

@@ -71,8 +71,8 @@ const TrendingProducts = () => {
       className="w-full px-8 py-16 overflow-hidden"
     >
       {/* Header */}
-      <div className="flex justify-between items-center mb-12 pb-8 border-b-4 border-white/90">
-        <h2 className="text-2xl font-semibold text-white lg:text-3xl">
+      <div className="flex justify-between items-center mb-12 border-b-2 border-white/90">
+        <h2 className="text-3xl title font-normal text-white lg:text-4xl">
           Produits en vogue
         </h2>
         <div className="flex gap-2">

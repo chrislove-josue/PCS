@@ -7,7 +7,7 @@ const Button = ({
   padding = "",              // Padding par défaut
   width = "w-auto",                   // Largeur par défaut
   fontSize = "text-sm",          
-  borderRadius = "rounded",           // Bordure arrondie par défaut
+  borderRadius = "",           // Bordure arrondie par défaut
   className = "",                     // Classe personnalisée pour étendre les styles
 }) => {
 

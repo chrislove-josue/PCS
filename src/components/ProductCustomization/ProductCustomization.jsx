@@ -18,7 +18,7 @@ const ProductCustomization = () => {
 
   return (
     <div 
-      className="flex flex-col md:flex-row gap-6 p-8 ">
+      className="flex flex-col md:flex-row gap-6 p-8 title ">
       {cards.map((card, index) => (
         <div
           key={index}
@@ -38,7 +38,7 @@ const ProductCustomization = () => {
 
           {/* Content */}
           <div className="relative h-full flex flex-col justify-center px-10 md:px-6">
-            <h2 className="text-white text-2xl font-bold mb-6 text-left md:w-64 lg:w-96 lg:text-4xl lg:w-96">
+            <h2 className="text-white text-2xl font-bold mb-6 text-left md:w-64 lg:text-5xl lg:w-96">
               {card.title}
             </h2>
             <div className="text-left w-64">
@@ -46,10 +46,9 @@ const ProductCustomization = () => {
                 text="ACHETER MAINTENANT"
                 backgroundColor="bg-[#FF4500]"
                 textColor="text-white"
-                padding="px-8 py-2"
+                padding="px-4 py-2"
                 width="w-50"
                 fontSize="text-sm"
-                borderRadius="rounded"
                 className=""
               />
             </div>

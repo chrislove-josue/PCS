@@ -38,17 +38,17 @@ const ShopHeroSection = ({ onCategorySelect, selectedCategory, onButtonClick }) 
             />
           </div>
 
-          <div className="absolute inset-0 flex items-center pl-4 md:left-24">
+          <div className="absolute inset-0 flex items-center pl-4 md:left-6">
             <Carousel_text
               subtitle="Procurez-vous des"
               title="PRODUITS DÉRIVÉS POUR LES FANS"
-              content="Découvrez notre sélection d'équipements de sport de haute qualité pour améliorer vos performances et atteindre vos objectifs."
+              content="Découvrez notre subtitle sélection d'équipements de sport de haute qualité pour améliorer vos performances et atteindre vos objectifs."
               buttonText="VOIR LES ARTICLES"
               onButtonClick={onButtonClick}
-              subtitleClass="text-[#FF4500] font-medium text-xl mb-1"
-              titleClass="text-white text-4xl font-bold mb-1 w-[300px] md:text-5xl md:w-[350px] lg:text-7xl lg:w-[700px]"
-              contentClass="text-white font-normal text-sm mb-8 md:w-[400px]"
-              buttonClass="bg-[#FF4500] text-white px-8 py-3 text-xl font-semibold"
+              subtitleClass="text-[#FF4500] title font-medium text-2xl mb-1"
+              titleClass="text-white text-4xl title font-bold mb-1 w-[300px] text-left md:text-6xl md:w-[350px] lg:text-8xl lg:w-[600px]"
+              contentClass="text-white subtitle mb-8 md:w-[550px]"
+              buttonClass="bg-[#FF4500] title text-white px-6 py-3 text-xl font-semibold"
             />
           </div>
         </div>
