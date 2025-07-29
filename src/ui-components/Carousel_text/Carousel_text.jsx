@@ -1,6 +1,4 @@
 import React from 'react';
- 
-//
 
 const Carousel_text = ({
   className = '',
@@ -11,14 +9,20 @@ const Carousel_text = ({
   subtitle,
   title,
   content,
-  buttonText
+  buttonText,
+  onButtonClick,  // <-- ajout de la prop
 }) => {
   return (
     <div className={`flex flex-col items-start w-full max-w-xl ${className}`}>
       <div className={`${subtitleClass} title`}>{subtitle}</div>
       <div className={`${titleClass}`}>{title}</div>
       <div className={`${contentClass}`}>{content}</div>
-      <button className={`${buttonClass}`}>{buttonText}</button>
+      <button
+        className={`${buttonClass}`}
+        onClick={onButtonClick}   // <-- gestion du clic
+      >
+        {buttonText}
+      </button>
     </div>
   );
 };

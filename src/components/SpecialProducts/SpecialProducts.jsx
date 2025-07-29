@@ -41,7 +41,7 @@ const SpecialProducts = () => {
   }, [visibleCount, isAnimating]);
 
   return (
-    <div className="lg:w-full lg:flex md:flex px-8 py-16 justify-between bg-[linear-gradient(90deg,#FF4500_-90%,#000000_40%,#000000_100%)] "
+    <div className="lg:w-full lg:flex md:flex px-8 py-16 justify-between "
       
     >
       <div className="w-full md:w-1/4 h-full lg:w-1/4">
@@ -50,7 +50,7 @@ const SpecialProducts = () => {
 
       <div className="flex flex-col lg:w-3/4 md:w-[430px]">
         <div className="mb-12 pb-8 border-b-2 border-white-500 flex justify-between">
-          <h2 className="text-2xl font-semibold text-white lg:text-3xl">Produit Spéciaux</h2>
+          <h2 className="text-2xl font-semibold text-white lg:text-3xl">Produits Spéciaux</h2>
           <div className="flex gap-2">
             <button 
               onClick={prevSlide}

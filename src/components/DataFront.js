@@ -4,7 +4,7 @@ import product2 from '../assets/product2.svg';
 import product3 from '../assets/product3.svg';
 import product4 from '../assets/product4.svg';
 import product5 from '../assets/product5.svg';
-import product6 from '../assets/product6.svg';
+// import product6 from '../assets/product6.svg';
 
 
 import maillotMbappe from '../assets/maillotMbappe.svg';
@@ -780,11 +780,11 @@ export const productsData = [
   {
     id: 5,
     categoryId: 5,
-    name: "Ballon d'entraînement",
+    name: "Trophée du vainqueur",
     price: 100.00,
-    rating: 4,
+    rating: 5,
     image: product5,
-    description: "Ballon taille 5 professionnel",
+    description: "Trophée professionnel du vainqueur",
     features: [
       "Surface texturée pour une meilleure adhérence",
       "Panneaux thermocollés",
@@ -795,15 +795,17 @@ export const productsData = [
    {
     id: 6,
     categoryId: 6,
-    name: "Ballon d'entraînement",
+    name: "Chaussures de football",
     price: 100.00,
     rating: 4,
-    image: product6,
-    description: "Ballon taille 5 professionnel",
+    image: product1,
+    description: "Chaussures de football professionnelles avec crampons moulés",
+    sizes: ["38", "39", "40", "41", "42"],
+    colors: ["Noir", "Blanc"],
     features: [
-      "Surface texturée pour une meilleure adhérence",
-      "Panneaux thermocollés",
-      "Poids FIFA standard"
+      "Semelle en TPU haute performance",
+      "Matériau synthétique respirant",
+      "Poids léger : 220g"
     ]
   }
 ];

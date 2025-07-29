@@ -30,7 +30,6 @@ import Error400 from './pages/Error404';
 import ResultsList from './pages/ResultsList';
 import ProductDetail from './components/ProductDetail/ProductDetail'; // Chemin exact
 
-
 const App = () => {
   return (
     <Routes>

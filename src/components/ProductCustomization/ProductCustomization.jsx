@@ -18,11 +18,7 @@ const ProductCustomization = () => {
 
   return (
     <div 
-      className="flex flex-col md:flex-row gap-6 p-8 bg-white"
-      style={{
-        background: `linear-gradient(90deg, #FF4500 -90%, #000000 40%, #000000 100%)`
-      }}
-    >
+      className="flex flex-col md:flex-row gap-6 p-8 ">
       {cards.map((card, index) => (
         <div
           key={index}

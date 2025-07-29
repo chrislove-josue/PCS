@@ -1,71 +1,118 @@
-import React, { useState } from 'react';
-import { MdChevronLeft, MdChevronRight } from 'react-icons/md';
-import ProductCard from '../../ui-components/ProductCard/ProductCard';
-import { productsData } from '../DataFront';
+import React, { useState, useEffect, useCallback } from "react";
+import { MdChevronLeft, MdChevronRight } from "react-icons/md";
+import { useNavigate } from "react-router-dom";
+import ProductCard from "../../ui-components/ProductCard/ProductCard";
+import { productsData } from "../DataFront";
+
+const slugify = (text) =>
+  text
+    .toString()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9 ]/g, "")
+    .replace(/\s+/g, "-");
 
 const TrendingProducts = () => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  
-  // Variable de produits visibles par taille d'écran
-  const visibleProducts = {
-    mobile: 2,  // 1 produit visible sur mobile
-    tablet: 4,  // 3 produits visibles sur tablette
-    pc: 5,      // 5 produits visibles sur PC
-  };
+  const [visibleCount, setVisibleCount] = useState(5);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const navigate = useNavigate();
 
-  // Détecte la taille de l'écran pour ajuster le nombre de produits visibles
-  const getVisibleProductCount = () => {
-    if (window.innerWidth >= 1024) return visibleProducts.pc;
-    if (window.innerWidth >= 768) return visibleProducts.tablet;
-    return visibleProducts.mobile;
-  };
+  // Responsive behavior
+  useEffect(() => {
+    const updateVisibleCount = () => {
+      if (window.innerWidth >= 1024) setVisibleCount(5);
+      else if (window.innerWidth >= 768) setVisibleCount(4);
+      else setVisibleCount(2);
+    };
 
-  // Nombre de produits visibles basé sur la taille de l'écran
-  const numVisible = getVisibleProductCount();
+    updateVisibleCount();
+    window.addEventListener("resize", updateVisibleCount);
+    return () => window.removeEventListener("resize", updateVisibleCount);
+  }, []);
 
-  const nextSlide = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex + numVisible >= productsData.length ? 0 : prevIndex + numVisible
+  // Slide functions
+  const nextSlide = useCallback(() => {
+    if (isAnimating) return;
+    setIsAnimating(true);
+    setCurrentIndex((prevIndex) =>
+      prevIndex >= productsData.length - visibleCount ? 0 : prevIndex + 1
     );
-  };
+    setTimeout(() => setIsAnimating(false), 300);
+  }, [isAnimating, visibleCount]);
 
-  const prevSlide = () => {
-    setCurrentIndex((prevIndex) => 
-      prevIndex - numVisible < 0 ? productsData.length - numVisible : prevIndex - numVisible
+  const prevSlide = useCallback(() => {
+    if (isAnimating) return;
+    setIsAnimating(true);
+    setCurrentIndex((prevIndex) =>
+      prevIndex === 0 ? productsData.length - visibleCount : prevIndex - 1
     );
-  };
+    setTimeout(() => setIsAnimating(false), 300);
+  }, [isAnimating, visibleCount]);
 
-  // Afficher uniquement les produits visibles
-  const displayedProducts = productsData.slice(currentIndex, currentIndex + numVisible);
+  // AutoPlay every 10 seconds
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextSlide();
+    }, 10000); // 10 seconds
+
+    return () => clearInterval(interval); // Clean up on unmount
+  }, [nextSlide]);
+
+  const handleProductClick = (productName) => {
+    const slug = slugify(productName);
+    navigate(`/products/${slug}`);
+  };
 
   return (
-    <div className="w-full px-8 py-16"
-        style={{
-            background: `linear-gradient(90deg, #FF4500 -90%, #000000 40%, #000000 100%)`
-        }}
+    <div
+      className="w-full px-8 py-16 overflow-hidden"
     >
-      <div className="flex justify-between items-center mb-12 pb-8 border-b-2 border-white-500">
-        <h2 className="text-2xl font-semibold text-white lg:text-3xl">Produits en vogue</h2>
+      {/* Header */}
+      <div className="flex justify-between items-center mb-12 pb-8 border-b-4 border-white/90">
+        <h2 className="text-2xl font-semibold text-white lg:text-3xl">
+          Produits en vogue
+        </h2>
         <div className="flex gap-2">
-          <button 
+          <button
             onClick={prevSlide}
-            className="p-2 bg-white"
+            disabled={isAnimating}
+            className={`p-2 shadow ${
+              isAnimating ? "bg-gray-300" : "bg-white"
+            }`}
           >
-            <MdChevronLeft className="w-4 h-4 text-[#FF4500]" />
+            <MdChevronLeft className="w-4 h-4 text-orange-600" />
           </button>
-          <button 
+          <button
             onClick={nextSlide}
-            className="p-2 bg-white"
+            disabled={isAnimating}
+            className={`p-2 shadow ${
+              isAnimating ? "bg-gray-300" : "bg-white"
+            }`}
           >
-            <MdChevronRight className="w-4 h-4 text-[#FF4500]" />
+            <MdChevronRight className="w-4 h-4 text-orange-600" />
           </button>
         </div>
       </div>
 
+      {/* Carousel */}
       <div className="relative overflow-hidden">
-        <div className="flex  gap-2 overflow-x-auto">
-          {displayedProducts.map((product) => (
-            <div key={product.id} className="w-full w-1/1 sm:w-1/4 md:w-1/4 lg:w-1/5">
+        <div
+          className="flex transition-transform duration-500 ease-in-out gap-4"
+          style={{
+            transform: `translateX(-${(100 / visibleCount) * currentIndex}%)`,
+            width: `${(productsData.length * 100) / visibleCount}%`,
+          }}
+        >
+          {productsData.map((product) => (
+            <div
+              key={product.id}
+              className="w-full"
+              style={{ width: `${100 / productsData.length}%` }}
+              onClick={() => handleProductClick(product.name)}
+            >
               <ProductCard product={product} />
             </div>
           ))}

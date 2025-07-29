@@ -5,11 +5,7 @@ import rectangle from '../../assets/rectangle.png';
 const LimitedTimeOfferBanner = () => {
   return (
     <div 
-      className="relative px-8 py-16"
-      style={{
-        background: `linear-gradient(90deg, #FF4500 -90%, #000000 40%, #000000 100%)`, // Dégradé en fond
-      }}
-    >
+      className="relative px-8 py-16" >
       {/* Conteneur de l'image et du contenu */}
       <div className="relative w-full h-[200px] md:h-[120px] flex items-center justify-between px-6 bg-white/80">
         {/* Image */}
