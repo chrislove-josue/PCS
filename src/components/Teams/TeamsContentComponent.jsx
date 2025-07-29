@@ -62,27 +62,27 @@ const TeamsContentComponent = () => {
         }}
       >
         {!selectedTeam ? (
-          <div className="w-full p-8 mx-auto max-w-5xl">
-            <h1 className="text-4xl font-bold text-white mb-3 title md:text-6xl uppercase">EQUIPES</h1>
-            <p className="text-gray-300 text-xl md:text-2xl font-semibold subtitle md:mb-16 mb-12">
+          <div className="w-full max-w-6xl p-8 mx-auto">
+            <h1 className="mb-3 text-4xl font-bold text-white uppercase title md:text-6xl">EQUIPES</h1>
+            <p className="mb-12 text-xl font-semibold text-gray-300 md:text-2xl subtitle md:mb-16">
               Liste des équipes inscrits pour le tournois première classe soccer
             </p>
 
             <div className="overflow-x-auto">
               <table
-                className="w-full table-fixed bg-transparent border-separate"
+                className="w-full bg-transparent border-separate table-fixed"
                 style={{ borderSpacing: '0 15px' }}
               >
                 <thead>
-                  <tr className="text-white opacity-75 text-sm uppercase tracking-widest border-b-2 border-gray-400">
-                    <th className="w-12 pl-4 text-left">#</th>
-                    <th className="w-64 text-left">Équipe</th>
-                    <th className="w-16 text-center">PTS</th>
-                    <th className="w-12 text-center">J</th>
-                    <th className="w-12 text-center">G</th>
-                    <th className="w-12 text-center">N</th>
-                    <th className="w-12 text-center">P</th>
-                    <th className="w-12 pr-4 text-center">B</th>
+                  <tr className="text-2xl tracking-widest text-white uppercase border-b-2 border-gray-400 opacity-75 title">
+                    <th className="w-10 pl-4 text-left">#</th>
+                    <th className="text-left w-80">Équipe</th>
+                    <th className="w-6 text-center">PTS</th>
+                    <th className="w-10 text-center">J</th>
+                    <th className="w-10 text-center">G</th>
+                    <th className="w-10 text-center">N</th>
+                    <th className="w-10 text-center">P</th>
+                    <th className="w-10 pr-4 text-center">B</th>
                   </tr>
                 </thead>
 
@@ -90,34 +90,34 @@ const TeamsContentComponent = () => {
                   {teams.map((team, index) => (
                     <tr
                       key={team.id}
-                      className="bg-black/25 hover:bg-transparent cursor-pointer"
+                      className="cursor-pointer bg-black/25 hover:bg-transparent"
                       onClick={() => setSelectedTeam({ ...team, ...detailedTeamData })}
                     >
-                      <td className="text-gray-300 pl-4 py-1 font-semibold">{index + 1}</td>
-                      <td className="flex items-center space-x-4 text-white pl-4 py-1">
+                      <td className="py-1 pl-6 font-semibold text-gray-300">{index + 1}</td>
+                      <td className="flex items-center py-1 space-x-4 text-white">
                         <img
                           src={team.flag}
                           alt={`Logo ${team.name}`}
-                          className="w-10 h-10 object-cover rounded-full"
+                          className="object-cover w-10 h-10 rounded-full"
                         />
                         <span className="text-lg">{team.name}</span>
                       </td>
-                      <td className="text-center font-bold text-white bg-orange-600">
+                      <td className="font-bold text-center text-white bg-orange-600">
                         {team.stats.PTS.toString().padStart(2, '0')}
                       </td>
-                      <td className="text-center text-gray-300 font-mono py-1">
+                      <td className="py-1 font-mono text-center text-gray-300">
                         {team.stats.J.toString().padStart(2, '0')}
                       </td>
-                      <td className="text-center text-gray-300 font-mono py-1">
+                      <td className="py-1 font-mono text-center text-gray-300">
                         {team.stats.G.toString().padStart(2, '0')}
                       </td>
-                      <td className="text-center text-gray-300 font-mono py-1">
+                      <td className="py-1 font-mono text-center text-gray-300">
                         {team.stats.N.toString().padStart(2, '0')}
                       </td>
-                      <td className="text-center text-gray-300 font-mono py-1">
+                      <td className="py-1 font-mono text-center text-gray-300">
                         {team.stats.P.toString().padStart(2, '0')}
                       </td>
-                      <td className="text-center text-gray-300 font-mono pr-4 py-1">
+                      <td className="py-1 pr-4 font-mono text-center text-gray-300">
                         {team.stats.B.toString().padStart(2, '0')}
                       </td>
                     </tr>

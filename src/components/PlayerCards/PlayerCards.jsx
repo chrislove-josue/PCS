@@ -8,23 +8,17 @@ import Carousel from "../../ui-components/Carousel/Carousel";
 
 // Composant de détails intégré
 // Composant de détails intégré
-const PlayerDetail = ({ onBack, player }) => {
+const PlayerDetail = ({ player }) => {
   return (
-    <div className="relative w-full min-h-screen  text-white p-6">
+    <div className="relative w-full min-h-screen p-6 text-white">
       <div className="absolute inset-0 z-0">
         {/* Assure-toi que Carousel a une hauteur */}
         <Carousel className="w-full h-full opacity-25" />
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto">
-        <button
-          onClick={onBack}
-          className="bg-[#FF4500] text-white px-4 py-2 mb-6 rounded hover:bg-orange-600 transition"
-        >
-          ← Retour à la liste
-        </button>
-
-        <div className="flex flex-col md:flex-row items-center gap-8">
+       
+        <div className="flex flex-col items-center gap-8 md:flex-row">
           <DetailsPlayer player={player} />
         </div>
       </div>
@@ -77,8 +71,8 @@ const PlayerCards = ({ data = playersData }) => {
   // Si aucun joueur
   if (data.length === 0) {
     return (
-      <div className="w-full min-h-screen flex justify-center items-center" style={gradientStyle}>
-        <p className="text-center text-lg text-gray-500">Aucun joueur disponible.</p>
+      <div className="flex items-center justify-center w-full min-h-screen" style={gradientStyle}>
+        <p className="text-lg text-center text-gray-500">Aucun joueur disponible.</p>
       </div>
     );
   }
@@ -88,15 +82,15 @@ const PlayerCards = ({ data = playersData }) => {
             <SearchPanel/>
 
         <div className="flex flex-col w-full" style={gradientStyle}>
-      <div className="mx-auto max-w-6xl w-full px-2">
+      <div className="w-full max-w-6xl px-2 mx-auto">
         {/* Zone de recherche */}
-        <div className="flex flex-col md:flex-row items-start justify-between gap-4 pt-8 px-4">
-          <h1 className="text-white font-semibold title text-4xl">Acheter un joueur</h1>
+        <div className="flex flex-col items-start justify-between gap-4 px-4 pt-8 md:flex-row">
+          <h1 className="text-4xl font-semibold text-white title">Acheter un joueur</h1>
           <TransfertsSearch />
         </div>
 
         {/* Grille des cartes */}
-        <div className="py-12 grid gap-6 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 place-items-center">
+        <div className="grid grid-cols-1 gap-6 py-12 sm:grid-cols-2 xl:grid-cols-3 place-items-center">
           {data.map((player) => (
             <div
               key={player.id}
@@ -109,14 +103,14 @@ const PlayerCards = ({ data = playersData }) => {
                   className="object-cover h-full w-[140px]"
                 />
               </div>
-              <div className="p-3 flex-1 flex flex-col justify-between">
+              <div className="flex flex-col justify-between flex-1 p-3">
                 <div>
                   <h2 className="text-lg font-bold">{player.name}</h2>
-                  <p className="text-orange-500 text-sm">{player.role}</p>
-                  <p className="text-orange-500 font-bold mt-1">{player.value}</p>
+                  <p className="text-sm text-orange-500">{player.role}</p>
+                  <p className="mt-1 font-bold text-orange-500">{player.value}</p>
                   <p className="mt-2 text-sm text-gray-300 line-clamp-4">{player.description}</p>
                 </div>
-                <div className="flex gap-2 mt-4 flex-wrap">
+                <div className="flex flex-wrap gap-2 mt-4">
                   <button
                     className="bg-white text-black px-2 py-1 text-[10px]"
                     onClick={() => handleShowDetails(player)}
