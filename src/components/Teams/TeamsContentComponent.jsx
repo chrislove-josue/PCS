@@ -26,29 +26,7 @@ const TeamsContentComponent = () => {
       name: "Marie Leclerc",
       contact: "marie.leclerc@example.com",
     },
-    teammates: [
-      {
-        id: 1,
-        name: "Jude Bellingham",
-        age: 21,
-        role: "Gardien",
-        photo: "https://randomuser.me/api/portraits/men/75.jpg",
-      },
-      {
-        id: 2,
-        name: "Lionel Messi",
-        age: 36,
-        role: "Attaquant",
-        photo: "https://randomuser.me/api/portraits/men/76.jpg",
-      },
-      {
-        id: 3,
-        name: "Cristiano Ronaldo",
-        age: 38,
-        role: "Milieu",
-        photo: "https://randomuser.me/api/portraits/men/77.jpg",
-      },
-    ],
+ 
   };
 
   return (
