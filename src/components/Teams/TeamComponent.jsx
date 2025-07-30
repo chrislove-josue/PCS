@@ -39,18 +39,18 @@ const TeamComponent = ({ team }) => {
 
         {/* Infos principales */}
         <div className="flex-1 w-full">
-          <h2 className="text-lg md:text-xl font-bold">{team.name}</h2>
-          <p className="text-gray-400 text-sm md:text-base">{team.ranking || 'Classement indisponible'}</p>
+          <h2 className="text-2xl md:text-5xl title font-bold">{team.name}</h2>
+          <p className="text-gray-300 text-sm md:text-base">{team.ranking || 'Classement indisponible'}</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-3">
             <div>
               <label className="block text-gray-400 text-sm mb-1">Saison</label>
-              <select className="bg-gray-700 text-white rounded px-3 py-1 text-sm w-full cursor-pointer">
+              <select className="bg-white/40 text-white rounded px-3 py-1 text-sm w-full cursor-pointer">
                 <option>{team.season || '2024-2025'}</option>
               </select>
             </div>
             <div>
               <label className="block text-gray-400 text-sm mb-1">Compétition</label>
-              <select className="bg-gray-700 text-white rounded px-3 py-1 text-sm w-full cursor-pointer">
+              <select className="bg-white/40 text-white rounded px-3 py-1 text-sm w-full cursor-pointer">
                 <option>{team.competition || 'Toutes'}</option>
               </select>
             </div>
@@ -58,8 +58,8 @@ const TeamComponent = ({ team }) => {
         </div>
 
         {/* Prochain match */}
-        <div className="text-sm md:text-right w-full md:w-auto mt-4 md:mt-0">
-          <p className="font-bold mb-1">Prochain Match</p>
+        <div className="text-sm md:text-right w-full md:w-auto mt-4 md:mt-0 subtitle">
+          <p className="font-bold subtitle text-xl mb-1">Prochain Match</p>
           <p>
             VS{' '}
             <span className="text-orange-600 font-semibold">
@@ -80,7 +80,7 @@ const TeamComponent = ({ team }) => {
               key={tab}
               className={`transition-colors ${
                 activeTab === tab
-                  ? 'text-orange-600 border-b-2 border-orange-600 pb-2'
+                  ? 'text-orange-600 border-b-2 border-orange-600 '
                   : 'hover:text-white'
               }`}
               onClick={() => setActiveTab(tab)}

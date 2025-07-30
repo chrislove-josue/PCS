@@ -29,7 +29,11 @@ const generateNext7Days = () => {
     const dayName = jours[date.getDay()];
     const day = date.getDate().toString().padStart(2, '0');
     const monthName = mois[date.getMonth()];
-    days.push(`${dayName} ${day} ${monthName}`);
+    days.push({
+      dayName,                   // ex: "Lundi"
+      dateLabel: `${day} ${monthName}`, // ex: "19 Août"
+      fullLabel: `${dayName} ${day} ${monthName}`, // utilisé comme clé
+    });
   }
 
   return days;
@@ -38,65 +42,67 @@ const generateNext7Days = () => {
 const getRandom = (array) => array[Math.floor(Math.random() * array.length)];
 
 const generateRandomMatches = () => {
-    const days = generateNext7Days();
-    const data = {};
-  
-    days.forEach(date => {
-      data[date] = {};
-  
-      phases.forEach(phase => {
-        const numTeams = Math.floor(Math.random() * 13) + 8; // Génère entre 8 et 20 équipes
-        const numJournees = Math.floor(Math.random() * 2) + 1;
-        const journees = [];
-  
-        for (let j = 1; j <= numJournees; j++) {
-          const games = [];
-  
-          for (let m = 0; m < 2; m++) {
-            let teamA = getRandom(teams);
-            let teamB = getRandom(teams);
-            while (teamA.name === teamB.name) {
-              teamB = getRandom(teams);
-            }
-  
-            games.push({
-              teamA,
-              time: getRandom(horaires),
-              teamB,
-              group: getRandom(groupes),
-              location: getRandom(lieux),
-              period: date,     // 🆕 Date = période
-              phase: phase,     // 🆕 Phase ajoutée pour Banner
-              teamsCount: numTeams, // ✅ Nombre d'équipes dans la phase
-              status: "Programmé",   // ou "En cours" ou autre
-              logoSrc: "/path/to/logo.png", // fictif ici
-            });
+  const days = generateNext7Days();
+  const data = {};
+
+  days.forEach(date => {
+    data[date.fullLabel] = {};
+
+
+    phases.forEach(phase => {
+      const numTeams = Math.floor(Math.random() * 13) + 8; // Génère entre 8 et 20 équipes
+      const numJournees = Math.floor(Math.random() * 2) + 1;
+      const journees = [];
+
+      for (let j = 1; j <= numJournees; j++) {
+        const games = [];
+
+        for (let m = 0; m < 2; m++) {
+          let teamA = getRandom(teams);
+          let teamB = getRandom(teams);
+          while (teamA.name === teamB.name) {
+            teamB = getRandom(teams);
           }
-  
-          journees.push({
-            day: `${j}ère Journée`,
-            games,
+
+          games.push({
+            teamA,
+            time: getRandom(horaires),
+            teamB,
+            group: getRandom(groupes),
+            location: getRandom(lieux),
+            period: date,     // 🆕 Date = période
+            phase: phase,     // 🆕 Phase ajoutée pour Banner
+            teamsCount: numTeams, // ✅ Nombre d'équipes dans la phase
+            status: "Programmé",   // ou "En cours" ou autre
+            logoSrc: "/path/to/logo.png", // fictif ici
           });
         }
-  
-        data[date][phase] = journees;
-      });
+
+        journees.push({
+          day: `${j}ère Journée`,
+          games,
+        });
+      }
+
+      data[date.fullLabel][phase] = journees;
+
     });
-  
-    return data;
-  };
-  
+  });
+
+  return data;
+};
+
 
 const MatchSchedule = ({ onMatchClick }) => {
   const dates = generateNext7Days();
+  const [selectedDate, setSelectedDate] = useState(dates[0].fullLabel);
   const [selectedPhase, setSelectedPhase] = useState(phases[0]);
-  const [selectedDate, setSelectedDate] = useState(dates[0]);
+  // const [selectedDate, setSelectedDate] = useState(dates[0]);
   const [generatedMatches, setGeneratedMatches] = useState({});
 
   useEffect(() => {
     setGeneratedMatches(generateRandomMatches());
   }, []);
-
   const currentMatches = generatedMatches[selectedDate]?.[selectedPhase];
 
   return (
@@ -107,11 +113,10 @@ const MatchSchedule = ({ onMatchClick }) => {
           <button
             key={phase}
             onClick={() => setSelectedPhase(phase)}
-            className={`px-4 py-2 text-sm font-semibold transition ${
-              selectedPhase === phase
+            className={`px-4 py-2 text-sm font-semibold transition ${selectedPhase === phase
                 ? "border-b-4 border-orange-500 text-white"
                 : "text-white/60 hover:text-white"
-            }`}
+              }`}
           >
             {phase}
           </button>
@@ -122,74 +127,74 @@ const MatchSchedule = ({ onMatchClick }) => {
       <div className="flex gap-2 mb-6 overflow-x-auto scrollbar-hide">
         {dates.map((date) => (
           <button
-            key={date}
-            onClick={() => setSelectedDate(date)}
-            className={`px-4 py-2 text-sm font-medium whitespace-nowrap min-w-[120px] transition ${
-              selectedDate === date
+            key={date.fullLabel}
+            onClick={() => setSelectedDate(date.fullLabel)}
+            className={`flex flex-col items-center justify-center px-3 py-2 text-xs md:min-w-[165px] min-w-[120px] transition rounded ${selectedDate === date.fullLabel
                 ? "bg-orange-600 text-white"
-                : "bg-black/85  text-white hover:bg-orange-700"
-            }`}
+                : "bg-white/20 text-white/80 hover:bg-orange-700"
+              }`}
           >
-            {date}
+            <span className="font-semibold">{date.dayName}</span>
+            <span className="text-xs text-white/70">{date.dateLabel}</span>
           </button>
         ))}
       </div>
 
       {/* Affichage Matchs */}
       {currentMatches?.map((day, index) => (
-       <div key={index} className="space-y-4">
-       <h3 className="text-lg font-bold">{day.day}</h3>
-     
-       <div className="w-full overflow-x-auto rounded-lg">
-         <table className="min-w-full text-sm text-white rounded-lg bg-white/5 backdrop-blur-md">
-           <thead className="bg-white/10 text-white/70">
-             <tr>
-               <th className="px-4 py-2 text-left">Équipe A</th>
-               <th className="px-4 py-2 text-center">Heure</th>
-               <th className="px-4 py-2 text-right">Équipe B</th>
-               <th className="hidden px-4 py-2 text-right md:table-cell">Groupe</th>
-             </tr>
-           </thead>
-           <tbody>
-             {day.games.map((game, i) => (
-               <tr
-                 key={i}
-                 onClick={() => onMatchClick(game, selectedPhase, selectedDate)}
-                 className="transition cursor-pointer hover:bg-white/10"
-               >
-                 {/* Équipe A */}
-                 <td className="flex items-center gap-2 px-4 py-3">
-                   <img src={game.teamA.flag} className="w-6 h-4 rounded-sm" />
-                   <span>{game.teamA.name}</span>
-                 </td>
-     
-                 {/* Heure */}
-                 <td className="px-4 py-3 font-semibold text-center text-orange-500">
-                   {game.time}
-                 </td>
-     
-                 {/* Équipe B */}
-                 <td className="flex items-center justify-end gap-2 px-4 py-3">
-                   <span>{game.teamB.name}</span>
-                   <img src={game.teamB.flag} className="w-6 h-4 rounded-sm" />
-                 </td>
-     
-                 {/* Groupe */}
-                 <td className="hidden px-4 py-3 text-right text-white/60 md:table-cell">
-                   {game.group}
-                 </td>
-               </tr>
-             ))}
-           </tbody>
-         </table>
-       </div>
-     </div>
-     
-      )) || (
-        <div className="text-center text-white/70">
-          Aucun match programmé pour cette date.
+        <div key={index} className="space-y-4">
+          <h3 className="text-lg font-bold">{day.day}</h3>
+
+          <div className="w-full overflow-x-auto rounded-lg">
+            <table className="min-w-full text-sm text-white rounded-lg bg-white/5 backdrop-blur-md">
+              <thead className="bg-white/10 text-white/70">
+                <tr>
+                  <th className="px-4 py-2 text-left">Équipe A</th>
+                  <th className="px-4 py-2 text-center">Heure</th>
+                  <th className="px-4 py-2 text-right">Équipe B</th>
+                  <th className="hidden px-4 py-2 text-right md:table-cell">Groupe</th>
+                </tr>
+              </thead>
+              <tbody>
+                {day.games.map((game, i) => (
+                  <tr
+                    key={i}
+                    onClick={() => onMatchClick(game, selectedPhase, selectedDate)}
+                    className="transition cursor-pointer hover:bg-white/10"
+                  >
+                    {/* Équipe A */}
+                    <td className="flex items-center gap-2 px-4 py-3">
+                      <img src={game.teamA.flag} className="w-6 h-4 rounded-sm" />
+                      <span>{game.teamA.name}</span>
+                    </td>
+
+                    {/* Heure */}
+                    <td className="px-4 py-3 font-semibold text-center text-orange-500">
+                      {game.time}
+                    </td>
+
+                    {/* Équipe B */}
+                    <td className="flex items-center justify-end gap-2 px-4 py-3">
+                      <span>{game.teamB.name}</span>
+                      <img src={game.teamB.flag} className="w-6 h-4 rounded-sm" />
+                    </td>
+
+                    {/* Groupe */}
+                    <td className="hidden px-4 py-3 text-right text-white/60 md:table-cell">
+                      {game.group}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </div>
-      )}
+
+      )) || (
+          <div className="text-center text-white/70">
+            Aucun match programmé pour cette date.
+          </div>
+        )}
     </div>
   );
 };
