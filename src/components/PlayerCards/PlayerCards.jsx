@@ -7,7 +7,6 @@ import DetailsPlayer from "./DetailsPlayer";
 import Carousel from "../../ui-components/Carousel/Carousel";
 
 // Composant de détails intégré
-// Composant de détails intégré
 const PlayerDetail = ({ player }) => {
   return (+
     <div className="relative w-full min-h-screen p-6 text-white">
