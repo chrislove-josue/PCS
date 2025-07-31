@@ -91,7 +91,6 @@ const SameTeamPlayers = () => {
 
 
 
-      {/* Liste scrollable */}
       <div className="overflow-x-scroll scrollbar-hide  py-6 max-w-[1000px] mx-auto">
   <div className="flex gap-6 w-max">
 

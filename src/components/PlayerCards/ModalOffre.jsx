@@ -11,8 +11,8 @@ const ModalOffre = ({ isOpen, onClose }) => {
             />
 
             {/* Panneau latéral */}
-            <div className="relative w-full max-w-md bg-[#292425] text-white shadow-lg p-6 h-full overflow-y-auto">
-                <h2 className="text-3xl font-bold mb-4 text-[#FF4500] px-2">proposer une offre</h2>
+            <div className="relative w-full max-w-lg bg-[#292425] text-white shadow-lg p-6 h-full overflow-y-auto">
+                <h2 className="text-3xl font-bold mb-4 text-[#FF4500] px-2">Proposer une offre</h2>
 
                 <SearchPanelForm />
                 <button

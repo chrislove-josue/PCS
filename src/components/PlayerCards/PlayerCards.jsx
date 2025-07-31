@@ -8,7 +8,7 @@ import Carousel from "../../ui-components/Carousel/Carousel";
 
 // Composant de détails intégré
 const PlayerDetail = ({ player }) => {
-  return (+
+  return (
     <div className="relative w-full min-h-screen p-6 text-white">
       <div className="absolute inset-0 z-0">
         {/* Assure-toi que Carousel a une hauteur */}

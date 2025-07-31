@@ -33,7 +33,7 @@ function FormComponent() {
   };
 
   return (
-    <div className="p-4 bg-[#2e0710] text-white rounded-2xl shadow-lg max-w-2xl mx-auto font-sans">
+    <div className="p-4 bg-white/10 text-white rounded-2xl shadow-lg max-w-2xl mx-auto font-sans">
       <form onSubmit={handleSubmit} className="space-y-6">
 
         {/* Nom */}
@@ -45,7 +45,7 @@ function FormComponent() {
             placeholder="Ex : Nextmux"
             value={formData.name}
             onChange={handleChange}
-            className="w-full bg-transparent text-gray-300 p-3 rounded border border-white h-[35px] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="w-full bg-transparent text-gray-300 p-3 rounded border border-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
           />
         </div>
 
@@ -58,7 +58,7 @@ function FormComponent() {
             placeholder="Ex : Bénin"
             value={formData.country}
             onChange={handleChange}
-            className="w-full bg-transparent text-gray-300 p-3 rounded border border-white h-[35px] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="w-full bg-transparent text-gray-300 p-3 rounded border border-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
           />
         </div>
 
@@ -71,7 +71,7 @@ function FormComponent() {
             value={formData.experience}
             onChange={handleChange}
             placeholder="Décrivez brièvement votre expérience"
-            className="w-full bg-transparent text-gray-300 p-3 rounded border border-white h-[35px] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="w-full bg-transparent text-gray-300 p-3 rounded border border-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
           />
         </div>
 
@@ -84,7 +84,7 @@ function FormComponent() {
             value={formData.project}
             onChange={handleChange}
             placeholder="Décrivez votre projet"
-            className="w-full bg-transparent text-gray-300 p-3 rounded border border-white h-[35px] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+            className="w-full bg-transparent text-gray-300 p-3 rounded border border-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
           />
         </div>
 
@@ -98,7 +98,7 @@ function FormComponent() {
               placeholder="Ex : contact@exemple.com"
               value={formData.email}
               onChange={handleChange}
-              className="w-full bg-transparent text-gray-300 p-3 rounded border border-white h-[35px] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full bg-transparent text-gray-300 p-3 rounded border border-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
             />
           </div>
           <div className="space-y-1">
@@ -109,7 +109,7 @@ function FormComponent() {
               placeholder="Ex : +229 01 22 22 22 22"
               value={formData.phone}
               onChange={handleChange}
-              className="w-full bg-transparent text-gray-300 p-3 rounded border border-white h-[35px] placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
+              className="w-full bg-transparent text-gray-300 p-3 rounded border border-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-orange-500"
             />
           </div>
         </div>
@@ -121,7 +121,7 @@ function FormComponent() {
             type="file"
             name="file"
             onChange={handleChange}
-            className="block w-full p-1 text-sm text-gray-300 border rounded file:bg-orange-500 file:text-white file:rounded file:border file:px-4 file:py-2 file:cursor-pointer"
+            className="block w-full p-1 text-sm text-gray-300 border rounded file:border file:px-4 file:py-2 file:cursor-pointer"
           />
         </div>
 
@@ -132,9 +132,9 @@ function FormComponent() {
             name="consent"
             checked={formData.consent}
             onChange={handleChange}
-            className="w-4 h-4 mt-1 mr-3 text-orange-500 bg-transparent border-white rounded focus:ring-orange-500"
+            className="w-4 h-4 mt-1 mr-3 border-orange-600  bg-transparent rounded focus:ring-orange-700"
           />
-          <label className="text-sm text-gray-300">
+          <label className=" text-white/65 focus:ring-orange-600">
             J’atteste vouloir représenter PCS officiellement.
           </label>
         </div>
@@ -143,7 +143,7 @@ function FormComponent() {
         <div className="text-start">
           <button
             type="submit"
-            className="px-6 py-2 text-sm font-semibold text-white transition-colors bg-orange-500 rounded hover:bg-orange-600"
+            className="px-6 py-2 text-sm font-semibold text-white transition-colors bg-orange-700 hover:bg-orange-600"
           >
             Envoyer ma candidature
           </button>

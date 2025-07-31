@@ -48,7 +48,7 @@ const TeamStats = () => {
     : statsData.filter(stat => stat.competition === competitionFilter);
 
   return (
-    <section className="md!:p-6 p-2 rounded-md text-gray-300">
+    <section className="md:p-6 p-2 rounded-md text-gray-300">
       <div className="mt-6 py-4">
         <h3 className="text-lg font-semibold text-orange-500">Statistiques par saison</h3>
 

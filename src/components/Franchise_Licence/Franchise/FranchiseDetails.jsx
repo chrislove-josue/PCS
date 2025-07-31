@@ -1,121 +1,114 @@
 import React, { useState } from 'react';
 import TournamentsList from './TournamentsList';
+import TeamsList from './TeamsList';
+import Carousel from '../../../ui-components/Carousel/Carousel';
+import ArbitreLists from './ArbitreLists';
 
-function FranchiseDetails({ franchise, onBack }) {
-  const [activeTab, setActiveTab] = useState('tournois'); // 'tournois' par défaut
+function FranchiseDetails({ franchise }) {
+  const [activeTab, setActiveTab] = useState('tournois');
 
   const renderTabContent = () => {
     switch (activeTab) {
       case 'tournois':
-  return <TournamentsList />;
-
-  
+        return <TournamentsList />;
       case 'equipes':
-        return <p className="mt-6 text-sm">Liste des équipes affiliées à cette franchise...</p>;
+        return <TeamsList />;
       case 'arbitres':
-        return <p className="mt-6 text-sm">Liste des arbitres certifiés rattachés...</p>;
-      case 'membres':
-        return <p className="mt-6 text-sm">Tous les membres inscrits dans la franchise...</p>;
+        return <ArbitreLists />;
+      case 'partenaires':
+        return <TeamsList />;
+      case 'statistiques':
+        return <ArbitreLists />;
       default:
         return null;
     }
   };
-  
 
   return (
-    <div className="relative min-h-screen text-white bg-black">
-      {/* Bannière */}
-      <div
-        className="relative bg-cover bg-center h-[350px] flex items-center px-6"
-        style={{
-          backgroundImage: "url('/assets/images/public/franchise_banner.jpg')",
-        }}
-      >
-        <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" />
-        <div className="relative z-10 flex flex-col items-start justify-between w-full md:flex-row md:items-center">
-          {/* Logo & Infos */}
-          <div className="flex items-start space-x-5 md:items-center">
-            <img
-              src={franchise.logo}
-              alt="Logo Franchise"
-              className="w-20 h-20 p-2 bg-white border-2 border-orange-500 rounded-md"
-            />
-            <div className="space-y-2">
-              <h1 className="text-2xl font-bold">{franchise.title}</h1>
-              <div className="space-y-1 text-sm">
-                <p><span className="font-semibold">Création :</span> {franchise.date}</p>
+    <div className="relative min-h-screen  text-white">
+      {/* Carousel en arrière-plan, plus visible */}
+      <div className="absolute inset-0 -z-10">
+        <Carousel className="w-full h-full object-cover opacity-70" />
+      </div>
+
+      {/* Overlay sombre sur tout sauf contenu dynamique */}
+      <div className="absolute inset-0 -z-5 bg-black/80" />
+
+      {/* CONTAINER CENTRÉ */}
+      <div className="relative z-10 max-w-5xl mx-auto">
+        {/* Header Franchise */}
+        <div className="w-full py-6 bg-white/10 text-white rounded-md px-4">
+          <div className="flex flex-col md:flex-row md:justify-between w-full space-y-6 md:space-y-0">
+
+            {/* Partie gauche : Logo + Infos */}
+            <div className="flex flex-col sm:flex-row items-start sm:space-x-5 space-y-4 sm:space-y-0">
+              <img
+                src={franchise.logo}
+                alt="Logo Franchise"
+                className="w-24 h-24 sm:w-28 sm:h-28 p-2 bg-white border-2 border-orange-500 rounded-md self-center sm:self-start"
+              />
+              <div className="space-y-2 text-center sm:text-left w-full">
+                <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold title">{franchise.title}</h1>
+                <div className="space-y-1 text-sm text-white/80 pt-2">
+                  <p>
+                    <span className="font-semibold">Création :</span> {franchise.date}
+                    <br className="sm:hidden" />
+                    <span className="pl-0 sm:pl-8 font-semibold">Nombre d’équipes :</span> {franchise.teams} équipes
+                  </p>
+                  <p>
+                    <span className="font-semibold">Propriétaire :</span> {franchise.owner} /
+                    <span className="font-semibold"> Tournois :</span> {franchise.tournament}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Partie droite : Localisation */}
+            <div className="text-center md:text-right pt-4 md:pt-10">
+              <div className="space-y-1 text-sm font-semibold">
                 <p>
-                  <span className="font-semibold">Propriétaire :</span> {franchise.owner}
-                  {' / '}
-                  <span className="font-semibold">Tournois :</span> {franchise.tournament}
+                  <span className="text-xl font-normal subtitle">Localisation:</span>
+                  <br />
+                  <span className="text-orange-500 title text-2xl">{franchise.location}</span>
                 </p>
               </div>
             </div>
-          </div>
 
-          {/* Localisation & bouton */}
-          <div className="flex flex-col items-end mt-6 space-y-2 md:mt-0">
-            <div>
-              <p className="text-sm font-semibold">Nombres d’équipe : {franchise.teams} Equipes</p>
-              <p className="text-sm font-semibold">
-                Localisation:{' '}
-                <span className="text-orange-500">{franchise.location}</span>
-              </p>
-            </div>
-            <button className="px-4 py-2 text-sm text-white bg-orange-500 rounded hover:bg-orange-600">
-              Rejoindre
-            </button>
           </div>
         </div>
-      </div>
 
-      {/* Onglets */}
-      <div className="border-b border-gray-700 bg-[#0a0a0a] px-6">
-        <div className="flex pt-3 space-x-8 text-sm font-semibold text-white">
-          <button
-            onClick={() => setActiveTab('tournois')}
-            className={`pb-2 ${activeTab === 'tournois' ? 'border-b-2 border-orange-500 text-orange-400' : ''
-              }`}
-          >
-            Tournois actifs
-          </button>
-          <button
-            onClick={() => setActiveTab('equipes')}
-            className={`pb-2 ${activeTab === 'equipes' ? 'border-b-2 border-orange-500 text-orange-400' : ''
-              }`}
-          >
-            Equipes
-          </button>
-          <button
-            onClick={() => setActiveTab('arbitres')}
-            className={`pb-2 ${activeTab === 'arbitres' ? 'border-b-2 border-orange-500 text-orange-400' : ''
-              }`}
-          >
-            Arbitres certifiés
-          </button>
-          <button
-            onClick={() => setActiveTab('membres')}
-            className={`pb-2 ${activeTab === 'membres' ? 'border-b-2 border-orange-500 text-orange-400' : ''
-              }`}
-          >
-            Tous les membres
+        <div className='flex justify-end px-4'>
+          <button className="self-end mt-4 px-4 py-2 text-sm text-white bg-[#b43e13] hover:bg-orange-800">
+            Rejoindre
           </button>
         </div>
-      </div>
+        {/* Onglets */}
+        <div className="border-b border-gray-700 px-6">
+          <div className="flex pt-3 space-x-8 text-sm font-semibold text-white">
+            {[
+              ['tournois', 'Tournois actifs'],
+              ['equipes', 'Équipes'],
+              ['arbitres', 'Arbitres certifiés'],
+              ['partenaires', 'Partenaires'],
+              ['statistiques', 'Statistiques'],
+            ].map(([key, label]) => (
+              <button
+                key={key}
+                onClick={() => setActiveTab(key)}
+                className={`pb-2 ${activeTab === key
+                  ? 'border-b-2 border-orange-500 text-orange-400'
+                  : ''
+                  }`}
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+        </div>
 
-      {/* Contenu dynamique selon le tab */}
-      <div className="px-6 py-4">
-        {renderTabContent()}
-      </div>
-
-      {/* Retour */}
-      <div className="bg-[#111] px-6 py-4 mt-4">
-        <button
-          onClick={onBack}
-          className="text-sm font-semibold text-orange-500 cursor-pointer hover:underline"
-        >
-          ← Retour à la liste des franchises
-        </button>
+        <div className="px-4  mt-10 min-h-screen  bg-white/10">
+          {renderTabContent()}
+        </div>
       </div>
     </div>
   );
