@@ -2,7 +2,7 @@ import React from 'react';
 import FormComponent from './FormComponent';
 import Carousel_text from '../../../ui-components/Carousel_text/Carousel_text';
 
-function HeroSection() {
+function HeroSection( {onLicenceClick} ) {
   return (
     <div className="flex flex-col items-start max-w-6xl gap-12 mx-auto md:items-center lg:flex-row">
       
@@ -26,9 +26,16 @@ function HeroSection() {
       />
 
       <div className="flex flex-col items-start gap-4 px-3 mt-4 md:flex-row">
-        <button className="bg-[#FF4500] text-white px-6 py-3 rounded font-semibold hover:bg-[#ff5a1f] transition-colors">
+        {/* <button className="bg-[#FF4500] text-white px-6 py-3 rounded font-semibold hover:bg-[#ff5a1f] transition-colors">
         Devenir une license
-        </button>
+        </button> */}
+        <button
+            className="bg-[#FF4500] text-white px-6 py-3 rounded font-semibold hover:bg-[#ff5a1f] transition-colors"
+            onClick={onLicenceClick}
+          >
+            Devenir une license
+          </button>
+
         <button className="px-6 py-3 font-semibold text-white transition-colors border border-white rounded hover:bg-white hover:text-black">
         Rejoindre une franchise
         </button>

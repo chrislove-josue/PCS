@@ -2,8 +2,9 @@ import React, { useState } from 'react';
 import HeroSection from './Herosection';
 import Carousel from '../../../ui-components/Carousel/Carousel';
 import ModalOffre from './ModalOffre';
+import Licence_List from '../Licence/Licence_List';
 
-function Franchise_List({ onSelect }) {
+function Franchise_List({ onSelect}) {
   const mockFranchises = Array(6).fill({
     title: 'FOOTBALL FRANCHISE',
     region: "Région De L'île De France",
@@ -17,9 +18,10 @@ function Franchise_List({ onSelect }) {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedFranchise, setSelectedFranchise] = useState(null);
+  const [showLicence, setShowLicence] = useState(false);
 
-  const handleOpenModal = (franchise) => {
-    setSelectedFranchise(franchise);
+  const handleOpenModal = (licence) => {
+    setSelectedFranchise(licence);
     setIsModalOpen(true);
   };
 
@@ -27,6 +29,12 @@ function Franchise_List({ onSelect }) {
     setIsModalOpen(false);
     setSelectedFranchise(null);
   };
+
+
+    if (showLicence) {
+      return <Licence_List onSelect={onSelect} />;
+    }
+    
 
   return (
     <section>
@@ -39,7 +47,7 @@ function Franchise_List({ onSelect }) {
 
           {/* Contenu au-dessus */}
           <div className="relative z-10 max-w-6xl px-4 mx-auto">
-            <HeroSection />
+            <HeroSection onLicenceClick={() => setShowLicence(true)} />
           </div>
         </div>
 
