@@ -3,8 +3,9 @@ import HeroSection from './Herosection';
 import Carousel from '../../../ui-components/Carousel/Carousel';
 import ModalOffre from './ModalOffre';
 import Licence_List from '../Licence/Licence_List';
+import TransfertsSearch from '../../TransfertsSearch/TransfertsSearch';
 
-function Franchise_List({ onSelect}) {
+function Franchise_List({ onSelect }) {
   const mockFranchises = Array(6).fill({
     title: 'FOOTBALL FRANCHISE',
     region: "Région De L'île De France",
@@ -31,10 +32,10 @@ function Franchise_List({ onSelect}) {
   };
 
 
-    if (showLicence) {
-      return <Licence_List onSelect={onSelect} />;
-    }
-    
+  if (showLicence) {
+    return <Licence_List onSelect={onSelect} />;
+  }
+
 
   return (
     <section>
@@ -47,12 +48,27 @@ function Franchise_List({ onSelect}) {
 
           {/* Contenu au-dessus */}
           <div className="relative z-10 max-w-6xl px-4 mx-auto">
-            <HeroSection onLicenceClick={() => setShowLicence(true)} />
+            <HeroSection
+              onLicenceClick={() => setShowLicence(true)}
+              onScrollToFranchise={() => {
+                const element = document.getElementById("franchise");
+                if (element) {
+                  element.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
+            />
+
           </div>
         </div>
 
+ {/* Zone de recherche */}
+ <div className="flex flex-col items-start justify-between gap-4 px-4 pt-8 md:flex-row mx-auto max-w-7xl py-6">
+            <h1 className="text-4xl font-semibold text-white title">Trouver une franchise</h1>
+            <TransfertsSearch />
+          </div>
+
         {/* Franchises Grid */}
-        <div className="py-6">
+        <div className="pb-6" id="franchise" tabIndex="-1">
           <div className="grid grid-cols-1 gap-6 px-4 py-12 mx-auto max-w-7xl sm:grid-cols-2 lg:grid-cols-3">
             {mockFranchises.map((item, index) => (
               <div

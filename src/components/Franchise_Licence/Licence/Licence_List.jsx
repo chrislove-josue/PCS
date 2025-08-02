@@ -3,6 +3,7 @@ import Carousel from '../../../ui-components/Carousel/Carousel';
 import ModalOffre from '../Franchise/ModalOffre';
 import HeroSectionLicence from './HeroSectionLicence';
 import Franchise_List from '../Franchise/Franchise_List';
+import TransfertsSearch from '../../TransfertsSearch/TransfertsSearch';
 
 function Licence_List({ onSelect }) {
   console.log('onSelect:', onSelect);
@@ -19,7 +20,7 @@ function Licence_List({ onSelect }) {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedLicence, setSelectedLicence] = useState(null);
-  const [showFranchise, setShowLicence] = useState(false); 
+  const [showFranchise, setShowLicence] = useState(false);
 
   const handleOpenModal = (licence) => {
     setSelectedLicence(licence);
@@ -34,7 +35,7 @@ function Licence_List({ onSelect }) {
   if (showFranchise) {
     return <Franchise_List onSelect={onSelect} />;
   }
-  
+
 
   return (
     <section>
@@ -45,14 +46,29 @@ function Licence_List({ onSelect }) {
             <Carousel className="w-full h-full opacity-25" />
           </div>
 
+
           {/* Contenu au-dessus */}
-          <div className="relative z-10 max-w-6xl px-4 mx-auto">
-            <HeroSectionLicence onFranchiseClick={() => setShowLicence(true)} />
+          <div className="relative z-10 max-w-6xl px-4 mx-auto py-6">
+            <HeroSectionLicence
+              onFranchiseClick={() => setShowLicence(true)}
+              onScrollToLicence={() => {
+                const element = document.getElementById("licence");
+                if (element) {
+                  element.scrollIntoView({ behavior: "smooth" });
+                }
+              }}
+            />
           </div>
         </div>
 
+        {/* Zone de recherche */}
+        <div className="flex flex-col items-start justify-between gap-4 px-4 pt-8 md:flex-row mx-auto max-w-7xl">
+          <h1 className="text-4xl font-semibold text-white title">Trouver une licence</h1>
+          <TransfertsSearch />
+        </div>
         {/* Licences Grid */}
-        <div className="py-6">
+        <div className="pb-6" id="licence" tabIndex="-1">
+
           <div className="grid grid-cols-1 gap-6 px-4 py-12 mx-auto max-w-7xl sm:grid-cols-2 lg:grid-cols-3">
             {mockLicences.map((items, index) => (
               <div

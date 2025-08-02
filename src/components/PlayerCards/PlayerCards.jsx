@@ -16,7 +16,7 @@ const PlayerDetail = ({ player }) => {
       </div>
 
       <div className="relative z-10 max-w-6xl mx-auto">
-       
+
         <div className="flex flex-col items-center gap-8 md:flex-row">
           <DetailsPlayer player={player} />
         </div>
@@ -78,64 +78,64 @@ const PlayerCards = ({ data = playersData }) => {
 
   return (
     <section>
-            <SearchPanel/>
+      <SearchPanel />
 
-        <div className="flex flex-col w-full" style={gradientStyle}>
-      <div className="w-full max-w-6xl px-2 mx-auto">
-        {/* Zone de recherche */}
-        <div className="flex flex-col items-start justify-between gap-4 px-4 pt-8 md:flex-row">
-          <h1 className="text-4xl font-semibold text-white title">Acheter un joueur</h1>
-          <TransfertsSearch />
-        </div>
+      <div className="flex flex-col w-full" style={gradientStyle}>
+        <div className="w-full max-w-6xl px-2 mx-auto">
+          {/* Zone de recherche */}
+          <div className="flex flex-col items-start justify-between gap-4 px-4 pt-8 md:flex-row">
+            <h1 className="text-4xl font-semibold text-white title">Acheter un joueur</h1>
+            <TransfertsSearch />
+          </div>
 
-        {/* Grille des cartes */}
-        <div className="grid grid-cols-1 gap-6 py-12 sm:grid-cols-2 xl:grid-cols-3 place-items-center">
-          {data.map((player) => (
-            <div
-              key={player.id}
-              className="bg-black text-white overflow-hidden border-2 border-[#FF4500] flex w-[350px] h-[240px]"
-            >
-              <div className="relative">
-                <img
-                  src={player.image}
-                  alt={player.name}
-                  className="object-cover h-full w-[140px]"
-                />
-              </div>
-              <div className="flex flex-col justify-between flex-1 p-3">
-                <div>
-                  <h2 className="text-lg font-bold">{player.name}</h2>
-                  <p className="text-sm text-orange-500">{player.role}</p>
-                  <p className="mt-1 font-bold text-orange-500">{player.value}</p>
-                  <p className="mt-2 text-sm text-gray-300 line-clamp-4">{player.description}</p>
+          {/* Grille des cartes */}
+          <div className="grid grid-cols-1 gap-6 py-12 sm:grid-cols-2 xl:grid-cols-3 place-items-center">
+            {data.map((player) => (
+              <div
+                key={player.id}
+                className="bg-black text-white overflow-hidden border-2 border-[#FF4500] flex w-[350px] h-[240px]"
+              >
+                <div className="relative">
+                  <img
+                    src={player.image}
+                    alt={player.name}
+                    className="object-cover h-full w-[140px]"
+                  />
                 </div>
-                <div className="flex flex-wrap gap-2 mt-4">
-                  <button
-                    className="bg-white text-black px-2 py-1 text-[10px]"
-                    onClick={() => handleShowDetails(player)}
-                  >
-                    Voir détails
-                  </button>
-                  <button
-                    className="bg-[#FF4500] text-white px-2 py-1 text-[10px]"
-                    onClick={() => handleOpenModal(player)}
-                  >
-                    Faire une offre
-                  </button>
+                <div className="flex flex-col justify-between flex-1 p-3">
+                  <div>
+                    <h2 className="text-lg font-bold">{player.name}</h2>
+                    <p className="text-sm text-orange-500">{player.role}</p>
+                    <p className="mt-1 font-bold text-orange-500">{player.value}</p>
+                    <p className="mt-2 text-sm text-gray-300 line-clamp-4">{player.description}</p>
+                  </div>
+                  <div className="flex flex-wrap gap-2 mt-4">
+                    <button
+                      className="bg-white text-black px-2 py-1 text-[10px]"
+                      onClick={() => handleShowDetails(player)}
+                    >
+                      Voir détails
+                    </button>
+                    <button
+                      className="bg-[#FF4500] text-white px-2 py-1 text-[10px]"
+                      onClick={() => handleOpenModal(player)}
+                    >
+                      Faire une offre
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
 
-        {/* Modal d'offre */}
-        <ModalOffre
-          isOpen={isModalOpen}
-          onClose={handleCloseModal}
-          player={selectedPlayer}
-        />
+          {/* Modal d'offre */}
+          <ModalOffre
+            isOpen={isModalOpen}
+            onClose={handleCloseModal}
+            player={selectedPlayer}
+          />
+        </div>
       </div>
-    </div>
     </section>
   );
 };

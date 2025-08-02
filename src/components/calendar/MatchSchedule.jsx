@@ -135,7 +135,7 @@ const MatchSchedule = ({ onMatchClick }) => {
               }`}
           >
             <span className="font-semibold">{date.dayName}</span>
-            <span className="text-xs text-white/70">{date.dateLabel}</span>
+            <span className="font-semibold">{date.dateLabel}</span>
           </button>
         ))}
       </div>

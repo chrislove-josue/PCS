@@ -2,7 +2,7 @@ import React from 'react';
 import Carousel_text from '../../../ui-components/Carousel_text/Carousel_text';
 import FormComponent from '../Franchise/FormComponent';
 
-function HeroSectionLicence({ onFranchiseClick }) {
+function HeroSectionLicence({ onFranchiseClick, onScrollToLicence }) {
 
   return (
     <div className="flex flex-col items-start max-w-6xl gap-12 mx-auto md:items-center lg:flex-row">
@@ -20,7 +20,7 @@ function HeroSectionLicence({ onFranchiseClick }) {
           content="Développez votre business sportif avec une marque leader et des outils clés en main !"
           className="flex flex-col items-start px-3"
           subtitleClass="text-[#FF4500] text-3xl md:text-4xl title uppercase mb-4 text-left"
-          titleClass="text-white text-4xl md:text-6xl lg:text-7xl font-bold title uppercase text-left w-full"
+          titleClass="text-white text-4xl md:text-6xl lg:text-[95px] font-bold title uppercase text-left w-full"
           contentClass="text-white subtitle text-lg mt-2  mb-8 text-left w-full"
           buttonClass=""
         />
@@ -33,8 +33,10 @@ function HeroSectionLicence({ onFranchiseClick }) {
             Devenir une franchise
           </button>
 
-          <button className="px-6 py-3 font-semibold text-white transition-colors border border-white rounded hover:bg-white hover:text-black">
-            Rejoindre une licence
+          <button
+            className="px-6 py-3 font-semibold text-white transition-colors border border-white rounded hover:bg-white hover:text-black"
+            onClick={onScrollToLicence}
+          >            Rejoindre une licence
           </button>
         </div>
       </div>
