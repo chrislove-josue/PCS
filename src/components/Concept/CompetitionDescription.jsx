@@ -1,10 +1,10 @@
-import React from 'react';
-// import MultiStepForm from './MultiStepForm';
-// import ConnexionPage from './ConnexionPage';
-import CompetitionRulesSection from './CompetitionRulesSection';
+import React, {useState} from 'react';
+import MultiStepForm from './MultiStepForm';
+import ConnexionPage from './ConnexionPage';
+// import CompetitionRulesSection from './CompetitionRulesSection';
 
 function CompetitionDescription() {
-    // const [showLogin, setShowLogin] = useState(false);
+    const [showLogin, setShowLogin] = useState(false);
 
     return (
         <section className="bg-gradient-to-r from-gray-900 to-orange-900 pt-24 pb-12 px-6">
@@ -24,11 +24,11 @@ function CompetitionDescription() {
                 {/* 💡 Flex + height fixée + alignement vertical */}
                 <div className="flex space-x-6 items-center justify-between">
                     <div className=" overflow-y-scroll">
-                        <CompetitionRulesSection />
+                        {/* <CompetitionRulesSection /> */}
                     </div>
 
                     {/* Bloc droit : formulaire ou connexion */}
-                    {/* <div className="md:w-1/2 w-full max-h-[600px] flex items-center">
+                    <div className="md:w-1/2 w-full max-h-[600px] flex items-center">
                         <div className="w-full">
                             {showLogin ? (
                                 <ConnexionPage onSwitchToRegister={() => setShowLogin(false)} />
@@ -36,7 +36,7 @@ function CompetitionDescription() {
                                 <MultiStepForm onSwitchToLogin={() => setShowLogin(true)} />
                             )}
                         </div>
-                    </div> */}
+                    </div>
                 </div>
             </div>
         </section>

@@ -4,7 +4,7 @@ import BenefitCard from '../BenefitCard/BenefitCard';
 
 const BenefitsSection = () => {
   return (
-    <div className=" mx-auto max-w-5xl  
+    <div className=" mx-auto max-w-6xl  
       grid
       grid-cols-1
       md:grid-cols-2
@@ -13,7 +13,7 @@ const BenefitsSection = () => {
       gap-2 md:gap-4 lg:gap-6
       mt-6 md:mt-8 lg:mt-10
       w-full
-      px-2 md:px-3
+      px-4 md:px-6
       mb-10 md:mb-12 lg:mb-14
     ">
       {/* Benefit 1 */}

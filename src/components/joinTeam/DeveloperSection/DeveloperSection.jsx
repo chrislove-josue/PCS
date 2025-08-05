@@ -4,8 +4,8 @@ import DeveloperCard from './DeveloperCard';
 const DeveloperSection = () => {
   return (
     <div className="flex flex-col bg-gradient-to-b from-[#2e2e2e] to-[#1e1e1e] p-12 shadow-lg w-full">
-      
-      <div className="w-full max-w-6xl mx-auto mb-8">
+       
+      <div className="w-full max-w-6xl mx-auto mb-8  px-4">
         <div className="flex items-center mb-4">
           <div className="w-2 h-10 bg-[#FF4500] mr-4"></div> 
           <h2 className="text-white text-3xl font-semibold">
@@ -18,7 +18,7 @@ const DeveloperSection = () => {
         </p>
       </div>
 
-      <div className="flex flex-col md:flex-row items-center justify-between w-full max-w-6xl mx-auto">
+      <div className="flex flex-col md:flex-row items-center justify-between w-full max-w-6xl mx-auto  px-4">
         
         <div className="flex flex-col space-y-6 w-full md:w-1/2">
           <DeveloperCard text="Une Part des Bénéfices générés par les compétitions et les transactions." />
