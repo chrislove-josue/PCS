@@ -34,11 +34,11 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-  
+
     // Ici tu pourrais ajouter une validation du mot de passe, etc.
-  
+
     console.log('Formulaire soumis:', formData);
-  
+
     // Redirection selon le profil
     const profileRoutes = {
       joueur: '/Admin/players',
@@ -48,12 +48,12 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
       licence: '/Admin/licences',
       proprietaire: '/Admin/terrains'
     };
-  
+
     const redirectTo = profileRoutes[formData.profile] || '/dashboard';
-  
+
     navigate(redirectTo);
   };
-  
+
 
   return (
     <div className="max-w-lg p-6 mx-auto rounded-lg shadow-2xl">
@@ -129,12 +129,13 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
 
           <p className="text-center text-gray-200">
             Vous avez déjà un compte?{' '}
-            <button 
+            <button
               onClick={onSwitchToLogin}
               className="font-medium text-orange-600 hover:underline focus:outline-none"
             >
               Se connecter
             </button>
+
           </p>
         </div>
       ) : (
@@ -211,7 +212,7 @@ const MultiStepForm = ({ onSwitchToLogin }) => {
 
           <p className="text-center text-gray-100">
             Vous avez déjà un compte?{' '}
-            <button 
+            <button
               onClick={onSwitchToLogin}
               className="font-medium text-orange-600 hover:underline focus:outline-none"
             >

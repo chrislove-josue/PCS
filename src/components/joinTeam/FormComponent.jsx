@@ -3,22 +3,21 @@ import ConnexionPage from './auth/ConnexionPage';
 import MultiStepForm from '../Concept/MultiStepForm';
 
 function FormComponent() {
-    const [showLogin, setShowLogin] = useState(false);
+    const [isRegistering, setIsRegistering] = useState(false); // false = login
 
     return (
-        <section className=" p-4 bg-white/10 text-white">
-
-            {/* Bloc droit : formulaire ou connexion */}
-            <div className=" w-full max-h-[600px] flex items-center">
+        <section className="p-4 text-white bg-white/10">
+            <div className="w-full max-h-[600px] flex items-center">
                 <div className="w-full">
-                    {showLogin ? (
-                        <ConnexionPage onSwitchToRegister={() => setShowLogin(false)} />
+                    {isRegistering ? (
+                        <MultiStepForm onSwitchToLogin={() => setIsRegistering(false)} />
                     ) : (
-                        <MultiStepForm onSwitchToLogin={() => setShowLogin(true)} />
+                        <ConnexionPage onSwitchToRegister={() => setIsRegistering(true)} />
                     )}
                 </div>
             </div>
         </section>
     );
 }
+
 export default FormComponent;
