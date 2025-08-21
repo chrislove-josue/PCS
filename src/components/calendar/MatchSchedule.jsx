@@ -70,7 +70,7 @@ const generateRandomMatches = () => {
             teamB,
             group: getRandom(groupes),
             location: getRandom(lieux),
-            period: date,     // 🆕 Date = période
+            period: date.fullLabel, // ✅ maintenant `period` est une string utilisable directement
             phase: phase,     // 🆕 Phase ajoutée pour Banner
             teamsCount: numTeams, // ✅ Nombre d'équipes dans la phase
             status: "Programmé",   // ou "En cours" ou autre

@@ -79,7 +79,7 @@ const TournamentFormat = () => {
         </h2>
       </div>
 
-      <p className="mb-1 font-serif text-orange-400">
+      <p className="mb-1 font-serif text-orange-500">
         Golden Goal en Prolongation
       </p>
       <p className="mb-4 text-sm text-white md:text-lg">
