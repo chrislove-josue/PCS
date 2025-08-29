@@ -8,7 +8,7 @@ const teams = [
   { name: "France", flag: "https://flagcdn.com/w40/fr.png" },
   { name: "Italy", flag: "https://flagcdn.com/w40/it.png" },
   { name: "Germany", flag: "https://flagcdn.com/w40/de.png" },
-  { name: "Spain", flag: "https://flagcdn.com/w40/es.png" },
+  { name: "Spain", flag: "https://flagcdn.com/w40/es.png" },   
   { name: "Portugal", flag: "https://flagcdn.com/w40/pt.png" },
   { name: "Netherlands", flag: "https://flagcdn.com/w40/nl.png" },
 ];

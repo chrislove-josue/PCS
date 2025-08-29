@@ -5,14 +5,14 @@ import NextMatchCard from '../NextMatchCard/NextMatchCard'
 
 const AccueilHero = () => {
   return (
-    <div className="relative w-full z-0 overflow-hidden">
+    <div className="relative z-0 w-full overflow-hidden">
       {/* Carousel plein écran en arrière-plan */}
       <div className="absolute inset-0 z-0">
         <Carousel />
       </div>
 
       {/* Contenu par-dessus le carousel */}
-      <div className="relative z-20 max-w-6xl mx-auto">
+      <div className="relative z-20 mx-auto max-w-7xl">
       <div className="container h-auto md:h-[60vh] lg:h-screen px-4 mx-auto lg:px-8 flex flex-col justify-center">
       <div className="flex flex-col items-center justify-between h-full -py-8 md:flex-row">
             {/* Texte à gauche */}
@@ -28,7 +28,7 @@ const AccueilHero = () => {
                 }
                 content="Rejoignez-nous pour vivre des moments inoubliables, révéler votre talent et faire partie d'une communauté passionnée."
                 buttonText="INSCRIVEZ-VOUS"
-                className="flex flex-col px-2 items-start"
+                className="flex flex-col items-start px-2"
                 subtitleClass="text-stone-300 text-4xl mb-4 "
                 titleClass="my-1 -ml-4"
                 contentClass="text-white  subtitle mb-8  text-left w-full"
@@ -40,7 +40,7 @@ const AccueilHero = () => {
                 title="PREMIER CLASS SOCCER"
                 content="Rejoignez-nous pour vivre des moments inoubliables, révéler votre talent et faire partie d'une communauté passionnée."
                 buttonText="INSCRIVEZ-VOUS"
-                className="flex flex-col px-2 items-start"
+                className="flex flex-col items-start px-2"
 
                 subtitleClass="text-stone-300 text-left text-2xl lg:text-4xl md:mb-4"
 

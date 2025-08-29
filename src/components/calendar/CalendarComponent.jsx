@@ -15,8 +15,8 @@ function CalendarComponent() {
         <div className="absolute inset-0 z-0 pointer-events-none bg-black/60">
           <Carousel className="object-cover w-full h-full" />
         </div>
-        <div className="absolute inset-0 z-0 max-w-5xl mx-auto" />
-        <section className="relative max-w-6xl mx-auto z-00">
+        <div className="absolute inset-0 z-0 mx-auto max-w-7xl" />
+        <section className="relative mx-auto max-w-7xl z-00">
           <div className="flex flex-col p-8 text-white">
             {/* Première section - Title */}
             <div className="grid grid-cols-1 gap-6 px-4 mb-6 sm:grid-cols-2 md:px-8">
@@ -45,7 +45,7 @@ function CalendarComponent() {
       </div>
 
       <section className="bg-gradient-to-r from-black/90 to-[#752102]">
-        <div className="max-w-5xl px-4 py-6 mx-auto text-white">
+        <div className="max-w-6xl px-4 py-6 mx-auto text-white">
           {selectedMatch ? (
             <MatchDetails match={selectedMatch} onBack={() => setSelectedMatch(null)} />
           ) : (

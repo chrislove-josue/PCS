@@ -74,7 +74,7 @@ const Nav = () => {
       className="flex flex-col gap-4 py-6 text-white Nav title"
       style={{ background: "linear-gradient(180deg, #FF4500 -50%, #000000 100%)" }}
     >
-      <div className="flex items-center justify-between w-full px-4 md:px-6 mx-auto max-w-6xl">
+      <div className="flex items-center justify-between w-full max-w-6xl px-4 mx-auto">
         <img src={logo} alt="Logo" className="w-16 h-auto" />
 
         <div className="flex items-center ml-4 lg:hidden">
@@ -113,7 +113,7 @@ const Nav = () => {
 
       {/* Mobile menu */}
       {isMobileMenuOpen && (
-        <div className="flex flex-col mx-auto max-w-6xl items-start gap-3 mt-4 text-xl font-medium text-white lg:hidden">
+        <div className="flex flex-col items-start max-w-6xl gap-3 mx-auto mt-4 text-xl font-medium text-white lg:hidden">
           <NavLink to="/" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ACCUEIL</NavLink>
           <NavLink to="/concept" className={({ isActive }) => isActive ? activeClass : inactiveClass}>CONCEPT</NavLink>
 
@@ -170,7 +170,7 @@ const Nav = () => {
       )}
 
       {/* Desktop full menu */}
-      <div className="items-center mx-auto max-w-6xl justify-between hidden font-medium lg:text-[25px] xl:text-xl lg:flex">
+      <div className="items-center mx-auto max-w-6xl 4xl:max-w-9xl justify-between hidden font-medium lg:text-[25px] xl:text-xl lg:flex">
         <NavLink to="/" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ACCUEIL</NavLink>
         <NavLink to="/concept" className={({ isActive }) => isActive ? activeClass : inactiveClass}>CONCEPT</NavLink>
 
