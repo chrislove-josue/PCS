@@ -40,7 +40,7 @@ const TeamsContentComponent = () => {
         }}
       >
         {!selectedTeam ? (
-          <div className="w-full max-w-6xl p-2 md:p-6 mx-auto">
+          <div className="w-full max-w-7xl p-2 md:p-6 mx-auto lg:px-24">
             <h1 className="mb-3 text-4xl font-bold text-white uppercase title md:text-6xl">EQUIPES</h1>
             <p className="mb-12 text-xl font-semibold text-gray-300 md:text-2xl subtitle md:mb-16">
               Liste des équipes inscrits pour le tournois première classe soccer

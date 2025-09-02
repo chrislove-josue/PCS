@@ -67,14 +67,14 @@ const Nav = () => {
   ];
 
   const getButtonClass = (menu) =>
-    `flex items-center px-2 py-4 ${openMenu === menu ? 'bg-[#782101]' : 'hover:bg-[#782101]'}`;
+    `flex items-center px-4 py-4 ${openMenu === menu ? 'bg-[#782101]' : 'hover:bg-[#782101]'}`;
 
   return (
     <div
       className="flex flex-col gap-4 py-6 text-white Nav title"
       style={{ background: "linear-gradient(180deg, #FF4500 -50%, #000000 100%)" }}
     >
-      <div className="flex items-center justify-between w-full max-w-6xl px-4 mx-auto">
+      <div className="flex items-center justify-between w-full max-w-8xl px-4 mx-auto lg:px-20">
         <img src={logo} alt="Logo" className="w-16 h-auto" />
 
         <div className="flex items-center ml-4 lg:hidden">
@@ -170,7 +170,7 @@ const Nav = () => {
       )}
 
       {/* Desktop full menu */}
-      <div className="items-center mx-auto max-w-6xl 4xl:max-w-9xl justify-between hidden font-medium lg:text-[25px] xl:text-xl lg:flex">
+      <div className="items-center mx-auto max-w-8xl justify-between hidden font-medium lg:text-[20px] xl:text-[22px] lg:flex">
         <NavLink to="/" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ACCUEIL</NavLink>
         <NavLink to="/concept" className={({ isActive }) => isActive ? activeClass : inactiveClass}>CONCEPT</NavLink>
 

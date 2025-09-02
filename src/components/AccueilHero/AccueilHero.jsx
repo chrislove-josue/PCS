@@ -12,11 +12,11 @@ const AccueilHero = () => {
       </div>
 
       {/* Contenu par-dessus le carousel */}
-      <div className="relative z-20 mx-auto max-w-7xl">
-      <div className="container h-auto md:h-[60vh] lg:h-screen px-4 mx-auto lg:px-8 flex flex-col justify-center">
+      <div className="relative z-20 mx-auto max-w-9xl">
+      <div className="container h-auto md:h-[60vh] lg:h-screen px-4 mx-auto xl:px-8 flex flex-col justify-center">
       <div className="flex flex-col items-center justify-between h-full -py-8 md:flex-row">
             {/* Texte à gauche */}
-            <div className="flex flex-col w-full mb-4 md:w-1/2 md:mb-0 md:items-start sm:w-4/5">
+            <div className="flex flex-col w-full md:w-1/2 mb-4 md:mb-0 md:items-start sm:w-4/5">
               {/* <Carousel_text 
                 subtitle="BIENVENU SUR"
                 title={
@@ -55,7 +55,7 @@ const AccueilHero = () => {
 
             {/* Carte du prochain match à droite */}
             <div className="w-full md:w-auto">
-              <div className="lg:absolute lg:right-8 lg:top-1/2 lg:-translate-y-1/2">
+              <div className="lg:absolute  md:w-1/2 lg:right-1 lg:top-1/2 lg:-translate-y-1/2">
                 <NextMatchCard />
               </div>
             </div>
