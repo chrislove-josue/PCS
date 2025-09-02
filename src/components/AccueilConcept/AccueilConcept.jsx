@@ -13,19 +13,19 @@ const AccueilConcept = () => {
       id: 1,
       icon: flask,
       title: "Mission",
-      description: "Notre mission est de révéler les talents cachés et de fournir aux joueurs amateurs les moyens de se développer.."
+      description: "Devenir la référence du football amateur en révélant les talents locaux et en créant une communauté unie autour du sport. Afin de permettre l’évolution de ce sport."
     },
     {
       id: 2,
       icon: target,
       title: "Objectif",
-      description: "Notre mission est de révéler les talents cachés et de fournir aux joueurs amateurs les moyens de se développer.."
+      description: "Offrir une plateforme compétitive et innovante pour permettre aux joueurs amateurs de progresser, briller et accéder à des opportunités professionnelles."
     },
     {
       id: 3,
       icon: view,
       title: "Vision",
-      description: "Notre mission est de révéler les talents cachés et de fournir aux joueurs amateurs les moyens de se développer.."
+      description: "Structurer un tournoi rentable et inclusif qui valorise les joueurs, engage les territoires et assure une croissance durable. Créer un événement inclusif."
     }
   ];
 
