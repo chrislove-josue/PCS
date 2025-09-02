@@ -8,21 +8,21 @@ const RulesSection = () => {
   const cards = [
     {
       id: 1,
-      title: "Premier temps (20 minutes) : Standard",
-      subText: "Format Innovant du Match",
-      details: "Détails du format standard innovant du match...",
+      title: "Premier temps (30 minutes) : Standard",
+      subText: "Règles",
+      details: "Règles Le match commence avec les règles traditionnelles du football. Objectif Les équipes jouent normalement pour prendre un avantage initial.",
     },
     {
       id: 2,
-      title: "Deuxième temps (20 minutes) : Match à 9",
-      subText: "Les équipes sélectionnent deux joueurs adversaires",
-      details: "Détails sur le match à 9 avec sélection de joueurs adversaires...",
+      title: "Deuxième temps (30 minutes) : Match à 9",
+      subText: "Règles",
+      details: "Règles Chaque équipe sélectionne deux joueurs adverses qui ne joueront pas cette période Le nombre de joueurs sur le terrain devient 9 contre 9 Objectif Créer une dynamique de jeu différente Augmenter l\’espace disponible sur le terrain Favoriser des stratégies nouvelles, plus rapides et intenses Rendre le match imprévisible et pousser les équipes à s\’adapter rapidement",
     },
     {
       id: 3,
-      title: "Troisième temps (20 minutes) : Power Play",
-      subText: "Les équipes locales s’affrontent dans des compétitions régionales",
-      details: "Détails sur le Power Play et les qualifications régionales...",
+      title: "Troisième temps (30 minutes) : Power Play",
+      subText: "Règles",
+      details: "Règles Chaque équipe dispose de cinq minutes de Power Play Durant cette période, les buts comptent double Objectif Offrir une phase finale stratégique et intense Permettre aux équipes de rattraper leur retard ou de consolider leur avance Maintenir le suspense et l’excitation jusqu’au coup de sifflet final Garantir une expérience mémorable pour les joueurs et les spectateurs",
     },
   ];
 
