@@ -67,11 +67,11 @@ const TournamentFormat = () => {
           </h2>
         </div>
         {/* Grille responsive */}
-        <div className="grid max-w-5xl grid-cols-1 gap-6 mx-auto sm:grid-cols-2 md:grid-cols-3 title">
+        <div className="grid max-w-2xl grid-cols-1 gap-6 mx-auto sm:grid-cols-2 md:grid-cols-3 title">
           {FormatTournoi.map((phase, index) => (
             <div
               key={index}
-              className="relative bg-transparent border-2 border-orange-500 rounded-lg p-8 min-h-[18rem] flex flex-col justify-between items-start shadow-md"
+              className="relative bg-transparent border-2 border-orange-500 rounded-lg p-2 min-h-[4rem] flex flex-col justify-between items-start shadow-md"
             >
               {/* Icone */}
               <img
@@ -84,12 +84,12 @@ const TournamentFormat = () => {
               {/* Contenu */}
               <div className="mt-8">
                 {/* Titre */}
-                <h3 className="text-2xl font-semibold text-white mb-4">
+                <h3 className="text-2xl font-semibold text-orange-600 mb-4">
                   {phase.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-white text-sm opacity-80">
+                <p className="text-white text-xl opacity-80">
                   {phase.description}
                 </p>
               </div>
