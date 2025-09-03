@@ -67,7 +67,7 @@ const TournamentFormat = () => {
           </h2>
         </div>
         {/* Grille responsive */}
-        <div className="grid max-w-2xl grid-cols-1 gap-6 mx-auto sm:grid-cols-2 md:grid-cols-3 title">
+        <div className="grid max-w-6xl grid-cols-1 gap-6 mx-auto sm:grid-cols-2 md:grid-cols-3 title">
           {FormatTournoi.map((phase, index) => (
             <div
               key={index}
