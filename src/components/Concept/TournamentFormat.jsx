@@ -82,7 +82,7 @@ const TournamentFormat = () => {
               />
 
               {/* Contenu */}
-              <div className="mt-8">
+              <div className="mt-8 left-4">
                 {/* Titre */}
                 <h3 className="text-2xl font-semibold text-orange-600 mb-4">
                   {phase.title}
@@ -95,7 +95,7 @@ const TournamentFormat = () => {
               </div>
 
               {/* Indicateur de phase en bas à droite */}
-              <div className="self-start text-orange-600 font-bold text-lg mt-4">
+              <div className="self-start left-4 text-orange-600 font-bold text-lg mt-4">
                 {phase.tournoi}
               </div>
             </div>
