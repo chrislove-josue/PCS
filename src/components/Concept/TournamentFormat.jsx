@@ -82,7 +82,7 @@ const TournamentFormat = () => {
               />
 
               {/* Contenu */}
-              <div className="mt-8 left-4">
+              <div className="mt-8 p-2">
                 {/* Titre */}
                 <h3 className="text-2xl font-semibold text-orange-600 mb-4">
                   {phase.title}
