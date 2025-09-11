@@ -8,7 +8,7 @@ function CompetitionDescription() {
 
     return (
         <section className="bg-gradient-to-r from-gray-900 to-orange-900 pt-24 pb-12 px-6">
-            <div className="max-w-6xl mx-auto space-y-8">
+            <div className="max-w-7xl mx-auto space-y-8">
                 <div>
                     <div className="border-l-4 border-orange-600 pl-4 mb-6">
                         <h2 className="text-gray-100 font-bold title text-2xl md:text-3xl lg:text-6xl">

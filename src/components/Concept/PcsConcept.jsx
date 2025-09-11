@@ -20,7 +20,7 @@ function PcsConcept() {
   return (
 <section>
 <section className="bg-[#2e2e2e] text-white  py-12">
-      <div className="max-w-6xl px-4 mx-auto mb-16 space-y-16 md:px-6 lg:px-8">
+      <div className="max-w-7xl px-4 mx-auto mb-16 space-y-16 md:px-6 lg:px-8">
         {/* Mission */}
         <div className="p-6 border border-orange-500 rounded-lg">
           <img
@@ -43,7 +43,7 @@ function PcsConcept() {
         <ObjectifsComponent />
         </section>
  
-         <section className="max-w-6xl px-4 mx-auto my-20 text-white sm:px-6 lg:px-8">
+         <section className="max-w-7xl px-4 mx-auto my-20 text-white sm:px-6 lg:px-8">
            
            <div className="pl-4 my-6 mb-6 border-l-4 border-orange-600">
              <h2 className="text-2xl font-bold md:text-3xl lg:text-4xl title">
@@ -79,7 +79,7 @@ function PcsConcept() {
     </section>
     
     <section>
-        <div className="max-w-6xl pt-10 mx-auto">
+        <div className="max-w-7xl pt-10 mx-auto">
         <RulesSection />
         </div>
     </section>

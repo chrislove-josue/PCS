@@ -21,7 +21,7 @@ const ConceptComponent = () => {
           <div className="absolute inset-0 z-10 bg-black bg-opacity-60" />
 
           {/* Texte avec barre verticale à gauche */}
-          <div className="absolute inset-0 z-20 flex items-center justify-start max-w-6xl px-6 mx-auto">
+          <div className="absolute inset-0 z-20 flex items-center justify-start max-w-7xl px-6 mx-auto">
             <div className="flex items-center">
               {/* Barre verticale */}
               <div className="w-2 h-40 bg-white rounded-full shadow-[0_0_15px_10px_rgba(255,140,0,0.8)] mr-6" />
@@ -60,7 +60,7 @@ const ConceptComponent = () => {
         backgroundPosition: "center",
       }}
     >
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto">
         <div className="flex md:items-center justify-between px-4 md:px-8">
           {/* Texte gauche */}
           <div className="lg:w-3/5 w-full flex items-center sm:col-span-3">

@@ -38,14 +38,14 @@ const TournamentFormat = () => {
   //   background: 'linear-gradient(to right, black, #7c2d12, black)', 
   // }}
 >  {/* Titre */}
-  <div className="max-w-6xl mx-auto mb-10 text-center">
+  <div className="max-w-7xl mx-auto mb-10 text-center">
     <h2 className="mb-6 text-2xl font-bold text-white uppercase title md:text-5xl">
       Format du Tournoi
     </h2>
   </div>
 
   {/* Grille responsive */}
-  <div className="grid max-w-5xl grid-cols-1 gap-6 mx-auto sm:grid-cols-2 md:grid-cols-3 title">
+  <div className="grid max-w-6xl grid-cols-1 gap-6 mx-auto sm:grid-cols-2 md:grid-cols-3 title">
     {["Phase Départementale", "Phase Régionale", "Phase Nationale"].map((phase, index) => (
       <div
         key={index}
@@ -69,7 +69,7 @@ const TournamentFormat = () => {
 
       {/* SECTION 2 - AVANTAGES JOUEURS / ÉQUIPES */}
       <section className="px-6 pt-24 pb-12 bg-gradient-to-r from-black to-[#361102]">
-  <div className="flex flex-col items-start max-w-6xl gap-10 mx-auto lg:flex-row">
+  <div className="flex flex-col items-start max-w-7xl gap-10 mx-auto lg:flex-row">
     {/* Colonne gauche */}
     <div className="flex-1">
       {/* Titre + texte + bouton */}

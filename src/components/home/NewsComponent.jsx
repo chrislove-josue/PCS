@@ -16,7 +16,7 @@ const NewsComponent = ({ category }) => {
       <div className=" absolute top-0 left-0 w-full h-full bg-black opacity-50 z-0"></div>
 
       {/* section content main  */}
-      <div className="w-full mx-auto relative max-w-6xl  px-4 md:px-10 lg:px-28">
+      <div className="w-full mx-auto relative max-w-7xl  px-4 md:px-10 ">
 
         {/* title section */}
         <div className="flex items-center w-full">

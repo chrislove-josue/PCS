@@ -3,7 +3,7 @@ import React from 'react';
 
 const ConceptSection = () => {
     return (
-        <section className="py-12 px-4 md:px-8 bg-white max-w-6xl mx-auto">
+        <section className="py-12 px-4 md:px-8 bg-white max-w-7xl mx-auto">
                     <h2 className="text-xl md:text-3xl lg:text-5xl title font-semibold text-black mb-4 border-l-8 border-orange-600 pl-3 uppercase">
                         Concept De Premier Class Soccer
                     </h2>

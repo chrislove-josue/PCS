@@ -87,7 +87,7 @@ const BestPlayersComponent = () => {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   return (
-    <section className="w-full mx-auto max-w-6xl lg:px-20 md:px-10 title my-20 px-4 md:py-20 overflow-hidden">
+    <section className="w-full mx-auto max-w-7xl lg:px-20 md:px-10 title my-20 px-4 md:py-20 overflow-hidden">
 
       {/* Titre */}
       <div className="flex items-center mb-8">
@@ -96,13 +96,13 @@ const BestPlayersComponent = () => {
       </div>
 
       {/* Liste scrollable */}
-      <div className="overflow-x-scroll scrollbar-hide px-4 py-6 max-w-[1000px] mx-auto">
+      <div className="overflow-x-scroll scrollbar-hide px-4 py-6 max-w-[1150px] mx-auto">
   <div className="flex gap-6 w-max">
 
           {players.map((player, index) => (
             <div
               key={index}
-              className="relative w-[250px] overflow-hidden rounded-lg shadow-lg group cursor-pointer"
+              className="relative w-[270px] overflow-hidden rounded-lg shadow-lg group cursor-pointer"
               onMouseEnter={() => setHoveredIndex(index)}
               onMouseLeave={() => setHoveredIndex(null)}
             >

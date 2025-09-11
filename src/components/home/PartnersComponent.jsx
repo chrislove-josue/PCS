@@ -22,7 +22,7 @@ const PartnersComponent = () => {
         className=" mx-auto h-[600px]  relative bg-cover bg-center items-center "
         style={{ backgroundImage: "url(/assets/images/public/stadium.svg)" }}
       >
-        <div className="flex items-center  z-10 relative  max-w-6xl mx-auto  px-4 md:px-12 py-4 md:py-12 lg:px-20 ">
+        <div className="flex items-center  z-10 relative  max-w-7xl mx-auto  px-4 md:px-12 py-4 md:py-12">
           <div className="w-2 h-12 bg-custom-orange mr-6"></div>
           <h2 className="text-3xl md:text-5xl font-medium title text-white">Partenaires</h2>
         </div>
