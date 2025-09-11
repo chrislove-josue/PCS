@@ -1,44 +1,50 @@
 import { useState } from "react";
-import target from "../../assets/target.png";
 import { FaArrowRight } from "react-icons/fa";
 
 const RulesSection = () => {
   const [expandedCard, setExpandedCard] = useState(null);
 
-  const cards = [
-    {
-      id: 1,
-      title: "Premier temps (30 minutes) : Standard",
-      subText: "Règles",
-      details: [
-        "Règles: Le match commence avec les règles traditionnelles du football.",
-        "Objectif: Les équipes jouent normalement pour prendre un avantage initial.",
-      ],
-    },
-    {
-      id: 2,
-      title: "Deuxième temps (30 minutes) : Match à 9",
-      subText: "Règles",
-      details: [
-        "Chaque équipe sélectionne deux joueurs adverses qui ne joueront pas cette période.",
-        "Le nombre de joueurs sur le terrain devient 9 contre 9.",
-        "Créer une dynamique de jeu différente.",
-        "Augmenter l’espace disponible sur le terrain.",
-        "Favoriser des stratégies nouvelles, plus rapides et intenses.",
-        "Rendre le match imprévisible et pousser les équipes à s’adapter rapidement.",
-      ],
-    },
-    {
-      id: 3,
-      title: "Troisième temps (30 minutes) : Power Play",
-      subText: "Règles",
-      details: [
-        "Chaque équipe dispose de cinq minutes de Power Play.",
-        "Durant cette période, les buts comptent double.",
-        "Offrir une phase finale stratégique et intense.",
-      ],
-    },
-  ];
+ const cards = [
+  {
+    id: 1,
+    title: "Premier temps (30 minutes) : Standard",
+    rules: [
+      "Le match commence avec les règles traditionnelles du football."
+    ],
+    objectives: [
+      "Les équipes jouent normalement pour prendre un avantage initial."
+    ],
+  },
+  {
+    id: 2,
+    title: "Deuxième temps (30 minutes) : Match à 9",
+    rules: [
+      "Chaque équipe sélectionne deux joueurs adverses qui ne joueront pas cette période.",
+      "Le nombre de joueurs sur le terrain devient 9 contre 9."
+    ],
+    objectives: [
+      "Créer une dynamique de jeu différente.",
+      "Augmenter l’espace disponible sur le terrain.",
+      "Favoriser des stratégies nouvelles, plus rapides et intenses.",
+      "Rendre le match imprévisible et pousser les équipes à s’adapter rapidement."
+    ],
+  },
+  {
+    id: 3,
+    title: "Troisième temps (30 minutes) : Power Play",
+    rules: [
+      "Chaque équipe dispose de cinq minutes de Power Play.",
+      "Durant cette période, les buts comptent double."
+    ],
+    objectives: [
+      "Offrir une phase finale stratégique et intense.",
+      "Permettre aux équipes de rattraper leur retard ou de consolider leur avance.",
+      "Maintenir le suspense et l’excitation jusqu’au coup de sifflet final.",
+      "Garantir une expérience mémorable pour les joueurs et les spectateurs."
+    ],
+  }
+];
+
 
   const toggleDetails = (id) => {
     setExpandedCard(expandedCard === id ? null : id);
@@ -80,12 +86,13 @@ const RulesSection = () => {
                     <h3 className="text-lg md:text-2xl mb-2 lg:text-3xl title font-semibold text-orange-600">
                       {card.title}
                     </h3>
-                    <div className="flex items-center">
-                      <img src={target} alt="" className="h-4 mr-2 w-4" />
-                      <p className="text-black opacity-35 text-sm">
-                        {card.subText}
-                      </p>
-                    </div>
+                    <div className="flex items-center justify-start">
+  <p className="text-black opacity-60 text-sm">{card.subText}</p>
+  {!expandedCard || expandedCard !== card.id ? (
+    <p className="text-sm opacity-50 ">Règles</p>
+  ) : null}
+</div>
+
                   </div>
 
                   {/* Icône interactive */}
@@ -103,15 +110,29 @@ const RulesSection = () => {
 
                 {/* Détails dépliables */}
                 <div
-                  className={`overflow-hidden transition-max-height duration-500 ease-in-out ml-4 text-black opacity-35 text-sm ${
+                  className={`overflow-hidden transition-max-height duration-500 ease-in-out ml-4 text-black opacity-60 text-sm ${
                     expandedCard === card.id ? "max-h-40 pt-2" : "max-h-0"
                   }`}
                 >
-                  <div className="space-y-1">
-                    {card.details.map((point, i) => (
-                      <p key={i}>- {point}</p>
-                    ))}
-                  </div>
+                  <div className="space-y-2 subtitle">
+  <div>
+    <p className="text-black">Règles</p>
+    <ul className="list-disc list-inside opacity-70">
+      {card.rules.map((rule, index) => (
+        <li key={index}>{rule}</li>
+      ))}
+    </ul>
+  </div>
+  <div>
+    <p className="text-black mt-2">Objectif</p>
+    <ul className="list-disc list-inside opacity-70">
+      {card.objectives.map((objective, index) => (
+        <li key={index}>{objective}</li>
+      ))}
+    </ul>
+  </div>
+</div>
+
                 </div>
               </div>
             ))}
