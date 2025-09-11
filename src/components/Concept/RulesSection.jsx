@@ -16,7 +16,7 @@ const RulesSection = () => {
       id: 2,
       title: "Deuxième temps (30 minutes) : Match à 9",
       subText: "Règles",
-      details: "Règles Chaque équipe sélectionne deux joueurs adverses qui ne joueront pas cette période Le nombre de joueurs sur le terrain devient 9 contre 9 Objectif Créer une dynamique de jeu différente Augmenter l\’espace disponible sur le terrain Favoriser des stratégies nouvelles, plus rapides et intenses Rendre le match imprévisible et pousser les équipes à s\’adapter rapidement",
+      details: "Règles Chaque équipe sélectionne deux joueurs adverses qui ne joueront pas cette période Le nombre de joueurs sur le terrain devient 9 contre 9 Objectif Créer une dynamique de jeu différente Augmenter l'espace disponible sur le terrain Favoriser des stratégies nouvelles, plus rapides et intenses Rendre le match imprévisible et pousser les équipes à s’adapter rapidement",
     },
     {
       id: 3,
