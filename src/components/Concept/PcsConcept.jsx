@@ -55,7 +55,7 @@ function PcsConcept() {
 
   return (
     <section>
-      <section className="bg-[#6e4040] text-white px-4 md:px-6 lg:px-8 py-12">
+      <section className="bg-[#3D3D3D] text-white px-4 md:px-6 lg:px-8 py-12">
         <div className="max-w-6xl mx-auto space-y-16">
           {/* MISSION */}
           <div className="border border-orange-500 p-6 rounded-lg">
@@ -129,21 +129,26 @@ function PcsConcept() {
               {cards.map((card) => (
                 <div
                   key={card.id}
-                  className="bg-[#2e2e2e] p-6 rounded-lg shadow-md flex flex-col justify-between hover:shadow-orange-400 transition duration-300"
+                  className="bg-[#000] bg-opacity-75 p-6 rounded-lg shadow-md flex flex-col justify-between hover:shadow-orange-400 transition duration-300"
                   style={{ borderLeft: '4px solid #FF4500' }}
                 >
                   <div>
                     <div className="flex items-center mb-3">
-                      <div className="text-3xl mr-3">{card.icon}</div>
-                      <h4 className="font-bold text-lg">{card.title}</h4>
+                      <div className="mr-3"><img
+              src={target}
+              alt="target Icon"
+              className="w-8 h-8"
+              style={{ filter: 'brightness(0) invert(1)' }}
+            /></div>
+                      <h4 className="font-bold text-4xl text-custom-orange title">{card.title}</h4>
                     </div>
-                    <p className="text-sm mb-4 text-gray-300 text-left">{card.description}</p>
+                    {/* <p className="text-sm mb-4 text-gray-300 text-left">{card.description}</p> */}
                   </div>
-                  <div className="text-left">
+                  <div className="text-left mt-6 mr-3">
                     <Link to={card.link}>
                       <Button2
                         text="S'inscrire"
-                        className="bg-orange-500 hover:bg-orange-600 px-4 py-2 text-sm text-white rounded-md transition duration-200"
+                        className="bg-custom-orange hover:bg-orange-800 title px-4 py-1 text-md text-white transition duration-200"
                       />
                     </Link>
                   </div>
