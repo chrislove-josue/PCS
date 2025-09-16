@@ -4,6 +4,7 @@ import PcsConcept from "./PcsConcept";
 import TournamentFormat from "./TournamentFormat";
 import CompetitionDescription from "./CompetitionDescription";
 import ConceptSection from "./ConceptSection";
+import Button from "../../ui-components/Button/Button";
 
 const ConceptComponent = () => {
   const [showIntro, setShowIntro] = useState(false);
@@ -24,7 +25,7 @@ const ConceptComponent = () => {
           <div className="absolute inset-0 z-20 flex items-center justify-start max-w-7xl px-6 mx-auto">
             <div className="flex items-center">
               {/* Barre verticale */}
-              <div className="w-2 h-40 bg-white rounded-full shadow-[0_0_15px_10px_rgba(255,140,0,0.8)] mr-6" />
+              <div className="w-2 h-60 bg-white rounded-full shadow-[0_0_15px_10px_rgba(255,140,0,0.8)] mr-6" />
 
               {/* Texte principal */}
               <div className="text-left text-white uppercase drop-shadow-xl">
@@ -34,6 +35,17 @@ const ConceptComponent = () => {
                 <h2 className="text-4xl font-extrabold sm:text-5xl md:text-8xl title">
                   LE CHAMPIONNAT
                 </h2>
+
+                 <Button
+                            backgroundColor="bg-[#FF4500]"
+                            textColor="text-white"
+                            text="télécharger accords et contrats"
+                            padding="px-8 py-2"
+                            width="w-90"
+                            fontSize="text-sm"
+                            borderRadius="rounded"
+                            className="uppercase font-normal"
+                          />
               </div>
             </div>
           </div>
