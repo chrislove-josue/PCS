@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import { TiArrowSortedDown, TiArrowSortedUp } from "react-icons/ti";
-import logo from '../../assets/logo.svg';
+import logo from '../../assets/logo.png';
 import { FiMenu, FiX } from 'react-icons/fi';
 
 const activeClass = "bg-[#FF4500] px-2 py-4";
