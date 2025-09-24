@@ -29,7 +29,7 @@ const NewsDetail = () => {
       
     <div className="bg-black min-h-screen text-white">
       {/* Conteneur principal */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 p-6">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 p-6">
         
         {/* Colonne principale */}
         <div className="lg:col-span-2">
@@ -68,7 +68,6 @@ const NewsDetail = () => {
   {article.content || article.description}
 </p>
 
-
           {/* Section commentaires statiques */}
           <div className="mt-10">
             <h2 className="text-xl font-bold mb-4">235 Commentaires</h2>
@@ -88,7 +87,7 @@ const NewsDetail = () => {
             {/* Exemple de commentaires statiques */}
             <div className="mb-6">
               <p className="font-semibold">Alexandre <span className="text-xs text-gray-400">· il y a 12 heures</span></p>
-              <p className="bg-gray-900 p-3 rounded-lg mt-1">
+              <p className="bg-black p-3 rounded-lg mt-1">
                 Le PSG ne change pas tout, ils ont un effectif super réduit, normal qu'ils cherchent un banc surtout que Hakimi partira à la CAN.
               </p>
               <div className="flex space-x-4 text-sm text-gray-400 mt-2">
@@ -100,7 +99,7 @@ const NewsDetail = () => {
 
             <div className="mb-6 ml-6">
               <p className="font-semibold">Kasper <span className="text-xs text-gray-400">· il y a 5 heures</span></p>
-              <p className="bg-gray-900 p-3 rounded-lg mt-1">
+              <p className="bg-black p-3 rounded-lg mt-1">
                 Faut pas leur expliquer… c’est leur souffrance et ça les soulage 😂
               </p>
               <div className="flex space-x-4 text-sm text-gray-400 mt-2">
@@ -112,7 +111,7 @@ const NewsDetail = () => {
 
             <div className="mb-6">
               <p className="font-semibold">Kasper <span className="text-xs text-gray-400">· il y a 5 heures</span></p>
-              <p className="bg-gray-900 p-3 rounded-lg mt-1">
+              <p className="bg-black p-3 rounded-lg mt-1">
                 Ta souffrance, on en parle si tu veux. Nous sommes là, pour t’aider…
               </p>
               <div className="flex space-x-4 text-sm text-gray-400 mt-2">
@@ -126,22 +125,33 @@ const NewsDetail = () => {
         </div>
 
         {/* Sidebar */}
-        <div className="space-y-6">
-          <h2 className="text-lg font-bold text-orange-500">Actualités</h2>
-          {recentArticles.map((item) => (
-            <div key={item.id} className="flex space-x-3 items-center">
-              <img
-                src={item.imageUrl}
-                alt={item.title}
-                className="w-20 h-16 object-cover rounded"
-              />
-              <div>
-                <p className="text-sm font-semibold">{item.title}</p>
-                <p className="text-xs text-gray-400">{item.date}</p>
-              </div>
-            </div>
-          ))}
-        </div>
+
+<div className="space-y-6">
+  <h2 className="text-lg font-bold text-orange-500">Actualités</h2>
+  {recentArticles.map((item) => (
+    <div key={item.id} className="flex space-x-3 items-center">
+      {/* Image cliquable */}
+      <Link to={`/news/${item.id}`}>
+        <img
+          src={item.imageUrl}
+          alt={item.title}
+          className="w-20 h-16 object-cover rounded hover:opacity-80 transition"
+        />
+      </Link>
+
+      <div>
+        {/* Titre cliquable */}
+        <Link to={`/news/${item.id}`}>
+          <p className="text-sm font-semibold hover:text-orange-500 transition">
+            {item.title}
+          </p>
+        </Link>
+        <p className="text-xs text-gray-400">{item.date}</p>
+      </div>
+    </div>
+  ))}
+</div>
+
       </div>
     </div>
      </Layout>  
