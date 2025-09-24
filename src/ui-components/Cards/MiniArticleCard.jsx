@@ -3,20 +3,20 @@ import { Link } from "react-router-dom";
 
 const MiniArticleCard = ({ article }) => {
   return (
-    <div className="flex items-start space-x-4 border-b border-gray-100 pb-4">
+    <div className="flex items-start pb-2 space-x-4 border-b border-gray-100">
       {/* Image cliquable */}
       <Link to={`/news/${article.id}`}>
         <img
           src={article.imageUrl}
           alt={article.title}
-          className="w-16 h-16 object-cover rounded hover:opacity-80 transition"
+          className="object-cover w-16 h-16 transition rounded hover:opacity-80"
         />
       </Link>
 
       <div>
         {/* Titre cliquable */}
         <Link to={`/news/${article.id}`}>
-          <h4 className="text-xs mb-2 hover:text-orange-500 transition">
+          <h4 className="mb-2 text-xs transition hover:text-orange-500">
             {article.title}
           </h4>
         </Link>

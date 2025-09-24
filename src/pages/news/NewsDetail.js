@@ -15,7 +15,7 @@ const NewsDetail = () => {
       <div className="p-10 text-white">
         <Link
           to="/newsList"
-          className="text-orange-500 underline mt-4 inline-block"
+          className="inline-block mt-4 text-orange-500 underline"
         >
           ← Retour aux actualités
         </Link>
@@ -27,9 +27,9 @@ const NewsDetail = () => {
     <div>
               <Layout>     
       
-    <div className="bg-black min-h-screen text-white">
+    <div className="min-h-screen text-white bg-black">
       {/* Conteneur principal */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 p-6">
+      <div className="grid max-w-6xl grid-cols-1 gap-8 p-6 mx-auto lg:grid-cols-3">
         
         {/* Colonne principale */}
         <div className="lg:col-span-2">
@@ -38,25 +38,25 @@ const NewsDetail = () => {
             <img
               src={article.imageUrl}
               alt={article.title}
-              className="w-full h-96 object-cover rounded-md"
+              className="object-cover w-full rounded-md h-96"
             />
           </div>
-          <h1 className="text-2xl font-medium mt-6">{article.title}</h1>
+          <h1 className="mt-6 text-3xl font-medium title">{article.title}</h1>
 
           {/* Auteur & Date */}
-          <div className="flex items-center space-x-3 text-sm text-gray-400 mt-3">
+          <div className="flex items-center mt-3 space-x-3 text-sm text-gray-400">
             <img
               src={article.authorImage}
               alt={article.author}
               className="w-8 h-8 rounded-full"
             />
-            <span>{article.author}</span>
+            <span>Chrislove & Prudencia</span>
             <span>· {article.date}</span>
           </div>
 
           {/* Citation mise en avant */}
           {article.quote && (
-            <blockquote className="border-l-4 border-orange-500 pl-4 italic my-6 text-lg text-gray-300">
+            <blockquote className="pl-4 my-6 text-lg italic text-gray-300 border-l-4 border-orange-500">
               “{article.quote}”
               <br />
               <span className="text-sm text-gray-400">— {article.quoteAuthor}</span>
@@ -64,59 +64,59 @@ const NewsDetail = () => {
           )}
 
           {/* Corps de l’article */}
-          <p className="text-lg leading-relaxed mt-4">
+          <p className="mt-4 subtitle">
   {article.content || article.description}
 </p>
 
           {/* Section commentaires statiques */}
           <div className="mt-10">
-            <h2 className="text-xl font-bold mb-4">235 Commentaires</h2>
+            <h2 className="mb-4 text-xl font-bold subtitle">435 Commentaires</h2>
             
             {/* Champ de saisie */}
             <div className="flex items-center mb-6">
               <input
                 type="text"
                 placeholder="Entrez votre commentaire..."
-                className="flex-1 p-3 rounded-l-lg bg-gray-800 text-white outline-none"
+                className="flex-1 p-3 text-white bg-gray-800 rounded-l-lg outline-none"
               />
-              <button className="bg-orange-500 px-6 py-3 uppercase rounded-r-lg font-semibold">
+              <button className="px-6 py-3 font-medium uppercase bg-[#ff4500] rounded-r-lg">
                 ENVOYER
               </button>
             </div>
 
             {/* Exemple de commentaires statiques */}
             <div className="mb-6">
-              <p className="font-semibold">Alexandre <span className="text-xs text-gray-400">· il y a 12 heures</span></p>
-              <p className="bg-black p-3 rounded-lg mt-1">
+              <p className="font-medium">Lionel <span className="text-xs text-gray-400">· il y a 12 heures</span></p>
+              <p className="p-3 mt-1 text-sm bg-black rounded-lg">
                 Le PSG ne change pas tout, ils ont un effectif super réduit, normal qu'ils cherchent un banc surtout que Hakimi partira à la CAN.
               </p>
-              <div className="flex space-x-4 text-sm text-gray-400 mt-2">
-                <span>👍 13</span>
-                <span>💬 7</span>
+              <div className="flex mt-2 space-x-4 text-xs text-gray-400">
+                <span>👍 55</span>
+                <span>💬 87</span>
                 <button className="text-orange-500">Répondre</button>
               </div>
             </div>
 
-            <div className="mb-6 ml-6">
-              <p className="font-semibold">Kasper <span className="text-xs text-gray-400">· il y a 5 heures</span></p>
-              <p className="bg-black p-3 rounded-lg mt-1">
+            <div className="mb-6 ml-12">
+              <p className="font-medium">Orphé <span className="text-xs text-gray-400">· il y a 5 heures</span></p>
+              <p className="p-3 mt-1 text-sm bg-black rounded-lg">
                 Faut pas leur expliquer… c’est leur souffrance et ça les soulage 😂
               </p>
-              <div className="flex space-x-4 text-sm text-gray-400 mt-2">
-                <span>👍 13</span>
-                <span>💬 7</span>
+              <div className="flex mt-2 space-x-4 text-xs text-gray-400">
+                <span>👍 43</span>
+                <span>💬 17</span>
                 <button className="text-orange-500">Répondre</button>
               </div>
             </div>
 
             <div className="mb-6">
-              <p className="font-semibold">Kasper <span className="text-xs text-gray-400">· il y a 5 heures</span></p>
-              <p className="bg-black p-3 rounded-lg mt-1">
+              <p className="font-medium">Éliphaz <span className="text-xs text-gray-400">· il y a 5 heures</span></p>
+              <p className="p-3 mt-1 text-sm bg-black rounded-lg">
                 Ta souffrance, on en parle si tu veux. Nous sommes là, pour t’aider…
               </p>
-              <div className="flex space-x-4 text-sm text-gray-400 mt-2">
-                <span>👍 13</span>
-                <span>💬 7</span>
+              <div className="flex mt-2 space-x-4 text-xs text-gray-400">
+                <span>👍 125</span>
+                <span>💬 74</span>
                 <button className="text-orange-500">Répondre</button>
               </div>
             </div>
@@ -129,20 +129,20 @@ const NewsDetail = () => {
 <div className="space-y-6">
   <h2 className="text-lg font-bold text-orange-500">Actualités</h2>
   {recentArticles.map((item) => (
-    <div key={item.id} className="flex space-x-3 items-center">
+    <div key={item.id} className="flex items-center space-x-3">
       {/* Image cliquable */}
       <Link to={`/news/${item.id}`}>
         <img
           src={item.imageUrl}
           alt={item.title}
-          className="w-20 h-16 object-cover rounded hover:opacity-80 transition"
+          className="object-cover w-20 h-16 transition rounded hover:opacity-80"
         />
       </Link>
 
       <div>
         {/* Titre cliquable */}
         <Link to={`/news/${item.id}`}>
-          <p className="text-sm font-semibold hover:text-orange-500 transition">
+          <p className="text-sm font-medium transition hover:text-orange-500">
             {item.title}
           </p>
         </Link>
