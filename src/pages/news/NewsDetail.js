@@ -29,7 +29,7 @@ const NewsDetail = () => {
       
     <div className="min-h-screen text-white bg-black">
       {/* Conteneur principal */}
-      <div className="grid max-w-6xl grid-cols-1 gap-8 p-6 mx-auto lg:grid-cols-3">
+      <div className="grid max-w-6xl grid-cols-1 gap-8 p-6 pb-24 mx-auto lg:pb-32 lg:grid-cols-3">
         
         {/* Colonne principale */}
         <div className="lg:col-span-2">
