@@ -17,6 +17,7 @@ import Partners from './pages/account/Partners'
 import Pubs from './pages/account/Pubs'
 import Location from './pages/account/Location'
 import NewsList from './pages/news/NewsList'
+import NewsDetail from './pages/news/NewsDetail';
 import FindSoccerField from './pages/announcement/FindSoccerField'
 import OrganizeMatchesTournaments from './pages/announcement/OrganizeMatchesTournaments'
 import Transferts from './pages/Transferts';
@@ -48,6 +49,7 @@ const App = () => {
       <Route path="/organizeMatchesTournaments" element={<OrganizeMatchesTournaments />} />
       <Route path="/joinTeam" element={<JoinTeam />} />
       <Route path="/newsList" element={<NewsList />} />
+       <Route path="/news/:id" element={<NewsDetail />} />
       <Route path="/players" element={<Players />} />
       <Route path="/referees" element={<Referees />} />
       <Route path="/findMatch" element={<FindMatch />} />

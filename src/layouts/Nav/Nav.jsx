@@ -62,7 +62,7 @@ const Nav = () => {
   const annoncesItems = [
     { to: "/findReferee", label: "PROPOSER OU TROUVER UN ARBITRE" },
     { to: "/findSoccerField", label: "PROPOSER OU TROUVER UN TERRAIN" },
-    { to: "/organizeMatchesTournaments", label: "PROPOSER OU ORGANISER MATCH OU TOURNOIS" },
+    { to: "/findMatch", label: "PROPOSER OU TROUVER MATCH OU TOURNOIS" },
     { to: "/newspcs", label: "les annonces de la compétition pcs" },
   ];
 
@@ -218,7 +218,7 @@ const Nav = () => {
               { to: "/findReferee", label: "PROPOSER OU TROUVER UN ARBITRE" },
               { to: "/findMatch", label: "PROPOSER OU TROUVER match ou tournois" },
               { to: "/findSoccerField", label: "PROPOSER OU TROUVER UN TERRAIN" },
-              { to: "/organizeMatchesTournaments", label: "PROPOSER OU ORGANISER MATCH OU TOURNOIS" },
+              { to: "/findMatch", label: "PROPOSER OU TROUVER MATCH OU TOURNOIS" },
               { to: "/newspcs", label: "les annonces de la compétition pcs" },
             ]}
             extraClass="bg-[#451301] w-96 left-0 flex-col gap-10 p-5 text-xl uppercase"
