@@ -185,7 +185,8 @@ export const articlesData = [
   }
 ];
 
-
+// On prend les 4 derniers articles comme publications récentes
+export const recentArticles = articlesData.slice(-4).reverse();
 
 
 export const imageData = [
