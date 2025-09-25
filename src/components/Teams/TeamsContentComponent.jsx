@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { teams } from '../DataFront'; // Ton tableau d'équipes de base
 import TeamComponent from './TeamComponent';
+import TransfertsSearch from '../TransfertsSearch/TransfertsSearch';
 
 const TeamDetail = ( {team} ) => {
 
@@ -47,6 +48,11 @@ const TeamsContentComponent = () => {
             </p>
 
             <div className="overflow-x-auto">
+               {/* Zone de recherche */}
+                        <div className="flex flex-col items-start justify-between gap-4 py-8 md:flex-row">
+                          <h1 className="text-4xl font-semibold text-white title">Rechercher une équipe</h1>
+                          <TransfertsSearch />
+                        </div>
               <table
                 className="w-full bg-transparent border-separate table-fixed"
                 style={{ borderSpacing: '0 15px' }}

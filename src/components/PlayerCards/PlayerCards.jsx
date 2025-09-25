@@ -84,7 +84,7 @@ const PlayerCards = ({ data = playersData }) => {
         <div className="w-full max-w-6xl px-2 pb-16 mx-auto lg:pb-32">
           {/* Zone de recherche */}
           <div className="flex flex-col items-start justify-between gap-4 px-4 pt-8 md:flex-row">
-            <h1 className="text-4xl font-semibold text-white title">Acheter un joueur</h1>
+            <h1 className="text-4xl font-semibold text-white title">Joueurs disponible pour achat</h1>
             <TransfertsSearch />
           </div>
 
