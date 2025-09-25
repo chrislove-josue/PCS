@@ -6,7 +6,7 @@ function MainComponent() {
   const [showFranchise, setShowFranchise] = useState(false);
 
   return (
-    <div>
+    <div className='pb-16 bg-black lg:pb-32 '>
       {!showFranchise ? (
         <FranchiseComponent onFranchiseClick={() => {
           setShowFranchise(true);

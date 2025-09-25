@@ -41,16 +41,16 @@ const SpecialProducts = () => {
   }, [visibleCount, isAnimating]);
 
   return (
-    <div className="lg:w-full lg:flex md:flex px-8 py-16 justify-between "
+    <div className="justify-between px-8 py-16 lg:w-full lg:flex md:flex "
       
     >
-      <div className="w-full md:w-1/4 h-full lg:w-1/4">
+      <div className="w-full h-full md:w-1/4 lg:w-1/4">
         <ProfessionalGameEquipment />
       </div>
 
-      <div className="flex flex-col lg:w-3/4 md:w-[430px]">
-        <div className="mb-12 pb-2 border-b-2 border-white-500 flex justify-between">
-          <h2 className="text-2xl font-semibold title text-white lg:text-4xl">Produits Spéciaux</h2>
+      <div className="flex flex-col lg:w-3/4 md:w-[430px] pb-16 lg:pb-32">
+        <div className="flex justify-between pb-2 mb-12 border-b-2 border-white-500">
+          <h2 className="text-2xl font-semibold text-white title lg:text-4xl">Produits Spéciaux</h2>
           <div className="flex gap-2">
             <button 
               onClick={prevSlide}

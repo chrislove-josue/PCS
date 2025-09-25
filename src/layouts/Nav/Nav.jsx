@@ -4,18 +4,25 @@ import { TiArrowSortedDown, TiArrowSortedUp } from "react-icons/ti";
 import logo from '../../assets/logo.png';
 import { FiMenu, FiX } from 'react-icons/fi';
 
-const activeClass = "bg-[#FF4500] px-2 py-4";
-const inactiveClass = "hover:bg-[#782101] px-2 py-4";
+const activeClass = "bg-[#FF4500] px-2 py-2";
+const inactiveClass = "hover:bg-[#782101] px-2 py-2";
 
-const DropdownMenu = ({ isOpen, items, closeMenu, extraClass = '', style }) => {
+const DropdownMenu = ({ isOpen, items, closeMenu, extraClass = '', style, isMobile = false }) => {
   if (!isOpen) return null;
   return (
-    <ul className={`dropdown-menu absolute z-50 flex flex-col gap-10 p-5 text-white uppercase ${extraClass}`} style={style}>
+    <ul
+      className={`${isMobile 
+        ? "flex flex-col w-full bg-[#451301] text-white rounded-md" 
+        : "absolute z-50 flex flex-col p-1.5 text-white uppercase"} ${extraClass}`}
+      style={style}
+    >
       {items.map(({ to, label, onClick }, i) => (
         <li key={i}>
           <NavLink
             to={to}
-            className={({ isActive }) => isActive ? activeClass : inactiveClass}
+            className={({ isActive }) =>
+              `${isActive ? activeClass : inactiveClass} block px-2 py-2 lg:py-0`
+            }
             onClick={onClick || closeMenu}
           >
             {label}
@@ -63,7 +70,7 @@ const Nav = () => {
     { to: "/findReferee", label: "PROPOSER OU TROUVER UN ARBITRE" },
     { to: "/findSoccerField", label: "PROPOSER OU TROUVER UN TERRAIN" },
     { to: "/findMatch", label: "PROPOSER OU TROUVER MATCH OU TOURNOIS" },
-    { to: "/newspcs", label: "les annonces de la compétition pcs" },
+    { to: "/newsList", label: "les annonces de la compétition pcs" },
   ];
 
   const getButtonClass = (menu) =>
@@ -74,8 +81,18 @@ const Nav = () => {
       className="flex flex-col gap-4 py-6 text-white Nav title"
       style={{ background: "linear-gradient(180deg, #FF4500 -50%, #000000 100%)" }}
     >
-      <div className="flex items-center justify-between w-full max-w-8xl px-4 mx-auto lg:px-20">
-        <img src={logo} alt="Logo" className="w-16 h-auto" />
+      <div className="flex items-center justify-between w-full px-4 mx-auto max-w-8xl lg:px-20">
+<div className="relative flex items-center justify-center w-20 h-20">
+  {/* Cercle noir derrière */}
+  <div className="absolute inset-0 bg-black rounded-full"></div>
+
+  {/* Image au-dessus (non coupée) */}
+  <img
+    src={logo}
+    alt="Logo"
+    className="relative object-contain w-16 h-auto"
+  />
+</div>
 
         <div className="flex items-center ml-4 lg:hidden">
           <button
@@ -131,11 +148,12 @@ const Nav = () => {
               )}
             </button>
             <DropdownMenu
-              isOpen={openMenu === 'calendar'}
-              items={calendarItems}
-              closeMenu={() => setOpenMenu(null)}
-              extraClass="z-10 gap-2 p-5"
-            />
+  isOpen={openMenu === 'calendar'}
+  items={calendarItems}
+  closeMenu={() => setOpenMenu(null)}
+  isMobile={true}
+/>
+
           </div>
 
           <NavLink to="/teams" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ÉQUIPES</NavLink>
@@ -157,11 +175,12 @@ const Nav = () => {
               )}
             </button>
             <DropdownMenu
-              isOpen={openMenu === 'annonces'}
-              items={annoncesItems}
-              closeMenu={() => setOpenMenu(null)}
-              extraClass="z-10 gap-2 p-5 uppercase"
-            />
+  isOpen={openMenu === 'annonces'}
+  items={annoncesItems}
+  closeMenu={() => setOpenMenu(null)}
+  isMobile={true}
+/>
+
           </div>
 
           <NavLink to="/joinTeam" className={({ isActive }) => isActive ? activeClass : inactiveClass}>REJOINDRE LA TEAM PCS</NavLink>
@@ -219,7 +238,7 @@ const Nav = () => {
               { to: "/findMatch", label: "PROPOSER OU TROUVER match ou tournois" },
               { to: "/findSoccerField", label: "PROPOSER OU TROUVER UN TERRAIN" },
               { to: "/findMatch", label: "PROPOSER OU TROUVER MATCH OU TOURNOIS" },
-              { to: "/newspcs", label: "les annonces de la compétition pcs" },
+              { to: "/newsList", label: "les annonces de la compétition pcs" },
             ]}
             extraClass="bg-[#451301] w-96 left-0 flex-col gap-10 p-5 text-xl uppercase"
           />

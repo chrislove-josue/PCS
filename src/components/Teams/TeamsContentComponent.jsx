@@ -32,7 +32,7 @@ const TeamsContentComponent = () => {
   return (
     <section>
       <div  
-        className="relative px-4 overflow-hidden bg-transparent"
+        className="relative px-4 pb-16 overflow-hidden bg-transparent lg:pb-32"
         style={{
           backgroundImage: "url(/assets/images/public/conceptimg.png)",
           backgroundSize: "cover",
@@ -40,7 +40,7 @@ const TeamsContentComponent = () => {
         }}
       >
         {!selectedTeam ? (
-          <div className="w-full max-w-7xl p-2 md:p-6 mx-auto lg:px-24">
+          <div className="w-full p-2 mx-auto max-w-7xl md:p-6 lg:px-24">
             <h1 className="mb-3 text-4xl font-bold text-white uppercase title md:text-6xl">EQUIPES</h1>
             <p className="mb-12 text-xl font-semibold text-gray-300 md:text-2xl subtitle md:mb-16">
               Liste des équipes inscrits pour le tournois première classe soccer
@@ -54,7 +54,7 @@ const TeamsContentComponent = () => {
                 <thead>
                   <tr className="text-2xl tracking-widest text-white uppercase border-b-2 border-gray-400 opacity-75 title">
                     <th className="w-10 pl-4 text-left">#</th>
-                    <th className="text-left md:w-80 w-64">Équipe</th>
+                    <th className="w-64 text-left md:w-80">Équipe</th>
                     <th className="w-8 text-center">PTS</th>
                     <th className="w-10 text-center">J</th>
                     <th className="w-10 text-center">G</th>

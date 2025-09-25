@@ -21,7 +21,7 @@ const steps = [
 
 const StepsSection = () => {
   return (
-    <div className="flex flex-col w-full max-w-6xl p-4 mx-auto text-left md:p-6">
+    <div className="flex flex-col w-full max-w-6xl p-4 pb-16 mx-auto text-left md:p-6 lg:pb-32">
       {/* Titre */}
       <h1 className="max-w-4xl text-2xl font-bold font-smooch md:text-4xl">
         Vos Débuts en 3 Étapes Simples

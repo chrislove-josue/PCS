@@ -53,26 +53,26 @@ const Index = () => {
   return (
     <Layout>
       {/* Section Carrousel en pleine page */}
-      <div className=" relative xl:min-h-screen sm:h-[660px] md:h-[600px] lg:h-[595px]  h-96 w-full overflow-hidden">
+      <div className=" relative xl:min-h-screen sm:h-[660px] md:h-[600px] lg:h-[595px]  h-96 w-full overflow-hidden pb-16 lg:pb-32">
         <Carousel />
         {/* Contenu superposé sur le carrousel */}
-        <div className="absolute top-1/2 left-0 transform -translate-y-1/2 w-full px-4 md:px-6 lg:px-8 xl:px-12 mt-1  sm:px-10 md:mt-2 xl:mt-10 z-20 mx-auto">
-          <div className="text-white title md:w-5/6 flex flex-col justify-center">
+        <div className="absolute left-0 z-20 w-full px-4 mx-auto mt-1 transform -translate-y-1/2 top-1/2 md:px-6 lg:px-8 xl:px-12 sm:px-10 md:mt-2 xl:mt-10">
+          <div className="flex flex-col justify-center text-white title md:w-5/6">
             <h2 className="text-xl sm:text-2xl md:text-3xl">
               Si vous êtes passionné par le sport et souhaitez
             </h2>
-            <h1 className="text-2xl sm:text-4xl lg:text-7xl my-3 text-custom-orange uppercase font-bold">
+            <h1 className="my-3 text-2xl font-bold uppercase sm:text-4xl lg:text-7xl text-custom-orange">
               jouer un rôle <span className="text-white">clé dans la</span>
             </h1>
-            <h1 className="text-2xl sm:text-4xl lg:text-7xl mb-3 text-custom-orange uppercase font-bold">
+            <h1 className="mb-3 text-2xl font-bold uppercase sm:text-4xl lg:text-7xl text-custom-orange">
               gestion et l’organisation
             </h1>
-            <h1 className="text-2xl sm:text-4xl lg:text-7xl text-white uppercase font-bold">
+            <h1 className="text-2xl font-bold text-white uppercase sm:text-4xl lg:text-7xl">
               de compétitions
             </h1>
           </div>
-          <div className="my-4 flex flex-col-reverse sm:flex-row justify-between gap-y-4 sm:gap-y-0">
-            <p className="text-white text-lg sm:text-xl lg:text-2xl">
+          <div className="flex flex-col-reverse justify-between my-4 sm:flex-row gap-y-4 sm:gap-y-0">
+            <p className="text-lg text-white sm:text-xl lg:text-2xl">
               Premier Class Soccer vous offre une opportunité unique.
               <br /> Vous pourrez :
             </p>
@@ -86,11 +86,11 @@ const Index = () => {
             </div>
           </div>
           <div className="hidden md:flex">
-            <div className="grid md:grid-cols-2 mt-6 lg:grid-cols-3 gap-4 md:gap-10 lg:gap-8 mx-auto">
+            <div className="grid gap-4 mx-auto mt-6 md:grid-cols-2 lg:grid-cols-3 md:gap-10 lg:gap-8">
               {cards.map((card) => (
                 <div
                   key={card.id}
-                  className="rounded-lg bg-transparent shadow-lg flex flex-col items-center text-center"
+                  className="flex flex-col items-center text-center bg-transparent rounded-lg shadow-lg"
                   style={{ boxShadow: "0 2px 5px #FF4500" }}
                 >
                   <Card icon={card.icon} description={card.description} />
@@ -106,7 +106,7 @@ const Index = () => {
           {cards.map((card) => (
             <div
               key={card.id}
-              className="rounded-lg bg-transparent shadow-lg flex flex-col items-center text-center"
+              className="flex flex-col items-center text-center bg-transparent rounded-lg shadow-lg"
               style={{ boxShadow: "0 2px 5px #FF4500" }}
             >
               <Card icon={card.icon} description={card.description} />
@@ -117,14 +117,14 @@ const Index = () => {
 
       {/* Section Recherche & Liste des arbitres */}
       <div className="mx-auto px-6 bg-[#232323] pt-20 pb-8">
-        <div className="flex flex-col md:flex-row justify-between space-y-6 md:space-y-0 items-start w-full mb-6 mx-auto">
-          <h1 className="text-white uppercase title text-2xl sm:text-3xl md:text-5xl font-semibold">
+        <div className="flex flex-col items-start justify-between w-full mx-auto mb-6 space-y-6 md:flex-row md:space-y-0">
+          <h1 className="text-2xl font-semibold text-white uppercase title sm:text-3xl md:text-5xl">
             Trouver un arbitre
           </h1>
           <SearchBar className="w-full md:w-auto" />
         </div>
 
-        <div className="md:grid hidden  grid-cols-2 gap-4 space-y-8 md:space-y-0 w-full mx-auto">
+        <div className="hidden w-full grid-cols-2 gap-4 mx-auto space-y-8 md:grid md:space-y-0">
           <div className="space-y-6">
             <RefereeList
               setSelectedReferee={setSelectedReferee}
@@ -145,7 +145,7 @@ const Index = () => {
           <RefereeDetail referee={selectedReferee} />
         </div>
 
-        <div className="md:hidden block container mx-auto">
+        <div className="container block mx-auto md:hidden">
           <div className="space-y-6 ">
             <RefereeList
               setSelectedReferee={setSelectedReferee}

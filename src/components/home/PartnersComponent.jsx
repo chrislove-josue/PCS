@@ -17,27 +17,27 @@ const PartnersComponent = () => {
   }, []);
 
   return (
-    <section className="w-full">
+    <section className="w-full pb-16 lg:pb-32">
       <div
         className=" mx-auto h-[600px]  relative bg-cover bg-center items-center "
         style={{ backgroundImage: "url(/assets/images/public/stadium.svg)" }}
       >
-        <div className="flex items-center  z-10 relative  max-w-7xl mx-auto  px-4 md:px-12 py-4 md:py-12">
-          <div className="w-2 h-12 bg-custom-orange mr-6"></div>
-          <h2 className="text-3xl md:text-5xl font-medium title text-white">
+        <div className="relative z-10 flex items-center px-4 py-4 mx-auto max-w-7xl md:px-12 md:py-12">
+          <div className="w-2 h-12 mr-6 bg-custom-orange"></div>
+          <h2 className="text-3xl font-medium text-white md:text-5xl title">
             Partenaires
           </h2>
         </div>
-        <div className="space-y-8 z-10 px-4 md:px-16 py-4 ">
+        <div className="z-10 px-4 py-4 space-y-8 md:px-16 ">
           <div className="flex justify-center">
-            <h3 className="text-5xl font-semibold text-center title text-white">
+            <h3 className="text-5xl font-semibold text-center text-white title">
               Partenaires
             </h3>
           </div>
 
           <div className="">
             {/* SCROLL HORIZONTAL ici */}
-            <div className="flex overflow-x-auto space-x-5 p-4 scrollbar-hide opacity-50">
+            <div className="flex p-4 space-x-5 overflow-x-auto opacity-50 scrollbar-hide">
               {imageData.map((image, index) => (
                 <div
                   key={index}
@@ -46,14 +46,14 @@ const PartnersComponent = () => {
                   <img
                     src={image.url}
                     alt={image.title}
-                    className="h-full w-auto"
+                    className="w-auto h-full"
                   />
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 lg:mt-12 flex justify-center">
-              <button className="bg-custom-orange text-white py-2 px-4 subtitle rounded-md md:w-auto">
+            <div className="flex justify-center mt-8 lg:mt-12">
+              <button className="px-4 py-2 text-white rounded-md bg-custom-orange subtitle md:w-auto">
                 Devenez partenaire
               </button>
             </div>
@@ -69,16 +69,16 @@ const PartnersComponent = () => {
         />
       </div>
 
-      <div className="my-20  max-w-6xl mx-auto  px-4 md:px-12 lg:px-12 ">
-        <div className="flex items-center w-full z-10 mb-8 ">
-          <div className="w-2 h-12 bg-custom-orange mr-6 "></div>
-          <h2 className="text-2xl md:text-4xl font-medium  text-black title">
+      <div className="max-w-6xl px-4 mx-auto my-20 md:px-12 lg:px-12 ">
+        <div className="z-10 flex items-center w-full mb-8 ">
+          <div className="w-2 h-12 mr-6 bg-custom-orange "></div>
+          <h2 className="text-2xl font-medium text-black md:text-4xl title">
             Rejoignez l'équipe
           </h2>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 sm:gap-24">
-          <div className="relative h-69 border-4 border-custom-orange">
+        <div className="grid grid-cols-1 mt-8 sm:grid-cols-2 sm:gap-24">
+          <div className="relative border-4 h-69 border-custom-orange">
             <img
               src="/assets/images/public/black_captain.jpg"
               alt="Black Captain"
@@ -87,7 +87,7 @@ const PartnersComponent = () => {
           </div>
 
           <div className="flex flex-col justify-center mt-8 lg:mt-0">
-            <h3 className="text-2xl md:text-4xl lg:text-6xl uppercase font-bold title text-black">
+            <h3 className="text-2xl font-bold text-black uppercase md:text-4xl lg:text-6xl title">
               Trouver un poste
             </h3>
             <p className="mt-4 text-black opacity-60">

@@ -27,7 +27,7 @@ const NewsDetail = () => {
     <div>
               <Layout>     
       
-    <div className="min-h-screen text-white bg-black">
+    <div className="min-h-screen px-2 text-white bg-black ">
       {/* Conteneur principal */}
       <div className="grid max-w-6xl grid-cols-1 gap-8 p-6 pb-24 mx-auto lg:pb-32 lg:grid-cols-3">
         
@@ -79,7 +79,7 @@ const NewsDetail = () => {
                 placeholder="Entrez votre commentaire..."
                 className="flex-1 p-3 text-white bg-gray-800 rounded-l-lg outline-none"
               />
-              <button className="px-6 py-3 font-medium uppercase bg-[#ff4500] rounded-r-lg">
+              <button className="px-6 py-3 pr-0.5 font-medium uppercase bg-[#ff4500] rounded-r-lg">
                 ENVOYER
               </button>
             </div>

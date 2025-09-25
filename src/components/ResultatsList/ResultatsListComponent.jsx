@@ -63,7 +63,7 @@ function ResultatsListComponent() {
         </section>
       </div>
 
-      <section className="bg-gradient-to-r from-black/90 to-[#752102]">
+      <section className="bg-gradient-to-r from-black/90 to-[#752102] pb-16 lg:pb-32">
         <div className="max-w-6xl px-4 py-6 mx-auto text-white">
           {selectedMatch ? (
             <MatchDetails

@@ -7,7 +7,7 @@ const Calendar = () => {
   return (
     <div >
       <Layout>
-        <div className='bg'>
+        <div className=''>
           <CalendarComponent />
         </div>
       </Layout>

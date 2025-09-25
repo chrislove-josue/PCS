@@ -12,7 +12,7 @@ const ConceptComponent = () => {
   if (showIntro) {
     return (
       <>
-        <section className="relative w-full h-screen md:h-[450px]">
+        <section className="relative w-full h-screen md:h-[450px] ">
           {/* Carousel avec z-0 */}
           <div className="absolute inset-0 z-0">
             <Carousel className="object-cover w-full h-full" />
@@ -22,7 +22,7 @@ const ConceptComponent = () => {
           <div className="absolute inset-0 z-10 bg-black bg-opacity-60" />
 
           {/* Texte avec barre verticale à gauche */}
-          <div className="absolute inset-0 z-20 flex items-center justify-start max-w-7xl px-6 mx-auto">
+          <div className="absolute inset-0 z-20 flex items-center justify-start px-6 mx-auto max-w-7xl">
             <div className="flex items-center">
               {/* Barre verticale */}
               <div className="w-2 h-60 bg-white rounded-full shadow-[0_0_15px_10px_rgba(255,140,0,0.8)] mr-6" />
@@ -44,7 +44,7 @@ const ConceptComponent = () => {
                             width="w-90"
                             fontSize="text-sm"
                             borderRadius="rounded"
-                            className="uppercase font-normal"
+                            className="font-normal uppercase"
                           />
               </div>
             </div>
@@ -52,7 +52,7 @@ const ConceptComponent = () => {
         </section>
 
 
-        <section>
+        <section >
           <ConceptSection />
           <PcsConcept />
           <TournamentFormat />
@@ -72,10 +72,10 @@ const ConceptComponent = () => {
         backgroundPosition: "center",
       }}
     >
-      <div className="max-w-7xl mx-auto">
-        <div className="flex md:items-center justify-between px-4 md:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="flex justify-between px-4 pb-24 md:items-center md:px-8">
           {/* Texte gauche */}
-          <div className="lg:w-3/5 w-full flex items-center sm:col-span-3">
+          <div className="flex items-center w-full lg:w-3/5 sm:col-span-3">
             <div className="bg-white w-2 h-full md:h-[350px] mr-4 sm:mr-6 rounded-lg shadow-[0_0_15px_10px_rgba(255,140,0,0.9)] opacity-75" />
 
             <div className="justify-center ml-2 text-white uppercase sm:ml-4">
@@ -108,11 +108,11 @@ const ConceptComponent = () => {
           </div>
 
           {/* Image droite */}
-          <div className="lg:w-2/5 w-full  sm:col-span-2">
+          <div className="w-full lg:w-2/5 sm:col-span-2">
             <img
               src="/assets/images/public/mbappe.png"
               alt="Image Concept"
-              className="w-full h-full opacity-100  object-cover"
+              className="object-cover w-full h-full opacity-100"
             />
           </div>
         </div>
