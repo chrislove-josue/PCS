@@ -2,7 +2,7 @@ import React from 'react';
 
 const SearchPanelForm = () => {
   return (
-    <div className="px-3 rounded-2xl shadow-lg w-full">
+    <div className="px-3 p-1.5 rounded-2xl shadow-lg w-full">
       <form className="space-y-6">
 
         {/* Équipe intéressée */}
