@@ -25,9 +25,9 @@ const SearchPanel = () => {
             }
             content="Si vous êtes passionné par le sport et souhaitez jouer un rôle clé dans la gestion et l’organisation de compétitions, Premier Class Soccer vous offre une opportunité unique. Vous pourrez :"
             className="flex flex-col px-3 items-start"
-            subtitleClass="text-[#FF4500] text-3xl md:text-4xl uppercase mb-4 text-left font-bold"
-            titleClass="text-white text-4xl md:text-6xl py-4 lg:text-7xl font-extrabold leading-tight text-left w-full"
-            contentClass="text-white text-base md:text-[16px] font-serif mb-2 text-left w-full subtitle"
+            subtitleClass="text-[#FF4500] text-4xl uppercase text-left font-bold"
+            titleClass="text-white text-5xl md:text-6xl pb-4 lg:text-7xl font-extrabold leading-tight text-left w-full"
+            contentClass="text-white text-lg md:text-[16px] font-serif mb-2 text-left w-full subtitle"
             buttonClass=""
           />
 

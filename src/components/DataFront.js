@@ -19,6 +19,7 @@ import junior from '../assets/junior.svg';
 import hakimi from '../assets/hakimi.svg';
 import benzema from '../assets/benzema.svg';
 import jude from '../assets/jude.svg';
+import arbitre from '../assets/arbitre.png';
 
 
 
@@ -757,4 +758,47 @@ export const playersData = [
     description: "Jude Bellingham est un jeune milieu de terrain anglais, reconnu pour son dynamisme et sa vision du jeu.",
     image: jude,
   }
+];
+
+
+// ✅ Créer un modèle de base (réutilisable)
+const baseReferee = {
+  image: arbitre,
+  role: "Arbitre Professionnel",
+  certification: "Certifié Par La FIFA",
+  niveau: "Ligue 1 Bénin",
+  langues: ["Français", "Fon", "Anglais"],
+};
+
+// ✅ Créer le tableau à partir du modèle
+export const refereeData = [
+  {
+    ...baseReferee,
+    id: 1,
+    name: "Robert Junior",
+    age: 35,
+  },
+  {
+    ...baseReferee,
+    id: 2,
+    name: "Marc Elongo",
+    age: 42,
+    langues: ["Français", "Anglais"],
+  },
+  {
+    ...baseReferee,
+    id: 3,
+    name: "Aminata Traoré",
+    age: 31,
+    niveau: "Ligue Pro Côte d’Ivoire",
+    langues: ["Français", "Bambara"],
+  },
+  {
+    ...baseReferee,
+    id: 4,
+    name: "Samuel Abalo",
+    age: 38,
+    certification: "Certifié CAF",
+    langues: ["Français", "Éwé"],
+  },
 ];

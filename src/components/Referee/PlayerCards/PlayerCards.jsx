@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { playersData } from "../../DataFront";
+import {refereeData } from "../../DataFront";
 import TransfertsSearch from "../../TransfertsSearch/TransfertsSearch";
 import ModalOffre from "./ModalOffre";
 import SearchPanel from "../SearchPanel";
@@ -27,7 +27,7 @@ const PlayerDetail = ({ player }) => {
 
 
 
-const PlayerCards = ({ data = playersData }) => {
+const PlayerCards = ({ data = refereeData }) => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedPlayer, setSelectedPlayer] = useState(null);
   const [showDetails, setShowDetails] = useState(false);
@@ -93,44 +93,50 @@ const PlayerCards = ({ data = playersData }) => {
           </div>
 
           {/* Grille des cartes */}
-          <div className="grid grid-cols-1 gap-6 py-12 sm:grid-cols-2 xl:grid-cols-3 place-items-center">
-            {data.map((player) => (
-              <div
-                key={player.id}
-                className="bg-black text-white overflow-hidden border-2 border-[#FF4500] flex w-[350px] h-[240px]"
-              >
-                <div className="relative">
-                  <img
-                    src={player.image}
-                    alt={player.name}
-                    className="object-cover h-full w-[140px]"
-                  />
-                </div>
-                <div className="flex flex-col justify-between flex-1 p-3">
-                  <div>
-                    <h2 className="text-lg font-bold">{player.name}</h2>
-                    <p className="text-sm text-orange-500">{player.role}</p>
-                    <p className="mt-1 font-bold text-orange-500">{player.value}</p>
-                    <p className="mt-2 text-sm text-gray-300 line-clamp-4">{player.description}</p>
-                  </div>
-                  <div className="flex flex-wrap gap-2 mt-4">
-                    <button
-                      className="bg-white text-black px-2 py-1 text-[10px]"
-                      onClick={() => handleShowDetails(player)}
-                    >
-                      Voir détails
-                    </button>
-                    <button
-                      className="bg-[#FF4500] text-white px-2 py-1 text-[10px]"
-                      onClick={() => handleOpenModal(player)}
-                    >
-                      Réserver
-                    </button>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+        <div className="grid grid-cols-1 gap-6 py-12 sm:grid-cols-2 xl:grid-cols-3 place-items-center">
+  {data.map((player) => (
+    <div
+      key={player.id}
+      className="bg-[#1f1f1f] text-white border-2 border-[#FF4500] w-[350px] h-[240px] flex"
+    >
+      <div className="w-[140px] h-full overflow-hidden">
+        <img
+          src={player.image}
+          alt={player.name}
+          className="object-cover h-full w-full"
+        />
+      </div>
+
+      <div className="flex flex-col justify-between p-3 py-2 flex-1">
+        <div className="subtitle">
+          <h2 className="text-lg font-bold">{player.name}</h2>
+          <p className="text-sm text-orange-500">{player.role}</p>
+          <p className="text-sm mt-1">Âge : {player.age} ans</p>
+          <p className="text-sm">Certification : {player.certification}</p>
+          <p className="text-sm">Niveau d’arbitrage : {player.niveau}</p>
+          <p className="text-sm">
+            Langue(s) : {player.langues.join(", ")}
+          </p>
+        </div>
+
+        <div className="flex gap-2 mt-2">
+          <button
+            className="bg-white text-black px-2 py-1 text-[10px]"
+            onClick={() => handleShowDetails(player)}
+          >
+            Voir détails
+          </button>
+          <button
+            className="bg-[#FF4500] text-white px-2 py-1 text-[10px]"
+            onClick={() => handleOpenModal(player)}
+          >
+            Réserver
+          </button>
+        </div>
+      </div>
+    </div>
+  ))}
+</div>
 
           {/* Modal d'offre */}
           <ModalOffre
