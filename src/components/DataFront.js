@@ -204,62 +204,63 @@ export const imageData = [
     { url: '/assets/images/public/nike.svg', title: 'Nike' },
   ];
 
-  export const matchesData = [
-    {
-      id: 1,
-      time: "18:20",
-      homeTeam: {
-        name: "Argentina",
-        flag: "ar",
-        score: 1
-      },
-      awayTeam: {
-        name: "Italy",
-        flag: "it",
-        score: 2
-      },
-      venue: "Le Parc des Princes",
-      competition: "FIFA Women's World Cup",
-      matchday: "16e Journée"
+export const matchesData = [
+  {
+    id: 1,
+    date: "25/09/2025", // ✅ ajout
+    time: "18:20",
+    homeTeam: {
+      name: "Argentina",
+      flag: "ar",
+      score: 1
     },
-    {
-      id: 2,
-      time: "18:20",
-      homeTeam: {
-        name: "Argentina",
-        flag: "ar",
-        score: 1
-      },
-      awayTeam: {
-        name: "Italy",
-        flag: "it",
-        score: 2
-      },
-      venue: "Le Parc des Princes",
-      competition: "FIFA Women's World Cup",
-      matchday: "16e Journée"
+    awayTeam: {
+      name: "Italy",
+      flag: "it",
+      score: 2
     },
-    {
-      id: 3,
-      time: "18:20",
-      homeTeam: {
-        name: "Argentina",
-        flag: "ar",
-        score: 1
-      },
-      awayTeam: {
-        name: "Italy",
-        flag: "it",
-        score: 2
-      },
-      venue: "Le Parc des Princes",
-      competition: "FIFA Women's World Cup",
-      matchday: "16e Journée"
-    }
-
-
-    // // //
+    venue: "Le Parc des Princes",
+    competition: "FIFA Women's World Cup",
+    matchday: "16e Journée"
+  },
+  {
+    id: 2,
+    date: "25/09/2025", // ✅ ajout
+    time: "18:20",
+    homeTeam: {
+      name: "Argentina",
+      flag: "ar",
+      score: 1
+    },
+    awayTeam: {
+      name: "Italy",
+      flag: "it",
+      score: 2
+    },
+    venue: "Le Parc des Princes",
+    competition: "FIFA Women's World Cup",
+    matchday: "16e Journée"
+  },
+  {
+    id: 3,
+    date: "25/09/2025", // ✅ ajout
+    time: "18:20",
+    homeTeam: {
+      name: "Argentina",
+      flag: "ar",
+      score: 1
+    },
+    awayTeam: {
+      name: "Italy",
+      flag: "it",
+      score: 2
+    },
+    venue: "Le Parc des Princes",
+    competition: "FIFA Women's World Cup",
+    matchday: "16e Journée"
+  }
 ];
+
 
 export  const teamsCategories = [
   {

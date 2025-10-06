@@ -6,80 +6,64 @@ const players = [
     image: "/assets/images/lamine.svg",
     position: "Ailier droit",
     number: 27,
-    birthPlace: "Espagne",
-    age: 16,
-    height: "180cm",
-    weight: "66kg",
+    franchise: "Espagne",
+    team: "Barcelone FC",
   },
   {
     name: "Cristiano Ronaldo",
     image: "/assets/images/benzema.svg",
     position: "Ailier droit",
     number: 7,
-    birthPlace: "Portugal",
-    age: 39,
-    height: "187cm",
-    weight: "83kg",
+    franchise: "Portugal",
+    team: "Juventus",
   },
   {
     name: "Kylian Mbappé",
     image: "/assets/images/mbappe.svg",
     position: "Attaquant - Avant-centre",
     number: 9,
-    birthPlace: "Paris - France",
-    age: 26,
-    height: "178cm",
-    weight: "73kg",
+    franchise: "Paris - France",
+    team: "Marseille",
   },
   {
     name: "Achraf Hakimi",
     image: "/assets/images/hakimi.svg",
     position: "Latéral droit",
     number: 2,
-    birthPlace: "Madrid - Espagne",
-    age: 25,
-    height: "181cm",
-    weight: "73kg",
+    franchise: "Madrid - Espagne",
+    team: "Paris Saint Germain",
   },
   {
     name: "Lionel Messi",
     image: "/assets/images/messi.svg",
     position: "Attaquant",
     number: 10,
-    birthPlace: "Rosario - Argentine",
-    age: 37,
-    height: "170cm",
-    weight: "72kg",
+    franchise: "Rosario - Argentine",
+    team: "Miami ",
   },
   {
     name: "Jude Bellingham",
     image: "/assets/images/jude.svg",
     position: "Milieu offensif",
     number: 22,
-    birthPlace: "Angleterre",
-    age: 21,
-    height: "186cm",
-    weight: "75kg",
+    franchise: "Angleterre",
+    team: "Real Madrid",
   },
   {
     name: "Vinicius Jr",
     image: "/assets/images/ronaldo.svg",
     position: "Ailier gauche",
     number: 11,
-    birthPlace: "Brésil",
-    age: 24,
-    height: "176cm",
-    weight: "68kg",
+    franchise: "Brésil",
+    team: "Real Madrid",
   },
   {
     name: "Erling Haaland",
     image: "/assets/images/thibaut.svg",
     position: "Avant-centre",
     number: 9,
-    birthPlace: "Norvège",
-    age: 24,
-    height: "194cm",
-    weight: "88kg",
+    franchise: "Norvège",
+    team: "Manchester City",
   },
 ];
 
@@ -125,21 +109,17 @@ const BestPlayersComponent = () => {
                 <p className="space-y-1">
                   <span className="text-black">Poste :</span>{" "}
                   <span className="text-white">{player.position}</span>
+                  <br /> 
+                  <span className="text-black">équipe :</span>{" "}
+                  <span className="text-white">{player.team}</span>
                   <br />
-                  <span className="text-black">Numéro :</span>{" "}
+                  <span className="text-black">Numéro de maillot :</span>{" "}
                   <span className="text-white">#{player.number}</span>
                   <br />
-                  <span className="text-black">Lieu de naissance :</span>{" "}
-                  <span className="text-white">{player.birthPlace}</span>
+                  <span className="text-black">Franchise :</span>{" "}
+                  <span className="text-white">{player.franchise}</span>
                   <br />
-                  <span className="text-black">Âge :</span>{" "}
-                  <span className="text-white">{player.age} ans</span>
-                  &nbsp;&nbsp;
-                  <span className="text-black">Taille :</span>{" "}
-                  <span className="text-white">{player.height}</span>
-                  &nbsp;&nbsp;
-                  <span className="text-black">Poids :</span>{" "}
-                  <span className="text-white">{player.weight}</span>
+                
                 </p>
 
               </div>

@@ -1,6 +1,7 @@
 import React from 'react';
 import { matchesData } from '../DataFront';
 import world from '../../assets/world.svg';
+import { Link } from 'react-router-dom';
 
 const MatchList = () => {
   return (
@@ -22,54 +23,54 @@ const MatchList = () => {
         {/* Liste des matchs */}
         <div className="space-y-4 w-full mt-12">
           {matchesData.map((match, index) => {
-            const bgColor = index % 2 === 0
-              ? 'bg-gradient-to-r from-[#FF4500]/20 to-[#FF4500]/5 lg:bg-gradient-to-r lg:from-[#FF4500]/20 lg:via-[#FF4500]/5 lg:to-transparent'
-              : 'bg-gradient-to-r from-[#FF4500]/20 to-[#FF4500]/5 lg:bg-[#3D3D3D]';
+            const bgColor =
+              index % 2 === 0
+                ? 'bg-gradient-to-r from-[#FF4500]/20 to-[#FF4500]/5 lg:bg-gradient-to-r lg:from-[#FF4500]/20 lg:via-[#FF4500]/5 lg:to-transparent'
+                : 'bg-gradient-to-r from-[#FF4500]/20 to-[#FF4500]/5 lg:bg-[#3D3D3D]';
 
             return (
               <div
-              key={match.id}
-              className={`${bgColor} p-4 flex lg:flex-nowrap items-center justify-between rounded gap-4`}
-              style={{ marginBottom: '1rem' }}
-            >
-              {/* Heure */}
-              <div className="flex-shrink-0 mb-2 lg:mb-0 hidden md:flex">
-                <span className="text-sm text-white w-14 bg-white/10 text-center rounded-full p-2 block">
-                  {match.time}
-                </span>
+                key={match.id}
+                className={`${bgColor} p-4 flex lg:flex-nowrap items-center justify-between rounded gap-4`}
+                style={{ marginBottom: '1rem' }}
+              >
+                {/* Date + Heure */}
+                <Link to="/resultsList" className="flex-shrink-0 mb-2 lg:mb-0 flex hover:bg-white/10 px-3 py-2 rounded-full transition-colors">
+                  <span className="text-xs text-white bg-white/10 text-center rounded-full px-3 py-2 block whitespace-nowrap">
+                    {match.date} – {match.time}
+                  </span>
+                </Link>
+
+                {/* Home Team */}
+                <div className="flex items-center gap-2 min-w-[120px]">
+                  <img
+                    src={`https://flagcdn.com/24x18/${match.homeTeam.flag}.png`}
+                    alt={match.homeTeam.name}
+                    className="w-5 h-5 rounded-full object-cover shadow-sm"
+                  />
+                  <span className="text-sm md:text-base truncate">{match.homeTeam.name}</span>
+                </div>
+
+                {/* Score */}
+                <div className="bg-[#FF4500]/15 px-5 py-1 rounded-full text-sm text-[#FF4500] font-semibold min-w-[70px] text-center">
+                  {match.homeTeam.score} - {match.awayTeam.score}
+                </div>
+
+                {/* Away Team */}
+                <div className="flex items-center gap-2 min-w-[120px] justify-end">
+                  <span className="text-sm md:text-base truncate">{match.awayTeam.name}</span>
+                  <img
+                    src={`https://flagcdn.com/24x18/${match.awayTeam.flag}.png`}
+                    alt={match.awayTeam.name}
+                    className="w-5 h-5 rounded-full object-cover shadow-sm"
+                  />
+                </div>
+
+                {/* Venue */}
+                <div className="text-sm text-gray-400 hidden lg:block min-w-[150px] text-right truncate">
+                  {match.venue}
+                </div>
               </div>
-            
-              {/* Home Team */}
-              <div className="flex items-center gap-2 min-w-[120px]">
-                <img
-                  src={`https://flagcdn.com/24x18/${match.homeTeam.flag}.png`}
-                  alt={match.homeTeam.name}
-                  className="w-5 h-5 rounded-full object-cover shadow-sm"
-                />
-                <span className="text-sm md:text-base truncate">{match.homeTeam.name}</span>
-              </div>
-            
-              {/* Score */}
-              <div className="bg-[#FF4500]/15 px-5 py-1 rounded-full text-sm text-[#FF4500] font-semibold min-w-[70px] text-center">
-                {match.homeTeam.score} - {match.awayTeam.score}
-              </div>
-            
-              {/* Away Team */}
-              <div className="flex items-center gap-2 min-w-[120px] justify-end">
-                <span className="text-sm md:text-base truncate">{match.awayTeam.name}</span>
-                <img
-                  src={`https://flagcdn.com/24x18/${match.awayTeam.flag}.png`}
-                  alt={match.awayTeam.name}
-                  className="w-5 h-5 rounded-full object-cover shadow-sm"
-                />
-              </div>
-            
-              {/* Venue */}
-              <div className="text-sm text-gray-400 hidden lg:block min-w-[150px] text-right truncate">
-                {match.venue}
-              </div>
-            </div>
-            
             );
           })}
         </div>
