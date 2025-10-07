@@ -13,11 +13,12 @@ const ResultatsBanner = ({ match }) => {
   } = match;
 
   return (
-    <div className="w-full max-w-4xl px-6 py-8 mx-auto text-center text-white rounded-lg shadow-lg bg-white/10 backdrop-blur-sm">
+    <div className="w-full max-w-4xl py-8 mx-auto text-center text-white shadow-lg bg-white/10 backdrop-blur-sm">
       {/* Phase */}
-      <div className="mb-4 text-lg font-bold tracking-widest text-white uppercase md:text-xl">
-        {phase}
-      </div>
+      <div className="flex justify-start mb-4 mr-auto text-lg font-bold tracking-widest text-white uppercase md:text-xl">
+  {phase}
+</div>
+
 
       {/* Match row */}
       <div className="flex items-center justify-center gap-6 mb-4">

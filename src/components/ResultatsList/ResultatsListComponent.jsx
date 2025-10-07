@@ -30,10 +30,10 @@ function ResultatsListComponent() {
           <Carousel className="object-cover w-full h-full" />
         </div>
         <div className="absolute inset-0 z-0 bg-black bg-opacity-60" />
-        <section className="relative z-10 max-w-5xl mx-auto">
+        <section className="relative z-10 max-w-6xl mx-auto">
         <div className="flex flex-col p-8 text-white">
             {/* Première section - Title */}
-            <div className="grid grid-cols-1 gap-6 px-4 mb-6 sm:grid-cols-2 md:px-8">
+            <div className="grid grid-cols-1 gap-6 px-2 mb-6 sm:grid-cols-2">
               {/* Left side - Title */}
               <div className="flex items-center justify-start">
                 <h1 className="text-2xl font-bold uppercase md:text-3xl lg:text-4xl">

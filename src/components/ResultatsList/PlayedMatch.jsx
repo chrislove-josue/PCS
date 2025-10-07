@@ -217,7 +217,7 @@ const PlayedMatch = ({ onMatchClick }) => {
             key={label}
             ref={label === selectedDate ? todayRef : null}
             onClick={() => setSelectedDate(label)}
-            className={`flex flex-col items-center justify-center px-3 py-2 text-xs md:min-w-[165px] min-w-[120px] transition rounded ${
+            className={`flex flex-col items-center justify-center px-3 py-2 text-sm md:min-w-[165px] min-w-[120px] transition rounded ${
               selectedDate === label ? "bg-orange-600 text-white" : "bg-white/20 text-white/80 hover:bg-orange-700"
             }`}
 
@@ -277,7 +277,7 @@ const PlayedMatch = ({ onMatchClick }) => {
       ) : currentPlayedMatches && currentPlayedMatches.length > 0 ? (
         currentPlayedMatches.map((day, index) => (
           <div key={index} className="space-y-4">
-            <h3 className="text-lg font-bold">{day.day} (Joué)</h3>
+            <h3 className="text-lg font-bold">{day.day} (Terminé)</h3>
                         <div className="w-full overflow-x-auto rounded-lg">
               <table className="min-w-full text-sm text-white rounded-lg bg-white/5 backdrop-blur-md">
   <thead className="bg-white/10 text-white/70">

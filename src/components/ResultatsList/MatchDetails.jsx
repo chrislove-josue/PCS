@@ -76,12 +76,12 @@ const MatchDetails = ({ match, onBack }) => {
                 <h4 className="mb-4 text-xl font-bold text-orange-400 uppercase">Groupe {groupName}</h4>
                 <div className="grid grid-cols-8 gap-2 pb-2 text-xs font-semibold border-b text-white/70 border-white/20">
                   <span className="col-span-2">Équipe</span>
-                  <span>PTS</span>
                   <span>J</span>
                   <span>G</span>
                   <span>N</span>
                   <span>P</span>
                   <span>B</span>
+                  <span>PTS</span>
                 </div>
                 {teams.map((team, idx) => (
                   <div
@@ -95,12 +95,12 @@ const MatchDetails = ({ match, onBack }) => {
                       <img src={team.flag} alt={team.name} className="w-5 h-4 rounded-sm" />
                       <span className="truncate">{team.name}</span>
                     </div>
-                    <span className="font-bold text-orange-500">{team.pts}</span>
                     <span>{team.j}</span>
                     <span>{team.g}</span>
                     <span>{team.n}</span>
                     <span>{team.p}</span>
                     <span>{team.b}</span>
+                    <span className="font-bold text-orange-500">{team.pts}</span>
                   </div>
                 ))}
               </div>

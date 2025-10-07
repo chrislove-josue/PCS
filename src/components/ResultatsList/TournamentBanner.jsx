@@ -1,7 +1,7 @@
 import React from "react";
 const TournamentBanner  = () => {
   return (
-    <div className="flex flex-col items-center justify-between w-full max-w-5xl gap-6 p-6 mx-auto text-white rounded-lg shadow-lg title bg-white/15 bg-opacity-60 md:flex-row">
+    <div className="flex flex-col items-center justify-between w-full max-w-6xl gap-6 p-6 mx-auto text-white shadow-lg title bg-white/15 bg-opacity-60 md:flex-row">
       {/* Partie Tournoi */}
       <div className="flex-1 text-left">
         <h3 className="mb-1 text-xl font-semibold text-orange-700 uppercase md:text-3xl">
@@ -46,7 +46,7 @@ const TournamentBanner  = () => {
 
           {/* Score */}
           <div className="text-3xl font-bold">
-            1 - <span className="">2</span>
+            3 - <span className="">2</span>
           </div>
 
           {/* Italy */}
