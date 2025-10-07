@@ -61,10 +61,10 @@ const Nav = () => {
     { to: "/location", label: "Club de football" },
   ];
 
-  const calendarItems = [
-    { to: "/calendar", label: "CALENDRIER" },
-    { to: "/resultsList", label: "RÉSULTATS" },
-  ];
+ // const calendarItems = [
+  //   { to: "/calendar", label: "CALENDRIER" },
+  //   { to: "/resultsList", label: "RÉSULTATS" },
+  // ];
 
   const annoncesItems = [
     { to: "/findReferee", label: "PROPOSER OU TROUVER UN ARBITRE" },
@@ -133,8 +133,9 @@ const Nav = () => {
         <div className="flex flex-col items-start max-w-6xl gap-3 mx-auto mt-4 text-xl font-medium text-white lg:hidden">
           <NavLink to="/" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ACCUEIL</NavLink>
           <NavLink to="/concept" className={({ isActive }) => isActive ? activeClass : inactiveClass}>CONCEPT</NavLink>
+          <NavLink to="/resultsList" className={({ isActive }) => isActive ? activeClass : inactiveClass}>RÉSULTATS</NavLink>
 
-          <div className="relative dropdown">
+          {/* <div className="relative dropdown"> 
             <button
               className={getButtonClass('calendar')}
               onClick={() => toggleMenu('calendar')}
@@ -154,7 +155,7 @@ const Nav = () => {
   isMobile={true}
 />
 
-          </div>
+           </div> */}
 
           <NavLink to="/teams" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ÉQUIPES</NavLink>
           <NavLink to="/shop" className={({ isActive }) => isActive ? activeClass : inactiveClass}>BOUTIQUE</NavLink>
@@ -193,7 +194,7 @@ const Nav = () => {
         <NavLink to="/" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ACCUEIL</NavLink>
         <NavLink to="/concept" className={({ isActive }) => isActive ? activeClass : inactiveClass}>CONCEPT</NavLink>
 
-        <div className="relative dropdown">
+        {/* <div className="relative dropdown">
           <button
             className={getButtonClass('calendar')}
             onClick={() => toggleMenu('calendar')}
@@ -211,8 +212,8 @@ const Nav = () => {
             items={calendarItems}
             extraClass="bg-[#451301] w-auto flex-col gap-10 p-5 text-xl"
           />
-        </div>
-
+        </div> */}
+        <NavLink to="/resultsList" className={({ isActive }) => isActive ? activeClass : inactiveClass}>RÉSULTATS</NavLink>
         <NavLink to="/teams" className={({ isActive }) => isActive ? activeClass : inactiveClass}>ÉQUIPES</NavLink>
         <NavLink to="/shop" className={({ isActive }) => isActive ? activeClass : inactiveClass}>BOUTIQUE</NavLink>
         <NavLink to="/licence_franchise" className={({ isActive }) => isActive ? activeClass : inactiveClass}>DEVENIR LICENCE/FRANCHISE</NavLink>
