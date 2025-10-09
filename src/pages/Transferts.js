@@ -9,10 +9,10 @@ import PlayerCards from '../components/PlayerCards/PlayerCards';
 const Transferts = () => {
   return (
     <Fragment>
-    <Layout>
-      {/* <SearchPanel/> */}
-      <PlayerCards/>
-    </Layout>
+      <Layout>
+        {/* <SearchPanel/> */}
+        <PlayerCards />
+      </Layout>
     </Fragment>
   );
 };

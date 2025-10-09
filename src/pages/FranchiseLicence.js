@@ -8,19 +8,16 @@ import MainComponent from '../components/Franchise_Licence/MainComponent';
 const FranchiseLicence = () => {
   return (
     <div>
-      
+
       {/* <Layout> */}
       <div className="home-content">
-      <Layout>
-        <MainComponent />
-      </Layout>
+        <Layout>
+          <MainComponent />
+        </Layout>
 
-    </div>
+      </div>
+      {/* </Layout> */}
 
-
- 
-   {/* </Layout> */}
-      
     </div>
   );
 };

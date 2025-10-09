@@ -38,26 +38,28 @@ const Footer = () => {
           </div>
 
           {/* Bloc droite */}
-          <div>
+          <div className="w-full max-w-sm mx-auto px-4">
             <h3 className="mb-4 text-2xl font-semibold text-[#ff4500]">Newsletter</h3>
             <p className="mb-4 text-sm text-gray-300">
-              Entre votre mail pour vous abonner à notre newsletter pour rester informer
+              Entrez votre e-mail pour vous abonner à notre newsletter et rester informé.
             </p>
-            <form className="flex items-center gap-2">
+
+            <form className="flex items-center gap-2 w-full">
               <input
                 type="email"
-                placeholder="Entrez votre mail"
-                className="flex-1 px-4 py-2 text-sm text-black bg-gray-200 rounded-sm outline-none"
+                placeholder="Entrez votre e-mail"
+                className="flex-1 px-4 py-2 text-sm text-black bg-gray-200 rounded-sm outline-none min-w-0"
                 required
               />
               <button
                 type="submit"
-                className="p-3 text-white bg-[#ff4500] hover:bg-[#d12a00] transition"
+                className="flex items-center justify-center px-3 py-2 text-white bg-[#ff4500] hover:bg-[#d12a00] transition rounded-sm shrink-0"
               >
-                <FaPaperPlane />
+                <FaPaperPlane className="text-lg" />
               </button>
             </form>
           </div>
+
         </div>
 
         {/* Ligne séparatrice + copyright */}

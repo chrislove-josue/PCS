@@ -201,9 +201,8 @@ const PlayedMatch = ({ onMatchClick }) => {
           <button
             key={phase}
             onClick={() => setSelectedPhase(phase)}
-            className={`px-4 py-2 text-sm font-semibold transition ${
-              selectedPhase === phase ? "border-b-4 border-orange-500 text-white" : "text-white/60 hover:text-white"
-            }`}
+            className={`px-4 py-2 text-sm font-semibold transition ${selectedPhase === phase ? "border-b-4 border-orange-500 text-white" : "text-white/60 hover:text-white"
+              }`}
           >
             {phase}
           </button>
@@ -217,9 +216,8 @@ const PlayedMatch = ({ onMatchClick }) => {
             key={label}
             ref={label === selectedDate ? todayRef : null}
             onClick={() => setSelectedDate(label)}
-            className={`flex flex-col items-center justify-center px-3 py-2 text-sm md:min-w-[165px] min-w-[120px] transition rounded ${
-              selectedDate === label ? "bg-orange-600 text-white" : "bg-white/20 text-white/80 hover:bg-orange-700"
-            }`}
+            className={`flex flex-col items-center justify-center px-3 py-2 text-sm md:min-w-[165px] min-w-[120px] transition rounded ${selectedDate === label ? "bg-orange-600 text-white" : "bg-white/20 text-white/80 hover:bg-orange-700"
+              }`}
 
           >
             {label}
@@ -278,45 +276,45 @@ const PlayedMatch = ({ onMatchClick }) => {
         currentPlayedMatches.map((day, index) => (
           <div key={index} className="space-y-4">
             <h3 className="text-lg font-bold">{day.day} (Terminé)</h3>
-                        <div className="w-full overflow-x-auto rounded-lg">
+            <div className="w-full overflow-x-auto rounded-lg">
               <table className="min-w-full text-sm text-white rounded-lg bg-white/5 backdrop-blur-md">
-  <thead className="bg-white/10 text-white/70">
-    <tr>
-      <th className="px-4 py-2 text-left">Équipe A</th>
-      <th className="px-4 py-2 text-center">Score</th>
-      <th className="px-4 py-2 text-right">Équipe B</th>
-      <th className="hidden px-4 py-2 text-right md:table-cell">Groupe</th>
-      <th className="hidden px-4 py-2 text-right md:table-cell">Lieu</th>
-    </tr>
-  </thead>
-  <tbody>
-    {day.games.map((game, i) => (
-      <tr
-        key={i}
-        onClick={() => onMatchClick?.(game, selectedPhase, selectedDate)}
-        className="transition cursor-pointer hover:bg-white/10"
-      >
-        <td className="flex items-center gap-2 px-4 py-3">
-          <img src={game.teamA.flag} alt={game.teamA.name} className="w-6 h-4 rounded-sm" />
-          <span>{game.teamA.name}</span>
-        </td>
+                <thead className="bg-white/10 text-white/70">
+                  <tr>
+                    <th className="px-4 py-2 text-left">Équipe A</th>
+                    <th className="px-4 py-2 text-center">Score</th>
+                    <th className="px-4 py-2 text-right">Équipe B</th>
+                    <th className="hidden px-4 py-2 text-right md:table-cell">Groupe</th>
+                    <th className="hidden px-4 py-2 text-right md:table-cell">Lieu</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {day.games.map((game, i) => (
+                    <tr
+                      key={i}
+                      onClick={() => onMatchClick?.(game, selectedPhase, selectedDate)}
+                      className="transition cursor-pointer hover:bg-white/10"
+                    >
+                      <td className="flex items-center gap-2 px-4 py-3">
+                        <img src={game.teamA.flag} alt={game.teamA.name} className="w-6 h-4 rounded-sm" />
+                        <span>{game.teamA.name}</span>
+                      </td>
 
-        {/* Score combiné */}
-        <td className="px-4 py-3 font-semibold text-center text-orange-500">
-          {game.teamA.score} - {game.teamB.score}
-        </td>
+                      {/* Score combiné */}
+                      <td className="px-4 py-3 font-semibold text-center text-orange-500">
+                        {game.teamA.score} - {game.teamB.score}
+                      </td>
 
-        <td className="flex items-center justify-end gap-2 px-4 py-3">
-          <span>{game.teamB.name}</span>
-          <img src={game.teamB.flag} alt={game.teamB.name} className="w-6 h-4 rounded-sm" />
-        </td>
+                      <td className="flex items-center justify-end gap-2 px-4 py-3">
+                        <span>{game.teamB.name}</span>
+                        <img src={game.teamB.flag} alt={game.teamB.name} className="w-6 h-4 rounded-sm" />
+                      </td>
 
-        <td className="hidden px-4 py-3 text-right text-white/60 md:table-cell">{game.group}</td>
-        <td className="hidden px-4 py-3 text-right text-white/60 md:table-cell">{game.location}</td>
-      </tr>
-    ))}
-  </tbody>
-</table>
+                      <td className="hidden px-4 py-3 text-right text-white/60 md:table-cell">{game.group}</td>
+                      <td className="hidden px-4 py-3 text-right text-white/60 md:table-cell">{game.location}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
 
             </div>
           </div>
@@ -330,4 +328,4 @@ const PlayedMatch = ({ onMatchClick }) => {
 
 export default PlayedMatch;
 
-             
+

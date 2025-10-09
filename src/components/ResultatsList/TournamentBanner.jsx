@@ -1,71 +1,65 @@
 import React from "react";
-const TournamentBanner  = () => {
+const TournamentBanner = () => {
   return (
-    <div className="flex flex-col items-center justify-between w-full max-w-6xl gap-6 p-6 mx-auto text-white shadow-lg title bg-white/15 bg-opacity-60 md:flex-row">
+    <div className="flex flex-col md:flex-row items-center justify-between w-full max-w-6xl gap-6 p-6 mx-auto text-white shadow-lg bg-white/15 bg-opacity-60 rounded-lg backdrop-blur-sm">
       {/* Partie Tournoi */}
-      <div className="flex-1 text-left">
-        <h3 className="mb-1 text-xl font-semibold text-orange-700 uppercase md:text-3xl">
+      <div className="flex-1 text-left space-y-2">
+        <h3 className="text-lg font-semibold text-orange-700 uppercase md:text-3xl">
           Tournois Premier Classe Soccer
         </h3>
-        <h2 className="mb-2 text-3xl font-semibold md:text-6xl">
-          DU 10 AU 15 AVRIL
-        </h2>
-        <p className="text-lg font-medium text-white md:text-2xl">Stade Municipal de Cotonou</p>
-        <p className="mb-3 text-lg font-medium text-white">18 équipes</p>
-        <span className="inline-block px-4 py-1 text-lg font-semibold uppercase bg-green-600 rounded-md md:text-xl">
-          terminé
+        <h2 className="text-2xl font-bold md:text-5xl">DU 10 AU 15 AVRIL</h2>
+        <p className="text-base font-medium text-white md:text-xl">Stade Municipal de Cotonou</p>
+        <p className="text-base font-medium text-white">18 équipes</p>
+        <span className="inline-block px-4 py-1 text-sm font-semibold uppercase bg-green-600 rounded-md md:text-lg">
+          Terminé
         </span>
       </div>
 
       {/* Partie Match */}
       <div className="flex-1 text-center">
-        {/* Logo */}
         <div className="flex justify-center mb-3">
           <img
             src="/assets/images/public/logo_matchs.png"
             alt="Soccer Logo"
-            className="mx-auto h-36 w-36"
+            className="h-24 w-24 md:h-36 md:w-36"
           />
         </div>
 
-        {/* Match */}
-        <div className="flex items-center justify-center gap-6 mb-1 text-lg font-semibold">
+        <div className="flex items-center justify-center gap-4 md:gap-6 mb-2 text-base font-semibold">
           {/* Argentine */}
           <div className="flex items-center space-x-2 text-right">
-            <div >
-              <div className="text-lg">ARGENTINE</div>
-              <div className="mt-1 text-sm ">73%</div>
+            <div>
+              <div className="text-sm md:text-lg">ARGENTINE</div>
+              <div className="mt-1 text-xs md:text-sm">73%</div>
             </div>
-
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/1/1a/Flag_of_Argentina.svg"
               alt="Argentine"
-              className="object-cover w-12 h-12 mx-auto mt-1 rounded-full"
+              className="object-cover w-10 h-10 md:w-12 md:h-12 rounded-full"
             />
           </div>
 
           {/* Score */}
-          <div className="text-3xl font-bold">
-            3 - <span className="">2</span>
-          </div>
+          <div className="text-xl font-bold md:text-3xl">3 - 2</div>
 
           {/* Italy */}
-          <div className="flex items-center space-x-2 text-end">
+          <div className="flex items-center space-x-2 text-start">
             <img
               src="https://upload.wikimedia.org/wikipedia/en/0/03/Flag_of_Italy.svg"
               alt="Italy"
-              className="object-cover w-12 h-12 mx-auto mt-1 rounded-full"
+              className="object-cover w-10 h-10 md:w-12 md:h-12 rounded-full"
             />
-            <div >
-              <div className="text-lg">ITALY</div>
-              <div className="mt-1 text-sm ">27%</div>
+            <div>
+              <div className="text-sm md:text-lg">ITALY</div>
+              <div className="mt-1 text-xs md:text-sm">27%</div>
             </div>
           </div>
         </div>
 
-        <div className="pl-6 mt-2 text-lg font-semibold md:text-xl">17/09/2025</div>
+        <div className="text-sm font-semibold md:text-lg">17/09/2025</div>
       </div>
     </div>
   );
 };
+
 export default TournamentBanner;

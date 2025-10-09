@@ -12,16 +12,16 @@ import PartnersComponent from '../components/home/PartnersComponent';
 const Home = () => {
   return (
     <Fragment>
-    <Layout>
-      {/* <HeroSection />   */}
-      <AccueilHero/>
-      <AccueilConcept/>
-      <MatchScore/>
-      <MatchList/>  
-      <BestPlayersComponent />
-      <NewsComponent category="Football" />
-      <PartnersComponent />
-    </Layout>
+      <Layout>
+        {/* <HeroSection />   */}
+        <AccueilHero />
+        <AccueilConcept />
+        <MatchScore />
+        <MatchList />
+        <BestPlayersComponent />
+        <NewsComponent category="Football" />
+        <PartnersComponent />
+      </Layout>
     </Fragment>
   );
 };

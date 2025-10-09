@@ -125,59 +125,59 @@ const EventsMatch = ({ match }) => {
         );
     };
 
-// Regroupe tous les buteurs
-const allGoals = [...teamAGoals, ...teamBGoals];
+    // Regroupe tous les buteurs
+    const allGoals = [...teamAGoals, ...teamBGoals];
 
-// Comptabiliser le nombre de buts par joueur
-const goalCounts = {};
-allGoals.forEach(goal => {
-  const key = `${goal.player}__${goal.teamName}`;
-  goalCounts[key] = (goalCounts[key] || 0) + 1;
-});
+    // Comptabiliser le nombre de buts par joueur
+    const goalCounts = {};
+    allGoals.forEach(goal => {
+        const key = `${goal.player}__${goal.teamName}`;
+        goalCounts[key] = (goalCounts[key] || 0) + 1;
+    });
 
-// Chercher le joueur avec le plus de buts
-let bestScorer = null;
-let maxGoals = 0;
+    // Chercher le joueur avec le plus de buts
+    let bestScorer = null;
+    let maxGoals = 0;
 
-Object.entries(goalCounts).forEach(([key, count]) => {
-  if (count > maxGoals) {
-    maxGoals = count;
-    bestScorer = key;
-  }
-});
+    Object.entries(goalCounts).forEach(([key, count]) => {
+        if (count > maxGoals) {
+            maxGoals = count;
+            bestScorer = key;
+        }
+    });
 
-// Extraction des données du meilleur joueur
-let manOfTheMatch;
-if (bestScorer) {
-  const [player, teamName] = bestScorer.split("__");
-  manOfTheMatch = {
-    player,
-    teamName,
-    goals: maxGoals,
-    minutesPlayed: 90,
-  };
-} else {
-  // Cas 0-0 : choisir un joueur de l’équipe la plus performante
-  const teamAScore =
-    stats.find(s => s.label === "POSSESSION DE BALLE")?.teamAValue ?? 0 +
-    stats.find(s => s.label === "ATTAQUES")?.teamAValue ?? 0 +
-    stats.find(s => s.label === "TIRS CADRÉS")?.teamAValue ?? 0;
+    // Extraction des données du meilleur joueur
+    let manOfTheMatch;
+    if (bestScorer) {
+        const [player, teamName] = bestScorer.split("__");
+        manOfTheMatch = {
+            player,
+            teamName,
+            goals: maxGoals,
+            minutesPlayed: 90,
+        };
+    } else {
+        // Cas 0-0 : choisir un joueur de l’équipe la plus performante
+        const teamAScore =
+            stats.find(s => s.label === "POSSESSION DE BALLE")?.teamAValue ?? 0 +
+            stats.find(s => s.label === "ATTAQUES")?.teamAValue ?? 0 +
+            stats.find(s => s.label === "TIRS CADRÉS")?.teamAValue ?? 0;
 
-  const teamBScore =
-    stats.find(s => s.label === "POSSESSION DE BALLE")?.teamBValue ?? 0 +
-    stats.find(s => s.label === "ATTAQUES")?.teamBValue ?? 0 +
-    stats.find(s => s.label === "TIRS CADRÉS")?.teamBValue ?? 0;
+        const teamBScore =
+            stats.find(s => s.label === "POSSESSION DE BALLE")?.teamBValue ?? 0 +
+            stats.find(s => s.label === "ATTAQUES")?.teamBValue ?? 0 +
+            stats.find(s => s.label === "TIRS CADRÉS")?.teamBValue ?? 0;
 
-  const bestTeam = teamAScore >= teamBScore ? match.teamA : match.teamB;
-  const teamPlayers = playersByTeam[bestTeam.name] || ["Joueur inconnu"];
+        const bestTeam = teamAScore >= teamBScore ? match.teamA : match.teamB;
+        const teamPlayers = playersByTeam[bestTeam.name] || ["Joueur inconnu"];
 
-  manOfTheMatch = {
-    player: teamPlayers[Math.floor(Math.random() * teamPlayers.length)],
-    teamName: bestTeam.name,
-    goals: 0,
-    minutesPlayed: 90,
-  };
-}
+        manOfTheMatch = {
+            player: teamPlayers[Math.floor(Math.random() * teamPlayers.length)],
+            teamName: bestTeam.name,
+            goals: 0,
+            minutesPlayed: 90,
+        };
+    }
 
 
     return (
@@ -289,46 +289,44 @@ if (bestScorer) {
                             STATISTIQUES DU MATCH
                         </h3>
                         <div className="space-y-6">
-  {stats.map((stat, idx) => {
-    const total = stat.teamAValue + stat.teamBValue;
-    const teamAWidth = (stat.teamAValue / total) * 100;
-    const teamBWidth = 100 - teamAWidth;
+                            {stats.map((stat, idx) => {
+                                const total = stat.teamAValue + stat.teamBValue;
+                                const teamAWidth = (stat.teamAValue / total) * 100;
+                                const teamBWidth = 100 - teamAWidth;
 
-    const isTeamABetter = stat.teamAValue >= stat.teamBValue;
+                                const isTeamABetter = stat.teamAValue >= stat.teamBValue;
 
-    return (
-      <div key={idx} className="space-y-2">
-        {/* Label */}
-        <div className="text-white/70 text-center font-semibold text-sm md:text-base">
-          {stat.label}
-        </div>
+                                return (
+                                    <div key={idx} className="space-y-2">
+                                        {/* Label */}
+                                        <div className="text-white/70 text-center font-semibold text-sm md:text-base">
+                                            {stat.label}
+                                        </div>
 
-        {/* Barre + valeurs */}
-        <div className="flex items-center justify-between text-sm md:text-base text-white/80">
-          <span className="w-10 text-right">{stat.teamAValue}</span>
+                                        {/* Barre + valeurs */}
+                                        <div className="flex items-center justify-between text-sm md:text-base text-white/80">
+                                            <span className="w-10 text-right">{stat.teamAValue}</span>
 
-          {/* Barre double couleur */}
-          <div className="flex-1 mx-3 h-3 bg-gray-800 rounded-full relative overflow-hidden flex">
-            <div
-              className={`h-full rounded-l-full transition-all duration-300 ${
-                isTeamABetter ? "bg-green-600" : "bg-red-700"
-              }`}
-              style={{ width: `${teamAWidth}%` }}
-            ></div>
-            <div
-              className={`h-full rounded-r-full transition-all duration-300 ${
-                !isTeamABetter ? "bg-green-600" : "bg-red-700"
-              }`}
-              style={{ width: `${teamBWidth}%` }}
-            ></div>
-          </div>
+                                            {/* Barre double couleur */}
+                                            <div className="flex-1 mx-3 h-3 bg-gray-800 rounded-full relative overflow-hidden flex">
+                                                <div
+                                                    className={`h-full rounded-l-full transition-all duration-300 ${isTeamABetter ? "bg-green-600" : "bg-red-700"
+                                                        }`}
+                                                    style={{ width: `${teamAWidth}%` }}
+                                                ></div>
+                                                <div
+                                                    className={`h-full rounded-r-full transition-all duration-300 ${!isTeamABetter ? "bg-green-600" : "bg-red-700"
+                                                        }`}
+                                                    style={{ width: `${teamBWidth}%` }}
+                                                ></div>
+                                            </div>
 
-          <span className="w-10 text-left">{stat.teamBValue}</span>
-        </div>
-      </div>
-    );
-  })}
-</div>
+                                            <span className="w-10 text-left">{stat.teamBValue}</span>
+                                        </div>
+                                    </div>
+                                );
+                            })}
+                        </div>
 
                     </div>
 

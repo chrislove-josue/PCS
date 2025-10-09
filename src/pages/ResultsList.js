@@ -8,8 +8,8 @@ const ResultsList = () => {
     <div>
       <Layout>
         <div className="">
-        <ResultatsListComponent />
-        
+          <ResultatsListComponent />
+
         </div>
       </Layout>
     </div>

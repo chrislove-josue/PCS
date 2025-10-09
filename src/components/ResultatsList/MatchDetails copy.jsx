@@ -56,9 +56,8 @@ const MatchDetails = ({ onBack }) => {
           <button
             key={t}
             onClick={() => setTab(t)}
-            className={`pb-2 font-semibold text-sm ${
-              tab === t ? "border-b-2 border-orange-500 text-white" : "text-white/60 hover:text-white"
-            }`}
+            className={`pb-2 font-semibold text-sm ${tab === t ? "border-b-2 border-orange-500 text-white" : "text-white/60 hover:text-white"
+              }`}
           >
             {t}
           </button>
@@ -88,9 +87,8 @@ const MatchDetails = ({ onBack }) => {
                 {teams.map((team, idx) => (
                   <div
                     key={idx}
-                    className={`grid grid-cols-8 gap-2 py-2 items-center border-b border-white/10 text-sm ${
-                      idx % 2 === 0 ? "bg-white/5" : "bg-transparent"
-                    }`}
+                    className={`grid grid-cols-8 gap-2 py-2 items-center border-b border-white/10 text-sm ${idx % 2 === 0 ? "bg-white/5" : "bg-transparent"
+                      }`}
                   >
                     <div className="flex items-center col-span-2 gap-2">
                       <span className="w-5 text-xs text-white/50">#{idx + 1}</span>

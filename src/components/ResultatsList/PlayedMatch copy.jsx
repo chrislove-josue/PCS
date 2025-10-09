@@ -187,16 +187,16 @@ const PlayedMatch = ({ onMatchClick }) => {
   }, []);
 
   useEffect(() => {
-  if (todayRef.current && dateListRef.current) {
-    const container = dateListRef.current;
-    const todayButton = todayRef.current;
+    if (todayRef.current && dateListRef.current) {
+      const container = dateListRef.current;
+      const todayButton = todayRef.current;
 
-    const offsetLeft = todayButton.offsetLeft;
-    const containerWidth = container.offsetWidth;
+      const offsetLeft = todayButton.offsetLeft;
+      const containerWidth = container.offsetWidth;
 
-    container.scrollLeft = offsetLeft - containerWidth / 2 + todayButton.offsetWidth / 2;
-  }
-}, [allDates]);
+      container.scrollLeft = offsetLeft - containerWidth / 2 + todayButton.offsetWidth / 2;
+    }
+  }, [allDates]);
 
   const currentMatches = generatedMatches[selectedDate]?.[selectedPhase];
   const isFutureDate = new Date(allDates.find(d => d.label === selectedDate)?.raw) > new Date();
@@ -209,9 +209,8 @@ const PlayedMatch = ({ onMatchClick }) => {
           <button
             key={phase}
             onClick={() => setSelectedPhase(phase)}
-            className={`px-4 py-2 text-sm font-semibold transition ${
-              selectedPhase === phase ? "border-b-4 border-orange-500 text-white" : "text-white/60 hover:text-white"
-            }`}
+            className={`px-4 py-2 text-sm font-semibold transition ${selectedPhase === phase ? "border-b-4 border-orange-500 text-white" : "text-white/60 hover:text-white"
+              }`}
           >
             {phase}
           </button>
@@ -224,19 +223,18 @@ const PlayedMatch = ({ onMatchClick }) => {
         className="flex gap-2 mb-6 overflow-x-auto scrollbar-hide"
       >
         {allDates.map(({ label }) => (
-  <button
-    key={label}
-    ref={label === selectedDate ? todayRef : null}
-    onClick={() => setSelectedDate(label)}
-    className={`px-4 py-2 text-sm font-medium rounded-md whitespace-nowrap min-w-[120px] transition ${
-      selectedDate === label
-        ? "bg-orange-600 text-white"
-        : "bg-gray-700 text-white/70 hover:bg-orange-700/30"
-    }`}
-  >
-    {label}
-  </button>
-))}
+          <button
+            key={label}
+            ref={label === selectedDate ? todayRef : null}
+            onClick={() => setSelectedDate(label)}
+            className={`px-4 py-2 text-sm font-medium rounded-md whitespace-nowrap min-w-[120px] transition ${selectedDate === label
+                ? "bg-orange-600 text-white"
+                : "bg-gray-700 text-white/70 hover:bg-orange-700/30"
+              }`}
+          >
+            {label}
+          </button>
+        ))}
 
       </div>
 

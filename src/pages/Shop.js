@@ -11,7 +11,7 @@ const Shop = () => {
       <Layout>
 
         <ShopPage />
-      
+
       </Layout>
     </Fragment>
   );
