@@ -24,11 +24,11 @@ import Transferts from './pages/Transferts';
 import Concept from './pages/Concept';
 import FranchiseLicence from './pages/FranchiseLicence';
 import FindMatch from './pages/FindMatch';
-import Calendar from './pages/Calendar';
+//import Calendar from './pages/Calendars';
 import Shop from './pages/Shop';
 import Error500 from './pages/Error500';
 import Error400 from './pages/Error404';
-import ResultsList from './pages/ResultsList';
+import Calendar from './pages/Calendar';
 
 const App = () => {
   return (
@@ -38,8 +38,8 @@ const App = () => {
       <Route path="/findReferee" element={<FindReferee />} />
       <Route path="/findSoccerField" element={<FindSoccerField />} />
       <Route path="/organizeMatchesTournaments" element={<OrganizeMatchesTournaments />} />
+      {/* <Route path="/calendar" element={<Calendar />} /> */}
       <Route path="/calendar" element={<Calendar />} />
-      <Route path="/resultsList" element={<ResultsList />} />
       <Route path="/teams" element={<Teams />} />
       <Route path="/shop" element={<Shop />} />
       <Route path="/licence_franchise" element={<FranchiseLicence />} />

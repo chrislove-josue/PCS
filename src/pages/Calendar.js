@@ -1,18 +1,19 @@
 // src/Calendar.js
 import React from 'react';
 import Layout from '../layouts/LayoutComponent';
-import CalendarComponent from '../components/calendar/CalendarComponent';
+import ResultatsListComponent from '../components/ResultatsList/ResultatsListComponent';
 
 const Calendar = () => {
   return (
-    <div >
+    <div>
       <Layout>
-        <div className=''>
-          <CalendarComponent />
+        <div className="">
+          <ResultatsListComponent />
+
         </div>
       </Layout>
     </div>
-
   );
 };
+
 export default Calendar;

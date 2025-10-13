@@ -38,17 +38,17 @@ const Footer = () => {
           </div>
 
           {/* Bloc droite */}
-          <div className="w-full max-w-sm mx-auto px-4">
+          <div className="w-full max-w-sm px-0 mx-auto lg:px-4">
             <h3 className="mb-4 text-2xl font-semibold text-[#ff4500]">Newsletter</h3>
             <p className="mb-4 text-sm text-gray-300">
               Entrez votre e-mail pour vous abonner à notre newsletter et rester informé.
             </p>
 
-            <form className="flex items-center gap-2 w-full">
+            <form className="flex items-center w-full gap-2">
               <input
                 type="email"
                 placeholder="Entrez votre e-mail"
-                className="flex-1 px-4 py-2 text-sm text-black bg-gray-200 rounded-sm outline-none min-w-0"
+                className="flex-1 min-w-0 px-4 py-2 text-sm text-black bg-gray-200 rounded-sm outline-none"
                 required
               />
               <button

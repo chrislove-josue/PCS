@@ -32,14 +32,11 @@ const AccueilConcept = () => {
       {/* <Carousel /> */}
       <div className="mx-auto max-w-9xl sm:px-6 md:px-16 xl:px-20">
         {/* En-tête avec le composant Title */}
-        <div className="py-12">
+        <div className="pt-12">
           <Title
           className='md:first-line:text-[30px] font-semibold title'
             children="Concept de premier class soccer"
           />
-          <p className="pt-4 text-2xl md:text-[38px] font-medium text-white title max-w-7xl">
-            WHERE STRATEGY MEETS DIGITAL. YOUR SUCCESS STORY BEGINS WITH DIGIMAX.
-          </p>
         </div>
 
         {/* Cartes */}
